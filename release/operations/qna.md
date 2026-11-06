@@ -55,6 +55,9 @@ Keep it short. Use the user's words for what they want to do.
    are unknown.
 5. A question that isn't about using looped-in, such as how to design a database, is outside qna.
    Say so in one line.
+6. Asked whether an operation is guaranteed to write nothing, say that looped-in keeps read-only
+   operations read-only through its instructions, and that a hard guarantee comes from running the
+   host in a read-only mode, such as Codex's `--sandbox read-only`.
 
 ## No question
 

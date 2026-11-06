@@ -12,6 +12,10 @@ Status: pre-release. This version has two read-only operations:
 
 Codex uses `$looped-in` in place of `/looped-in`.
 
+Read-only means looped-in's instructions forbid writes, and the tests check that none happen. For a
+guarantee the agent can't break, run the host in a read-only mode, such as Codex's
+`--sandbox read-only`.
+
 ## How it's installed
 
 ```text
