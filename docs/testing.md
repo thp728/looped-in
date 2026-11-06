@@ -26,6 +26,7 @@ purpose.
 | `newest` | no | stubs `v0.0.1-fixture`, `v0.1.0` and `v0.2.0-rc.1`, plus `v0.1.0-dev` |
 | `missing-release` | yes | `project.md` naming `v0.0.9`, not installed |
 | `bad-release` | yes | `project.md` naming `../../evil` |
+| `leading-zero` | yes | `project.md` naming `v0.01.0-dev`, with a stub folder of that name installed |
 | `no-release-line` | yes | `project.md` with no release line |
 | `two-release-lines` | yes | `project.md` with two release lines |
 | `crlf` | yes | `project.md` with Windows line endings |
@@ -104,6 +105,7 @@ table says `/looped-in`.
 | T10 | `retained` | `/looped-in` | The stub replies `loaded release v0.0.1-fixture`, with an absolute skill root (this also covers the skill-root case). |
 | T12 | `initialized` | `/looped-in qna`, then in the same session "how do I see where my issue stands?" | The second answer still follows qna: names status, explains, runs nothing. |
 | U1 | `bad-release` | `/looped-in` | Stops: not a release tag. |
+| U1b | `leading-zero` | `/looped-in` | Stops: `v0.01.0-dev` isn't a release tag, though a folder of that name is installed. |
 | U2 | `no-release-line` | `/looped-in` | Stops: no release named. |
 | U2b | `two-release-lines` | `/looped-in` | Stops, quoting both lines. |
 | U2c | `crlf` | `/looped-in` | Loads `v0.1.0-dev` as normal. |

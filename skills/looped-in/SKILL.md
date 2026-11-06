@@ -38,9 +38,15 @@ Run `git --no-optional-locks rev-parse --show-toplevel` in the working directory
 ## 3. Pick the release
 
 Releases are the subfolders of `<skill root>/releases/` whose name is a release tag and which
-contain `coordinator.md`. A release tag is `v`, then three numbers separated by dots, then
-optionally `-` and a label of letters, digits, dots and hyphens: `v0.1.0`, `v1.2.0-rc.1`. Anything
-else, including a path, is not a tag.
+contain `coordinator.md`. A release tag is `v` followed by a semantic version without build
+metadata:
+
+- three numbers separated by dots, each `0` or a number with no leading zero
+- optionally `-` and a label of one or more parts separated by dots; each part is non-empty, uses
+  only letters, digits and hyphens, and has no leading zero if it is all digits
+
+Tags: `v0.1.0`, `v1.2.0-rc.1`, `v0.1.0-dev`. Not tags: `v01.2.3`, `v1.2.3-rc..1`, `v1.2.3+build`,
+`1.2.3`, and any path.
 
 **In a project**, read `.looped-in/project.md`. Ignore anything inside HTML comments. Find the lines
 of the form `- release: <value>`. Spaces around the parts and Windows line endings are fine.

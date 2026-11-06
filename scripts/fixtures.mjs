@@ -187,6 +187,7 @@ function build(dir) {
   repoFixture(join(dir, "retained"), { ".looped-in/project.md": projectSettings({ release: "- release: v0.0.1-fixture" }) }, ["v0.0.1-fixture", DEV]);
   repoFixture(join(dir, "missing-release"), { ".looped-in/project.md": projectSettings({ release: "- release: v0.0.9" }) });
   repoFixture(join(dir, "bad-release"), { ".looped-in/project.md": projectSettings({ release: "- release: ../../evil" }) });
+  repoFixture(join(dir, "leading-zero"), { ".looped-in/project.md": projectSettings({ release: "- release: v0.01.0-dev" }) }, [DEV, "v0.01.0-dev"]);
   repoFixture(join(dir, "no-release-line"), { ".looped-in/project.md": projectSettings({ release: "" }) });
   repoFixture(join(dir, "two-release-lines"), {
     ".looped-in/project.md": projectSettings({ release: `- release: ${DEV}\n- release: v0.0.1-fixture` }),
