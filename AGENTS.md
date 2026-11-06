@@ -50,8 +50,10 @@ sections, so keep them accurate.
 
 ## Checks
 
-`node --test` runs the repo check (`scripts/check.mjs`) and its tests. Node 22 or later, nothing to
-install. `node scripts/check.mjs` prints the same rules on their own.
+`node --test` runs the repo check (`scripts/check.mjs`), its tests, and the official Agent Skills
+validator, pinned in `scripts/check.test.mjs` and run through `uvx`. It needs Node 22 or later and
+[uv](https://docs.astral.sh/uv/); the first run downloads the validator. `node scripts/check.mjs`
+prints the repo check's rules on their own.
 
 Behavior is tested in fixture folders outside this repo: see [docs/testing.md](docs/testing.md).
 

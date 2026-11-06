@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -30,6 +31,32 @@ function fails(problems, rule, file) {
 
 test("the repo passes every rule", () => {
   assert.deepEqual(checkRepo(repo), []);
+});
+
+// The official Agent Skills validator checks the loader's front matter against the spec.
+const VALIDATOR = ["--from", "skills-ref==0.1.1", "agentskills", "validate"];
+
+function validate(skillDir) {
+  try {
+    return { ok: true, out: execFileSync("uvx", [...VALIDATOR, skillDir], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) };
+  } catch (error) {
+    if (error.code === "ENOENT") assert.fail("uvx not found: install uv (https://docs.astral.sh/uv/) to run the Agent Skills validator");
+    return { ok: false, out: `${error.stdout}${error.stderr}` };
+  }
+}
+
+test("the official validator accepts the loader", () => {
+  const result = validate(join(repo, "skills/looped-in"));
+  assert.ok(result.ok && /Valid skill/.test(result.out), `validator rejected the loader:\n${result.out}`);
+});
+
+test("the official validator rejects a bad skill name", () => {
+  const dir = mkdtempSync(join(tmpdir(), "looped-in-validate-"));
+  temps.push(dir);
+  const skill = join(dir, "looped-in");
+  cpSync(join(repo, "skills/looped-in"), skill, { recursive: true });
+  edit(skill, "SKILL.md", (t) => t.replace("name: looped-in", "name: Looped--In"));
+  assert.equal(validate(skill).ok, false);
 });
 
 test("CRLF line endings pass", () => {
