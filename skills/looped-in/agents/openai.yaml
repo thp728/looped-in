@@ -1,0 +1,6 @@
+interface:
+  display_name: "looped-in"
+  short_description: "Solo development workflow: status, help and bounded steps"
+
+policy:
+  allow_implicit_invocation: false
