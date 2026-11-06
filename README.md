@@ -1,0 +1,39 @@
+# looped-in
+
+A development workflow for a solo developer who owns the product, the design and the code. You
+invoke one skill, `/looped-in`, in Cursor, Codex or T3 Code. It reports where a project stands,
+explains how to use the workflow, and runs one bounded step at a time, stopping whenever a decision
+is yours.
+
+Status: pre-release. This version has two read-only operations:
+
+- `/looped-in` reports the project's status. It runs no checks and writes nothing.
+- `/looped-in qna <question>` explains how to use looped-in. It never runs what it recommends.
+
+Codex uses `$looped-in` in place of `/looped-in`.
+
+## How it's installed
+
+```text
+~/.agents/skills/looped-in/
+  SKILL.md              small loader, the same for every release
+  agents/openai.yaml    tells Codex to load it only when invoked
+  releases/
+    v0.1.0/             one folder per release, old ones kept
+    v0.2.0/
+```
+
+Each project records the release it uses in `.looped-in/project.md`, so an update never changes a
+project's instructions mid-flight. If that release isn't installed, looped-in stops and says so.
+
+Installation from a pinned release isn't set up yet. To try it now, build the test fixtures as
+[docs/testing.md](docs/testing.md) describes.
+
+## Repository
+
+- `skills/looped-in/` is exactly what gets installed.
+- `release/` is the next release's working copy.
+- `scripts/` holds development tools that never ship.
+- `docs/design/` is the design record. `docs/testing.md` lists the behavior cases.
+
+[AGENTS.md](AGENTS.md) covers working on looped-in itself.
