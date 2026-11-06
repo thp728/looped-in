@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { after, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { checkRepo } from "./check.mjs";
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const temps = [];
+after(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
+
+// A copy of the real shipped folders, broken by `change`, must fail `rule` naming `file`.
+function broken(change) {
+  const dir = mkdtempSync(join(tmpdir(), "looped-in-check-"));
+  temps.push(dir);
+  for (const folder of ["skills", "release"]) cpSync(join(repo, folder), join(dir, folder), { recursive: true });
+  change(dir);
+  return checkRepo(dir);
+}
+
+const edit = (dir, file, fn) => writeFileSync(join(dir, file), fn(readFileSync(join(dir, file), "utf8")));
+
+function fails(problems, rule, file) {
+  assert.ok(
+    problems.some((p) => p.startsWith(`${rule} `) && p.includes(file)),
+    `expected rule ${rule} to name ${file}, got:\n${problems.join("\n")}`,
+  );
+}
+
+test("the repo passes every rule", () => {
+  assert.deepEqual(checkRepo(repo), []);
+});
+
+test("CRLF line endings pass", () => {
+  const problems = broken((dir) => {
+    for (const file of ["skills/looped-in/SKILL.md", "release/templates/project.md"]) {
+      edit(dir, file, (text) => text.replace(/\n/g, "\r\n"));
+    }
+  });
+  assert.deepEqual(problems, []);
+});
+
+test("rule 1: missing required file", () => {
+  fails(broken((dir) => rmSync(join(dir, "release/operations/qna.md"))), 1, "release/operations/qna.md");
+});
+
+test("rule 1: SKILL.md inside a release", () => {
+  fails(broken((dir) => writeFileSync(join(dir, "release/policy/SKILL.md"), "x")), 1, "release/policy/SKILL.md");
+});
+
+test("rule 1: metadata.json in the skill", () => {
+  fails(broken((dir) => writeFileSync(join(dir, "skills/looped-in/metadata.json"), "{}")), 1, "metadata.json");
+});
+
+test("rule 2: disable-model-invocation in the loader", () => {
+  const problems = broken((dir) =>
+    edit(dir, "skills/looped-in/SKILL.md", (t) => t.replace("name: looped-in", "name: looped-in\ndisable-model-invocation: true")),
+  );
+  fails(problems, 2, "disable-model-invocation");
+});
+
+test("rule 2: implicit invocation left on for Codex", () => {
+  const problems = broken((dir) =>
+    edit(dir, "skills/looped-in/agents/openai.yaml", (t) => t.replace("allow_implicit_invocation: false", "allow_implicit_invocation: true")),
+  );
+  fails(problems, 2, "openai.yaml");
+});
+
+test("rule 3: link to a missing file", () => {
+  const problems = broken((dir) => edit(dir, "release/coordinator.md", (t) => `${t}\n[gone](operations/gone.md)\n`));
+  fails(problems, 3, "operations/gone.md");
+});
+
+test("rule 3: link out of the release folder", () => {
+  const problems = broken((dir) => edit(dir, "release/coordinator.md", (t) => `${t}\n[readme](../README.md)\n`));
+  fails(problems, 3, "../README.md");
+});
+
+test("rule 4: template without the looped-in comment", () => {
+  const problems = broken((dir) => edit(dir, "release/templates/project.md", (t) => t.split("\n").slice(1).join("\n")));
+  fails(problems, 4, "release/templates/project.md");
+});
+
+test("rule 4: template with two release lines", () => {
+  const problems = broken((dir) => edit(dir, "release/templates/project.md", (t) => `${t}\n- release: v0.0.1\n`));
+  fails(problems, 4, "exactly one");
+});
+
+for (const path of ["/Users/alice/private/notes", "/home/alice/notes", "C:\\Users\\alice\\notes", "C:/Users/alice/notes"]) {
+  test(`rule 5: home path ${path} in a shipped file`, () => {
+    const problems = broken((dir) => edit(dir, "release/policy/settings.md", (t) => `${t}\nSee ${path}.\n`));
+    fails(problems, 5, "release/policy/settings.md");
+  });
+}
+
+test("rule 5: the placeholder user me passes", () => {
+  const problems = broken((dir) => edit(dir, "release/policy/settings.md", (t) => `${t}\nSee /home/me/code and C:/Users/me/code.\n`));
+  assert.deepEqual(problems, []);
+});
+
+test("rule 5: vault name in a shipped file", () => {
+  const problems = broken((dir) => edit(dir, "release/policy/settings.md", (t) => `${t}\nSee TP_Notes.\n`));
+  fails(problems, 5, "release/policy/settings.md");
+});
+
+test("rule 5: design-record ID in a shipped file", () => {
+  const problems = broken((dir) => edit(dir, "release/operations/status.md", (t) => `${t}\nPer Q155.\n`));
+  fails(problems, 5, "Q155");
+});
