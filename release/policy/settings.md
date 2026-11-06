@@ -1,0 +1,141 @@
+# Settings
+
+Where looped-in's settings live, how they combine, and what to do when they're missing or disagree.
+
+Contents: [three layers](#three-layers) · [finding each layer](#finding-each-layer) ·
+[project settings fields](#project-settings-fields) · [machine settings fields](#machine-settings-fields) ·
+[precedence and conflicts](#precedence-and-conflicts) · [missing settings](#missing-settings) ·
+[examples](#examples) · [changing releases](#changing-releases) ·
+[improving the instructions](#improving-the-instructions)
+
+## Three layers
+
+| Layer | Where | Holds |
+|---|---|---|
+| Package defaults | this release's files | how looped-in works for every project |
+| Project settings | `.looped-in/project.md` in the project, tracked with its code | the release the project uses, project facts, deliberate overrides of the defaults, links to authoritative records, known setup gaps |
+| Machine settings | `~/.config/looped-in/` on this computer | personal preferences, the default release outside projects, an optional index of projects |
+
+Project settings record only what differs from the defaults or is specific to the project. They
+never hold personal account facts (subscriptions, tokens, machine paths) or task status, which
+lives in the tracker and in state files.
+
+A state file, `.looped-in/state/<issue>.md`, holds one issue's progress through verification. It is
+gitignored and machine-local. It is evidence, not settings: see [evidence.md](evidence.md).
+
+## Finding each layer
+
+- **Project settings.** The loader looks for `.looped-in/project.md` from the working directory up
+  to the git top level. Outside a git repo it looks up to the home folder, or to the filesystem root
+  when the working directory isn't inside the home folder. The folder that holds it is the project
+  root.
+- **Machine settings.** `~/.config/looped-in/settings.md` and `~/.config/looped-in/projects.md`. On
+  Windows the folder is `%USERPROFILE%\.config\looped-in\`. Both files are optional.
+- **Package defaults.** The files in this release folder.
+
+Also read the project's `AGENTS.md` files: every one from the project root down to the working
+directory, such as `AGENTS.md`, `apps/AGENTS.md` and `apps/web/AGENTS.md`. Where they disagree,
+the one nearer the working directory wins for work in its folder. Together they sit between the
+task instruction and project settings in precedence.
+
+## Project settings fields
+
+Markdown, with settings as `- key: value` list items under headings. The file starts with an HTML
+comment naming looped-in and linking its repository, so anyone opening the project can tell what
+the folder is. The template is [templates/project.md](../templates/project.md).
+
+| Field | Section | Meaning |
+|---|---|---|
+| `release` | top | The release tag this project uses, such as `v0.1.0`. Exactly one line. |
+| `purpose` | Project | One line on what the project is for. |
+| `kind` | Project | `product`, `personal tool` or `experiment`. |
+| `tracker` | Project | The GitHub repository URL whose issues track the work, or `none (local-only experiment)`. |
+| `default branch` | Project | The branch work merges into, usually `main`. |
+| overrides | Overrides | One item per deliberate change to a default: what it changes, the default it replaces, why, and the release it was written for. |
+| links | Links | Authoritative records the project's work points to. |
+| gaps | Setup gaps | Known setup gaps, until fixed. |
+
+Later releases add fields together with the operations that read them.
+
+## Machine settings fields
+
+`~/.config/looped-in/settings.md`:
+
+```markdown
+# looped-in machine settings
+
+- default-release: v0.1.0
+```
+
+`default-release` is the release used outside a project and in a project not yet set up. Without it,
+looped-in uses the newest installed release and says so.
+
+`~/.config/looped-in/projects.md`, the optional project index:
+
+```markdown
+# looped-in projects on this machine
+
+- /home/me/code/notes-app
+- C:/Users/me/code/budget-tool
+```
+
+One absolute path per project. The index points at projects and copies none of their state. Status
+reads it outside a project.
+
+## Precedence and conflicts
+
+Highest first:
+
+1. The user's instruction for the current task
+2. `AGENTS.md`
+3. Project settings
+4. Machine settings
+5. Package defaults
+
+When two layers disagree:
+
+- If the difference changes scope, approvals or safety, stop. Name both sources and their values,
+  and ask the user which applies.
+- Otherwise follow the higher layer and mention the difference at the end of the reply.
+
+No layer overrides the host's own permissions. A setting can't grant what the host doesn't allow.
+
+## Missing settings
+
+- A project without `release`, or with a malformed one: the loader stops and reports it.
+- A missing optional field: use the package default, and say so when it matters to the answer.
+- A field that points at something missing (a tracker that can't be reached, a link that's gone):
+  report it. Don't guess the value it would have given.
+
+## Examples
+
+- **One-off instruction.** "For this status, skip the branch list." Applies to this reply only. No
+  file changes.
+- **Project override.** The project's `Overrides` section says "Direct pushes to main are allowed
+  for documentation changes, replacing the default of a branch and PR for every change, because
+  this repo is docs-only. Written for v0.1.0." It applies to every task in this project until
+  someone removes it.
+- **Machine preference.** `~/.config/looped-in/settings.md` sets `default-release: v0.1.0`. It
+  applies on this computer only, and only where no project setting decides.
+
+## Changing releases
+
+- A project keeps its release until the user moves it on purpose. Updating the installed package
+  doesn't change any project's release.
+- Older releases stay installed beside newer ones, so a project on an older release keeps working.
+- Each override records the release it was written for. When a project moves to a release where an
+  override no longer fits, report the conflict instead of dropping the override.
+- Moving releases never changes project data, code or tracker records. Rolling back a release
+  doesn't undo work done under the newer one.
+
+## Improving the instructions
+
+When looped-in sees a way to improve its own instructions (a correction the user gave twice, a
+repeated workaround), it proposes the exact edit at a natural handback and names the layer it
+belongs in:
+
+- Package: behavior every project should get. Goes into a future release.
+- Project: a choice specific to this project. Goes into its project settings.
+- Machine: a personal preference. Goes into machine settings.
+
+Nothing changes until the user agrees. A one-off exception is not a rule.
