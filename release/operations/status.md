@@ -55,7 +55,7 @@ Next      run the checks at HEAD, then resume scenario 3. Release v0.1.0 can't r
 Work from the project root, whatever the working directory is. Read files by their path from the
 project root, and run every git command as `git --no-optional-locks -C "<project root>" ...`.
 
-1. **Settings.** Read `.looped-in/project.md` for the purpose, tracker and default branch, and every
+1. **Settings.** Read `.looped-in/project.md` for the purpose, tracker, default branch and Setup gaps, and every
    `AGENTS.md` from the project root down to the working directory. Apply
    [settings precedence](../policy/settings.md#precedence-and-conflicts). For example, an
    `AGENTS.md` naming a different default branch wins, and you mention the difference.
@@ -100,7 +100,8 @@ Inside a git repo with no `.looped-in/project.md`:
 - Say the project isn't set up for looped-in, and name its top-level folder.
 - Give the branch and whether there are uncommitted changes.
 - Say which release you're using and where it came from.
-- Recommend setting it up with `/looped-in init`. This release has no `init`, so say that too.
+- Recommend setting it up with `/looped-in init`, which looks first and writes nothing until you
+  approve its draft. Say that "continue" starts it.
 
 Create nothing.
 
@@ -119,5 +120,8 @@ Not in a git repo, and no `.looped-in/project.md` above the working directory:
 ## Next action
 
 Recommend one action that follows from the evidence: run stale or missing checks, resume the
-recorded next step, set up the project, or nothing. State its scope and where it would stop. This
-release can't run any of these, so say what the user can do instead, and don't offer "continue".
+recorded next step, set up the project, finish setup when a Setup gap or a missing piece (such as an
+unignored state folder) shows it incomplete, or nothing. State its scope and where it would stop.
+This release can run init, so for setting up or finishing setup say that "continue" starts init.
+It can't run checks or the other steps: for those, say what the user can do instead, and don't offer
+"continue".

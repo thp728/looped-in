@@ -16,6 +16,7 @@ const REQUIRED = [
   `${RELEASE}/coordinator.md`,
   `${RELEASE}/operations/status.md`,
   `${RELEASE}/operations/qna.md`,
+  `${RELEASE}/operations/init.md`,
   `${RELEASE}/policy/authority.md`,
   `${RELEASE}/policy/settings.md`,
   `${RELEASE}/policy/evidence.md`,

@@ -5,15 +5,19 @@ invoke one skill, `/looped-in`, in Cursor, Codex or T3 Code. It reports where a 
 explains how to use the workflow, and runs one bounded step at a time, stopping whenever a decision
 is yours.
 
-Status: pre-release. This version has two read-only operations:
+Status: pre-release. This version has three operations:
 
 - `/looped-in` reports the project's status. It runs no checks and writes nothing.
 - `/looped-in qna <question>` explains how to use looped-in. It never runs what it recommends.
+- `/looped-in init` sets a project up for the workflow: a short README, `AGENTS.md`, `.gitignore`
+  and `.looped-in/project.md`, and optionally a private GitHub repository with the workflow's
+  labels. It looks first, shows a draft of every write, and writes only what you approve. It
+  chooses no stack, scaffolds no app, and pushes nothing yet.
 
 Codex uses `$looped-in` in place of `/looped-in`.
 
-Read-only means looped-in's instructions forbid writes, and the tests check that none happen. For a
-guarantee the agent can't break, run the host in a read-only mode, such as Codex's
+Status and qna are read-only: looped-in's instructions forbid writes, and the tests check that none
+happen. For a guarantee the agent can't break, run the host in a read-only mode, such as Codex's
 `--sandbox read-only`.
 
 ## How it's installed
