@@ -80,6 +80,12 @@ test("rule 1: metadata.json in the skill", () => {
   fails(broken((dir) => writeFileSync(join(dir, "skills/looped-in/metadata.json"), "{}")), 1, "metadata.json");
 });
 
+for (const name of ["AGENTS.md", "agents.md", "CLAUDE.md"]) {
+  test(`rule 1: ${name} inside a release`, () => {
+    fails(broken((dir) => writeFileSync(join(dir, "release/templates", name), "x")), 1, `release/templates/${name}`);
+  });
+}
+
 test("rule 2: disable-model-invocation in the loader", () => {
   const problems = broken((dir) =>
     edit(dir, "skills/looped-in/SKILL.md", (t) => t.replace("name: looped-in", "name: looped-in\ndisable-model-invocation: true")),
@@ -134,4 +140,31 @@ test("rule 5: vault name in a shipped file", () => {
 test("rule 5: design-record ID in a shipped file", () => {
   const problems = broken((dir) => edit(dir, "release/operations/status.md", (t) => `${t}\nPer Q155.\n`));
   fails(problems, 5, "Q155");
+});
+
+test("rule 6: operation sections out of order", () => {
+  const problems = broken((dir) =>
+    edit(dir, "release/operations/qna.md", (t) => t.replace("## Reads", "## READS_TMP").replace("## Writes", "## Reads").replace("## READS_TMP", "## Writes")),
+  );
+  fails(problems, 6, "release/operations/qna.md");
+});
+
+test("rule 6: operation file missing a section", () => {
+  const problems = broken((dir) => edit(dir, "release/operations/qna.md", (t) => t.replace("## Stops at", "## Stopping")));
+  fails(problems, 6, "release/operations/qna.md");
+});
+
+test("rule 7: 101 lines without a contents line", () => {
+  const problems = broken((dir) => writeFileSync(join(dir, "release/policy/long.md"), "line\n".repeat(101)));
+  fails(problems, 7, "release/policy/long.md");
+});
+
+test("rule 7: exactly 100 lines needs no contents line", () => {
+  const problems = broken((dir) => writeFileSync(join(dir, "release/policy/long.md"), "line\n".repeat(100)));
+  assert.deepEqual(problems, []);
+});
+
+test("rule 7: long file with a contents line passes", () => {
+  const problems = broken((dir) => writeFileSync(join(dir, "release/policy/long.md"), "# Long\n\nContents: [a](#a)\n" + "line\n".repeat(101)));
+  assert.deepEqual(problems, []);
 });

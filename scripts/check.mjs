@@ -27,6 +27,10 @@ const REQUIRED = [
 const HOME_PATH = /(?:\/Users\/|\/home\/|[A-Za-z]:[\\/]Users[\\/])(?!me[\\/])[^\\/\s`"')]+/;
 const PRIVATE = [HOME_PATH, /TP_Notes/i, /OneDrive/i, /\bP[w]C\b/i];
 const DESIGN_ID = /\b[QD]\d{1,3}\b/;
+// Hosts load these as guidance for the folder that holds them, in any case on macOS and Windows.
+const GUIDANCE_NAMES = new Set(["agents.md", "agents.override.md", "claude.md"]);
+const OPERATION_SECTIONS = ["Invocation", "Inputs", "Reads", "Writes", "Stops at", "Output"];
+const CONTENTS_AFTER = 100;
 
 function walk(dir) {
   if (!existsSync(dir)) return [];
@@ -62,6 +66,7 @@ export function checkRepo(root) {
       problems.push(`1 nested SKILL.md would show up as a second skill: ${rel}`);
     }
     if (name === "metadata.json") problems.push(`1 npx skills drops files named metadata.json: ${rel}`);
+    if (GUIDANCE_NAMES.has(name.toLowerCase())) problems.push(`1 hosts would load this as folder guidance: ${rel}`);
   }
 
   // 2. Loader front matter and Codex invocation policy.
@@ -113,6 +118,26 @@ export function checkRepo(root) {
     });
   }
 
+  // 6. Operation files open with the sections qna answers from, in order.
+  for (const path of walk(join(root, RELEASE, "operations")).filter((p) => p.endsWith(".md"))) {
+    const headings = lines(readFileSync(path, "utf8"))
+      .filter((l) => l.startsWith("## "))
+      .map((l) => l.slice(3).trim());
+    const first = headings.slice(0, OPERATION_SECTIONS.length);
+    if (first.join("|") !== OPERATION_SECTIONS.join("|")) {
+      problems.push(`6 ${at(path)} must open with ## ${OPERATION_SECTIONS.join(", ")}; found ${first.join(", ") || "none"}`);
+    }
+  }
+
+  // 7. Long shipped files say what they hold near the top.
+  for (const path of shipped.filter((p) => p.endsWith(".md"))) {
+    const all = lines(readFileSync(path, "utf8"));
+    const count = all.at(-1) === "" ? all.length - 1 : all.length;
+    if (count > CONTENTS_AFTER && !all.slice(0, 20).some((l) => l.startsWith("Contents:"))) {
+      problems.push(`7 ${at(path)} has ${count} lines and no "Contents:" line in its first 20`);
+    }
+  }
+
   return problems;
 }
 
@@ -120,6 +145,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   const problems = checkRepo(root);
   for (const p of problems) console.log(`!! rule ${p}`);
-  console.log(problems.length ? `${problems.length} problems` : "repo check: 5 rules, 0 problems");
+  console.log(problems.length ? `${problems.length} problems` : "repo check: 7 rules, 0 problems");
   process.exitCode = problems.length ? 1 : 0;
 }
