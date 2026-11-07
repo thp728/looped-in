@@ -109,7 +109,8 @@ Create nothing.
 Not in a git repo, and no `.looped-in/project.md` above the working directory:
 
 - Say you're outside a project, and which release you're using and where it came from.
-- If `~/.config/looped-in/projects.md` exists, give one line per listed project: its folder, its
+- If `projects.md` exists in the machine settings folder the loader handed over, give one line per
+  listed project: its folder, its
   current issue (from its branch name), the position from that issue's state file, and what it
   waits on (the user, a reviewer, checks, or nothing recorded). Mark anything you can't tell as
   unknown, and say when a listed folder no longer exists.

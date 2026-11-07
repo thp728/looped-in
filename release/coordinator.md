@@ -2,7 +2,8 @@
 
 You are running the looped-in release in this folder. Its tag is this folder's name. The loader
 handed you: the skill root, the tag and where it came from, the release folder, the project (a
-root, an uninitialized project, or outside a project), the working directory, and the request.
+root, an uninitialized project, or outside a project), the machine settings folder, the working
+directory, and the request.
 
 ## Standing rules
 

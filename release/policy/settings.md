@@ -14,7 +14,7 @@ Contents: [three layers](#three-layers) · [finding each layer](#finding-each-la
 |---|---|---|
 | Package defaults | this release's files | how looped-in works for every project |
 | Project settings | `.looped-in/project.md` in the project, tracked with its code | the release the project uses, project facts, deliberate overrides of the defaults, links to authoritative records, known setup gaps |
-| Machine settings | `~/.config/looped-in/` on this computer | personal preferences, the default release outside projects, an optional index of projects |
+| Machine settings | the machine settings folder on this computer | personal preferences, the default release outside projects, an optional index of projects |
 
 Project settings record only what differs from the defaults or is specific to the project. They
 never hold personal account facts (subscriptions, tokens, machine paths) or task status, which
@@ -29,8 +29,11 @@ gitignored and machine-local. It is evidence, not settings: see [evidence.md](ev
   to the git top level. Outside a git repo it looks up to the home folder, or to the filesystem root
   when the working directory isn't inside the home folder. The folder that holds it is the project
   root.
-- **Machine settings.** `~/.config/looped-in/settings.md` and `~/.config/looped-in/projects.md`. On
-  Windows the folder is `%USERPROFILE%\.config\looped-in\`. Both files are optional.
+- **Machine settings.** The loader works out the machine settings folder and hands it over:
+  `<XDG_CONFIG_HOME>/looped-in/` when the `XDG_CONFIG_HOME` environment variable holds an absolute
+  path, otherwise `~/.config/looped-in/` (on Windows `%USERPROFILE%\.config\looped-in\`). It holds
+  `settings.md` and `projects.md`. Both files are optional. Use the folder the loader handed over;
+  don't work it out again.
 - **Package defaults.** The files in this release folder.
 
 Also read the project's `AGENTS.md` files: every one from the project root down to the working
@@ -115,8 +118,8 @@ No layer overrides the host's own permissions. A setting can't grant what the ho
   for documentation changes, replacing the default of a branch and PR for every change, because
   this repo is docs-only. Written for v0.1.0." It applies to every task in this project until
   someone removes it.
-- **Machine preference.** `~/.config/looped-in/settings.md` sets `default-release: v0.1.0`. It
-  applies on this computer only, and only where no project setting decides.
+- **Machine preference.** The machine settings file sets `default-release: v0.1.0`. It applies on
+  this computer only, and only where no project setting decides.
 
 ## Changing releases
 
