@@ -21,6 +21,8 @@ const REQUIRED = [
   `${RELEASE}/policy/evidence.md`,
   `${RELEASE}/templates/project.md`,
   `${RELEASE}/templates/state.md`,
+  `${RELEASE}/templates/readme.md`,
+  `${RELEASE}/templates/agents-guidance.md`,
 ];
 
 // Home-folder paths name a real user unless the user is the documented placeholder "me".

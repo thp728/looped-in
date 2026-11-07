@@ -5,10 +5,11 @@
 
 ## Project
 
-- purpose: <one line on what the project is for>
+- purpose: <one line on what the project is for; for an experiment, the question it tries to answer>
 - kind: <product | personal tool | experiment>
 - tracker: <https://github.com/owner/repo | none (local-only experiment)>
 - default branch: main
+- review profile: <lean | expanded>
 
 ## Overrides
 
@@ -21,4 +22,4 @@ Authoritative records this project's work points to. None yet.
 
 ## Setup gaps
 
-Known gaps from setup, until fixed. None yet.
+Known gaps from setup, until fixed. One line each: the gap, then what it blocks. None yet.

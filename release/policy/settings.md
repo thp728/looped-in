@@ -3,7 +3,8 @@
 Where looped-in's settings live, how they combine, and what to do when they're missing or disagree.
 
 Contents: [three layers](#three-layers) · [finding each layer](#finding-each-layer) ·
-[project settings fields](#project-settings-fields) · [machine settings fields](#machine-settings-fields) ·
+[project settings fields](#project-settings-fields) · [review profiles](#review-profiles) ·
+[machine settings fields](#machine-settings-fields) ·
 [precedence and conflicts](#precedence-and-conflicts) · [missing settings](#missing-settings) ·
 [examples](#examples) · [changing releases](#changing-releases) ·
 [improving the instructions](#improving-the-instructions)
@@ -14,7 +15,7 @@ Contents: [three layers](#three-layers) · [finding each layer](#finding-each-la
 |---|---|---|
 | Package defaults | this release's files | how looped-in works for every project |
 | Project settings | `.looped-in/project.md` in the project, tracked with its code | the release the project uses, project facts, deliberate overrides of the defaults, links to authoritative records, known setup gaps |
-| Machine settings | the machine settings folder on this computer | personal preferences, the default release outside projects, an optional index of projects |
+| Machine settings | the machine settings folder on this computer | personal preferences, the subscriptions you use, the default release outside projects, an optional index of projects |
 
 Project settings record only what differs from the defaults or is specific to the project. They
 never hold personal account facts (subscriptions, tokens, machine paths) or task status, which
@@ -50,30 +51,48 @@ the folder is. The template is [templates/project.md](../templates/project.md).
 | Field | Section | Meaning |
 |---|---|---|
 | `release` | top | The release tag this project uses, such as `v0.1.0`. Exactly one line. |
-| `purpose` | Project | One line on what the project is for. |
+| `purpose` | Project | One line on what the project is for. For an experiment, the question it tries to answer. |
 | `kind` | Project | `product`, `personal tool` or `experiment`. |
 | `tracker` | Project | The GitHub repository URL whose issues track the work, or `none (local-only experiment)`. |
 | `default branch` | Project | The branch work merges into, usually `main`. |
+| `review profile` | Project | `lean` or `expanded`: how much independent review the project gets. See [review profiles](#review-profiles). |
 | overrides | Overrides | One item per deliberate change to a default: what it changes, the default it replaces, why, and the release it was written for. |
 | links | Links | Authoritative records the project's work points to. |
-| gaps | Setup gaps | Known setup gaps, until fixed. |
+| gaps | Setup gaps | Known setup gaps, until fixed. One line each: the gap, then what it blocks. |
 
-Later releases add fields together with the operations that read them.
+Later releases add fields together with the operations that read them. Init writes the file from
+the template; see [templates/project.md](../templates/project.md).
+
+## Review profiles
+
+Init recommends one and records it as `review profile`. A bigger subscription never means more work
+starts on its own, and a subscription is not a reading of how much allowance is left.
+
+- **lean**, the default: one lead agent; one fresh review of every issue; no other independent review
+  unless a decision is costly to reverse; specialist reviews skipped, and named when skipped.
+- **expanded**: adds specialist reviews and earlier independent reviews where they help. Offer it
+  only when the user's subscriptions have room and the project has consequences: real users, stored
+  data, paid services.
 
 ## Machine settings fields
 
-`~/.config/looped-in/settings.md`:
+`settings.md` in the machine settings folder:
 
 ```markdown
 # looped-in machine settings
 
+- subscriptions: Codex on ChatGPT Plus ($20/month); Cursor Pro
 - default-release: v0.1.0
 ```
 
-`default-release` is the release used outside a project and in a project not yet set up. Without it,
-looped-in uses the newest installed release and says so.
+| Field | Meaning |
+|---|---|
+| `subscriptions` | The coding-agent subscriptions you use, in your own words. Init asks for it, or confirms it in one line, and writes it after you approve. It guides the review profile it recommends. |
+| `default-release` | The release used outside a project and in a project not yet set up. Without it, looped-in uses the newest installed release and says so. Init doesn't write it. |
 
-`~/.config/looped-in/projects.md`, the optional project index:
+Keep other lines in the file when changing one.
+
+`projects.md` in the machine settings folder, the optional project index:
 
 ```markdown
 # looped-in projects on this machine
@@ -82,8 +101,9 @@ looped-in uses the newest installed release and says so.
 - C:/Users/me/code/budget-tool
 ```
 
-One absolute path per project. The index points at projects and copies none of their state. Status
-reads it outside a project.
+One absolute path per project, with forward slashes. The index points at projects and copies none of
+their state. Init adds a project after you approve it, and skips a path already listed: compare with
+slashes unified and no trailing slash, and on Windows ignore case. Status reads it outside a project.
 
 ## Precedence and conflicts
 
@@ -97,8 +117,10 @@ Highest first:
 
 When two layers disagree:
 
-- If the difference changes scope, approvals or safety, stop. Name both sources and their values,
-  and ask the user which applies.
+- If the difference changes scope, approvals or safety, it stops every action it affects until the
+  user decides. Name both sources and their values, and ask which applies. If it affects the
+  operation as a whole, stop before starting it. Init still runs its read-only assessment, since
+  finding such conflicts is part of setting up; a rule the user keeps is recorded under Setup gaps.
 - Otherwise follow the higher layer and mention the difference at the end of the reply.
 
 No layer overrides the host's own permissions. A setting can't grant what the host doesn't allow.

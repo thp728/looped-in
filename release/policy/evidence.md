@@ -45,6 +45,19 @@ made at: the checkpoint.
 - "Blocked" comes from GitHub's blocked-by links, not a label.
 - When a label disagrees with the markers, the markers win. Report the drift; don't fix it.
 
+Init creates the labels a tracker lacks, with these colors and descriptions. GitHub label names
+ignore case, so `Epic` counts as `epic`. An existing label is never edited, even when its color or
+description differs.
+
+| Label | Color | Description |
+|---|---|---|
+| `epic` | `3E4B9E` | A broad outcome made of features |
+| `feature` | `1D76DB` | A capability with acceptance criteria |
+| `spec-approved` | `0E8A16` | Spec approved, not started |
+| `in-progress` | `FBCA04` | Implementation started |
+| `in-review` | `5319E7` | In walkthrough or review |
+| `parked` | `C5DEF5` | Paused at a checkpoint |
+
 ## Evidence states
 
 Describe each piece of verification as one of: checked and passed, reviewed, not applicable, or not
