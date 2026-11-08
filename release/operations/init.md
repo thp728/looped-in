@@ -57,7 +57,7 @@ Workflow    personal tool: discovery, spec, design as needed, then per issue pla
 Questions   1. Your coding-agent subscriptions? (for example "Codex on ChatGPT Plus")
 Local part  README.md, AGENTS.md, .gitignore, .looped-in/project.md in full; git init -b main;
             one commit of those four files as Me <me@example.com>; machine settings lines
-GitHub part create me/recipe-scaler, private; origin; six labels. Nothing is pushed.
+GitHub part create me/recipe-scaler, private; origin; eight labels. Nothing is pushed.
 Next        approve both parts, one, or ask for changes. Nothing is written yet.
 ```
 
@@ -249,5 +249,4 @@ project is set up, with its release, tracker and review profile, write nothing, 
 
 The project's purpose and kind; the effective workflow and review profile; each file written and
 the commit ID; what was kept as it was (dirty work, guidance, stack, hooks); GitHub results read
-back; Setup gaps; what wasn't verified. Then `Next:` discovery, which this release can't run yet:
-say so and don't offer "continue".
+back; Setup gaps; what wasn't verified. Then `Next:` discovery, stopping at directions and its draft; "continue" starts it.

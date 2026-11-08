@@ -55,10 +55,17 @@ the folder is. The template is [templates/project.md](../templates/project.md).
 | `kind` | Project | `product`, `personal tool` or `experiment`. |
 | `tracker` | Project | The GitHub repository URL whose issues track the work, or `none (local-only experiment)`. |
 | `default branch` | Project | The branch work merges into, usually `main`. |
+| `approvers` | Project | Optional comma-separated human GitHub logins. Personal repository owner also counts; organizations require the list. Read current values for every approval check. |
 | `review profile` | Project | `lean` or `expanded`: how much independent review the project gets. See [review profiles](#review-profiles). |
 | overrides | Overrides | One item per deliberate change to a default: what it changes, the default it replaces, why, and the release it was written for. |
 | links | Links | Authoritative records the project's work points to. |
 | gaps | Setup gaps | Known setup gaps, until fixed. One line each: the gap, then what it blocks. |
+
+For local-only experiments, discovery appends `## Experiment`: success evidence, effort/cost/time
+limits, workflow exceptions, how to run, stopping point, next action and a `captured` list. The
+question remains in `purpose`. This section plays the issue's part; it is the deliberate exception
+to keeping task scope out of settings. Later execution adds attempts, results and known limits.
+Tracked experiments keep the record in their issue, not a duplicate here.
 
 Later releases add fields together with the operations that read them. Init writes the file from
 the template; see [templates/project.md](../templates/project.md).

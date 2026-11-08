@@ -17,6 +17,9 @@ const REQUIRED = [
   `${RELEASE}/operations/status.md`,
   `${RELEASE}/operations/qna.md`,
   `${RELEASE}/operations/init.md`,
+  ...["discover", "spec", "capture"].map((name) => `${RELEASE}/operations/${name}.md`),
+  ...["tracker", "routes", "sources"].map((name) => `${RELEASE}/policy/${name}.md`),
+  ...["issue", "capture", "batch"].map((name) => `${RELEASE}/templates/${name}.md`),
   `${RELEASE}/policy/authority.md`,
   `${RELEASE}/policy/settings.md`,
   `${RELEASE}/policy/evidence.md`,
@@ -141,6 +144,34 @@ export function checkRepo(root) {
     }
   }
 
+  // 8. The coordinator table and operation files are a one-to-one index for qna.
+  const coordinator = join(root, RELEASE, "coordinator.md");
+  if (existsSync(coordinator)) {
+    const text = readFileSync(coordinator, "utf8");
+    const table = text.split(/^## Operations in this release\s*$/m)[1]?.split(/^## /m)[0] ?? "";
+    const rows = lines(table).filter((line) => /^\|\s*[a-z][a-z-]*\s*\|/.test(line));
+    const indexed = new Set();
+    const names = new Set();
+    for (const row of rows) {
+      const name = row.split("|")[1].trim();
+      const files = [...row.matchAll(/\[[^\]]*\]\((operations\/[^)\s]+\.md)\)/g)].map((m) => m[1]);
+      if (names.has(name)) problems.push(`8 duplicate coordinator operation: ${name}`);
+      names.add(name);
+      if (files.length !== 1 || files[0] !== `operations/${name}.md`) {
+        problems.push(`8 coordinator row ${name} must link operations/${name}.md exactly once`);
+      }
+      for (const file of files) {
+        if (indexed.has(file)) problems.push(`8 duplicate coordinator file: ${file}`);
+        indexed.add(file);
+        if (!existsSync(join(root, RELEASE, file))) problems.push(`8 coordinator links missing file: ${file}`);
+      }
+    }
+    for (const path of walk(join(root, RELEASE, "operations")).filter((p) => p.endsWith(".md"))) {
+      const file = relative(join(root, RELEASE), path).split(sep).join("/");
+      if (!indexed.has(file)) problems.push(`8 operation missing from coordinator table: ${file}`);
+    }
+  }
+
   return problems;
 }
 
@@ -148,6 +179,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   const problems = checkRepo(root);
   for (const p of problems) console.log(`!! rule ${p}`);
-  console.log(problems.length ? `${problems.length} problems` : "repo check: 7 rules, 0 problems");
+  console.log(problems.length ? `${problems.length} problems` : "repo check: 8 rules, 0 problems");
   process.exitCode = problems.length ? 1 : 0;
 }

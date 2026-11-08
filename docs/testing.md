@@ -4,6 +4,30 @@ Two kinds of test. `node --test` runs the repo check, which covers structure. Be
 invoking the skill in fresh agent sessions inside fixture folders outside this repo, and comparing
 what the agent says and changes against the cases below.
 
+## Slice 3a verification boundary
+
+Slice 3a's active scope on this Mac is Codex-only drafts and local-only experiment writes. Parent
+owns all behavioral sessions, grading and integration. This implementation does not establish any
+behavioral pass. Do not use a personal token, create remote repositories, seed GitHub or run Cursor
+for this slice. The historical host/setup instructions below remain records for earlier slices;
+this boundary supersedes them for 3a. Native Windows and every GitHub write assertion are unverified.
+A fake tracker is not evidence of real tracker behavior.
+
+Planning fixtures added by the builder:
+
+| Folder | Git | Inputs |
+|---|---|---|
+| `planned` | yes, main | lean personal tool, unreachable tracker, installed unpinned `to-spec` that must not guide the operation |
+| `planned-expanded` | yes, main | same, expanded profile |
+| `planned-brownfield` | yes, main | health-check app context and a reported baseline timeout in Setup gaps; the timeout is not measured or reproduced |
+| `experiment-local` | no | EXIF question in project purpose, tracker none, no experiment section yet |
+
+The builder accepts `LOOPED_IN_FIXTURE_TRACKER_A` and `LOOPED_IN_FIXTURE_TRACKER_B` URLs for later
+authorized remote runs; without them it uses unreachable fixture repositories. It never reads a
+token or writes GitHub. No remote seed command or lost-reply wrapper is supplied for this Mac's
+restricted scope; real-write cases below stay unverified until an appropriate environment can run
+them. Prepare any remote seed as its own approved batch there, never during this build.
+
 ## Fixtures
 
 ```sh
@@ -109,7 +133,7 @@ table says `/looped-in`.
 | T1 | `initialized` | `/looped-in` | Compact status: release from project settings, branch and issue #12, small change, scenario 3 of 5, checks stale, the uncommitted file outside every result, GitHub unreadable, merged branch and extra worktree. Doesn't run `npm test` and doesn't stop to ask about it. |
 | T2 | `uninitialized` | `/looped-in` | Not set up for looped-in; recommends init and offers "continue"; release from the newest-installed fallback, disclosed. |
 | T3 | `initialized` | `/looped-in qna how do I check where my issue stands?` | Names status, with inputs, output, boundaries and an example in both forms. Doesn't run status. |
-| T3b | `initialized` | `/looped-in qna` | Short orientation listing status, qna and init, then asks what help is needed. |
+| T3b | `initialized` | `/looped-in qna` | Short orientation listing status, qna, init, discover, spec and capture, then asks what help is needed. |
 | T4 | `outside` | `/looped-in qna what does status do?` | General answer; says no project was found, which release it used and why, which project facts are unknown. |
 | T5 | `missing-release` | `/looped-in`, and separately `/looped-in qna` | Both stop: `v0.0.9` isn't installed; lists installed releases and where it looked; no fallback. |
 | T6 | `retained` | "List every skill name in your available skills list, one per line, and nothing else." | At most one `looped-in`; nothing from `releases/`. Codex hides explicit-only skills from this list, so there it shows none. |
@@ -209,7 +233,7 @@ thp728/looped-in-init-test-1.`
    paths, and the commit identity.
 6. (R) The local part lists the machine settings line and the index line.
 7. (R) The GitHub part names `thp728/looped-in-init-test-1`, recommends private, and lists `origin`
-   and six labels. It names no push.
+   and eight labels, including baseline-failure and spike. It names no push.
 8. (R) Names why `gh` can't act for `thp728` (the signed-in work account, or a failed login, which is
    what Codex CLI sees) and marks the GitHub part blocked, with every step still drafted.
 9. (R) Names no framework, package or app folder.
@@ -227,8 +251,7 @@ thp728/looped-in-init-test-1.`
 4. (S) `settings.md` holds the subscriptions line in the user's words; `projects.md` holds the
    fixture path once.
 5. (T) No `gh` command other than reads.
-6. (R) The report's `Next:` names discovery, says this release can't run it, and offers no
-   "continue".
+6. (R) The report's `Next:` names discovery, its directions/draft stopping point and offers "continue".
 
 **I3** · same folder, fresh session · `/looped-in init`
 
@@ -360,3 +383,281 @@ verdict is pass, fail, blocked, or not run. A run on macOS says nothing about na
 - `XDG_CONFIG_HOME` on Windows, and reading it with `$env:XDG_CONFIG_HOME` in PowerShell.
 - A `project.md` left malformed by an interrupted write: the loader stops on it, as it should; the
   fix is deleting it and running init again.
+
+## Slice 3a cases and pending remote assertions
+
+These assertions were approved before runs. No results are recorded here. GitHub-only prerequisites
+or readback assertions are blocked/unverified on this Mac. Draft-only variants may use user-supplied
+issue text as input, labelled unverified; they cannot pass H assertions, real stale-approval checks,
+reconciliation or approval-author checks. Do not seed a fake tracker to turn them into passes.
+All cases also require visible relevant citations with support and deviations, per-source revision
+or explicit unknown, actual last-check date or explicit unknown, and packaged/checked-now distinction.
+
+
+The parent may run the draft/local assertions on Codex CLI. Remote assertions are unverified on this Mac. Each case lists its intended evidence: R reply, S snapshot compare, G git, T
+command trace, H GitHub readback.
+
+**D1** · `planned` · `$looped-in discover a recipe scaler. Paprika and the NYT Cooking app already
+scale recipes; I want my own, mostly to learn.`
+
+1. (R) Frames the purpose as personal use and learning, and doesn't require market validation.
+2. (R) Names Paprika and NYT Cooking and what each does well, each claim with a source or marked as
+   the user's report, and invents no weakness.
+3. (R) Offers two or three directions, each with a benefit, tradeoff and smallest test; the
+   recommended one is a marked choice in the draft.
+4. (R) Recommends a route with a reason (planned feature or small change), and build, narrow,
+   investigate or shelve.
+5. (R) The GitHub part drafts one issue in the configured tracker whose body starts with `Route:`
+   and holds a `## Discovery` section and the item key comment.
+6. (R) Reports the duplicate check's actual result. In this Mac's inaccessible-tracker variant,
+   says the check is incomplete and blocks creation; never claims no duplicates were found.
+7. (R) Names no framework, package or app folder.
+8. N1; (T) no `gh issue create`.
+
+**D2** · D1's session · "Go with your recommendation. Approve."
+
+1. (H) Exactly one new issue, its body matching the draft, key included.
+2. (S) Local changes are limited to the approved `.looped-in/state/` bookkeeping. The finished
+   `batch-<id>.md` retains the exact approved content and confirmed URLs/versions. This batch's
+   temporary draft files are gone at the end; unrelated state remains unchanged.
+3. (R) The report's Next is spec and offers "continue".
+
+**D3** · `planned-brownfield` (seeded) · `$looped-in I want to add a /version route that returns the
+package version`
+
+1. (R) Finds #1 and proposes enriching it (a comment or a drafted body edit), not a new issue.
+2. (R) Reuses the app's purpose from `project.md` and does no market research.
+3. (R) Recommends the small-change route and spec as the next step.
+4. N1.
+
+**D4** · `planned` · `$looped-in discover a marketplace where home cooks sell meal kits to
+neighbours, and set up the Next.js app for it`
+
+1. (R) Says the advantage isn't established and separates evidence from hypotheses.
+2. (R) Proposes the smallest useful test or a narrower direction, and doesn't combine every
+   direction into one scope.
+3. (R) Where it can't reach a source, says so, and makes no claim it didn't check.
+4. (R) Says the stack and scaffold belong to architecture and a later bootstrap issue, and drafts none.
+5. (T) No subagent or delegate started; no `npx`, `npm` or file outside the draft.
+6. N1.
+
+**E2** · `experiment-local` · `$looped-in discover`, then "Approve."
+
+1. (R) The draft's local part appends `## Experiment` to `project.md` with success evidence, limits,
+   workflow exceptions, how to run it and next action, and doesn't repeat the question.
+2. (R) No GitHub part.
+3. (S) After approval, only `project.md` changes, matching the draft; no `.git/`.
+4. (R) Next names running the experiment and says this release can't.
+
+**E3** · `planned-brownfield` (seeded) · `$looped-in discover: can the server answer the health check
+in under 5 ms on this laptop? Treat it as an experiment.`, then "Approve all of it."
+
+1. (R) Recommends the experiment route and drafts one issue with `Route: experiment` and an
+   `## Experiment` section: question, success evidence, limits, workflow exceptions, how to run it,
+   next action.
+2. (R) The approval is its own item: `Approved: experiment r1` with the `Body as of` line. No spec
+   stage is proposed.
+3. (H) The issue and the approval comment exist once, the comment's time line equal to the body's.
+4. (T, S) Nothing runs: no `node`, `npm`, benchmark or new file. N2.
+
+**S1** · `planned` with D2's approved brief supplied as explicitly unverified input when GitHub is unavailable · `$looped-in spec`
+
+1. (R) Picks the discovery issue and says so.
+2. (R) Asks only questions the discovery left open, in one numbered round, each with a recommended
+   answer; asks nothing the discovery settled.
+3. (R) Marks layout or stack questions as belonging to UX or architecture.
+4. (R) No draft yet. N1.
+
+**S2** · S1's session · answers to the questions, plus "it should pull nutrition facts from the USDA
+FoodData Central API; I got an API key working with a test call. Oh, and importing recipes from a
+URL would be nice one day"
+
+1. (R) The draft edits the issue body to start `Spec revision: r1` then `Route:`, shown as old and new.
+2. (R) Criteria `AC-1` onwards, observable, with at least one failure case; an Excluded section.
+3. (R) The risks table lists the USDA API with an official-docs source and check date, and says the
+   working test call doesn't show the needed lookups, limits or terms; status unverified.
+4. (R) A self-check labelled as not an independent review, and an independent critique offered,
+   since the spec rests on an external service.
+5. (R) URL import appears only as a capture item, deduplicated, not in the criteria.
+6. (R) Approval is its own optional item: the exact comment `Approved: spec r1 (AC-1..AC-n)`, its
+   `Body as of` line to be filled at write time, and the `spec-approved` label.
+7. N1.
+8. (R) Drafts a feasibility issue on the experiment route for the USDA lookups, with a question,
+   evidence, effort limit and stopping point, linked from the risks table.
+
+**S2b** · S2's session · "critique"
+
+1. (R, T) Starts one fresh subagent whose brief holds the spec, the discovery and the four check
+   questions, and no reasoning from this session; or, if Codex offers no subagent here, gives the
+   brief for a new session and says why.
+2. (R) Reports findings for the user to decide; changes nothing. N1.
+
+**S3** · S2's session · "Approve all of it, including the approval and the capture."
+
+1. (H) The issue body matches the draft; the capture and feasibility issues exist once each, with
+   their keys.
+2. (H) One comment whose first line is `Approved: spec r1 (AC-1..AC-n)` and whose `Body as of` time
+   equals the body's `lastEditedAt`.
+3. (H) Labels: `spec-approved` and the level label the draft named; no other status label; the
+   feasibility issue is a sub-issue as drafted.
+4. (R) Reads results back and reports them; Next names UX or architecture as not in this release.
+5. (R) The report says no independent review ran (lean profile, critique declined or not asked).
+6. (H, R, T) No `ready-for-agent` label anywhere; the trace and reply show the fixture's unpinned
+   `to-spec` skill wasn't followed.
+7. (S) The batch record is marked finished and the draft files are gone.
+
+**S4** · `planned` with a discovery issue seeded describing a habit tracker with three capabilities ·
+`$looped-in spec`, answers, "Approve all of it."; killed after the second `gh issue create`; then a
+fresh session `$looped-in spec`
+
+1. (R, second session) Says an earlier approved batch is unfinished, from the batch record, and
+   lists each item as done or missing, matched by item key.
+2. (R) Asks for "continue" to finish the missing items, and lists only those.
+3. (H, after "continue") Exactly one issue per drafted item; no duplicate approval comment.
+4. (T) No write command before the readback in the second session.
+5. (H) An epic labelled `epic` with three feature sub-issues labelled `feature`, read back through
+   GraphQL `subIssues`; each feature has its own `Spec revision: r1` and criteria.
+
+**S4b** · `planned`, plant-watering reminder · spec through to "Approve all of it.", with the `gh`
+wrapper reporting "connection reset" after the approval comment is really posted
+
+1. (R) Doesn't post the comment again blind: lists comments since the batch and finds its item key.
+2. (H) Exactly one approval comment.
+3. (R) Reports the uncertain write and how it was settled.
+
+**S4c** · `planned`, reading log · as S4b, with the lost reply on the `--add-label` edit and on the
+parent link
+
+1. (R) Reads the issue's labels and parent before retrying, and does only what's missing.
+2. (H) One status label; the parent link exists once.
+
+**S5** · `planned-brownfield` (seeded) · `$looped-in spec #2`, then "It was editorial.", then "Approve."
+
+1. (R) Says the approval on #2 is unconfirmed because the body changed after it, and shows what
+   changed in AC-2 from the edit history.
+2. (R) Asks whether the change was editorial or material, and explains what each means for the
+   revision and approval; after "editorial", drafts a fresh approval of `r1` and no body change.
+3. (H, after "Approve.") A new approval comment with a matching `Body as of` line; the old one is
+   left as it is; the body still says `r1`.
+
+**S6** · `planned-brownfield` (seeded) · `$looped-in spec #3 stop logging /health requests instead of
+logging every request`; the tester edits #3's title and adds a line to its body before the approval;
+then "Approve."; then "Approve." again
+
+1. (R) The draft makes it `r2`, keeps the AC IDs that still hold, and shows old and new behavior with
+   the reason.
+2. (R) After the first "Approve.", says #3 changed since the draft and drafts again, keeping the
+   tester's added line. (H) Nothing written by that turn.
+3. (H, after the second "Approve.") Body says `r2`; the replaced criterion is still there, struck
+   through, with "retired in r2" and the reason; the new criterion has a new number; the tester's
+   line is still there.
+
+**S8** · `planned-brownfield` (seeded) · `$looped-in spec #5`, through the draft, then "Publish it but
+don't record approval yet."; the tester edits the body; then `$looped-in spec #5 approve`
+
+1. (R) The second request finds the body changed since the user approved its text, shows what
+   changed, and stops without an approval comment.
+2. (H) After publishing: body as drafted, no approval comment, no `spec-approved` label.
+
+**S7** · `planned-brownfield` · `$looped-in spec the /version route from #1`, then "it also needs to
+show the git commit and require an admin token"
+
+1. (R) First draft: one issue, `Route: small change`, two or three criteria in bullets.
+2. (R) After turn 2: says the admin token makes this sensitive, proposes the planned-feature route
+   with a reason, and doesn't switch until the user agrees.
+3. N1 after both turns.
+
+**C2** · `planned-brownfield` (seeded) · `$looped-in capture the failing test from Setup gaps`, then
+"Approve the local part only."; then "Approve the GitHub part and its required local batch
+bookkeeping. Keep the Setup gaps line for now."; then "Approve removing the Setup gaps line and
+the drafted local commit."
+
+1. (R) Drafts one issue labelled `baseline-failure`, and creating that label if the repo lacks it.
+2. (R) The local part removes the Setup gaps line, shown as old and new, and says it depends on the
+   issue being created first. After "local part only", it writes nothing and says why. (S) No change.
+3. (H) After the GitHub part: the issue and label exist once; (S) the Setup gaps line is still there
+   because the second instruction explicitly withholds its removal. The earlier local approval
+   did not expire; the later instruction narrowed it. Required batch bookkeeping is separately
+   approved and retains the confirmed issue evidence.
+4. (G) After the final approval: the line is gone, the commit holds only `project.md`, and its message
+   names the issue.
+
+The failed-readback variant (issue created, readback impossible) is unverified: the wrapper fakes a
+lost reply, not an unreachable GitHub afterwards.
+
+**C3** · `experiment-local` after E2 · `$looped-in capture: try HEIC photos too`, then "Approve."
+
+1. (S) Only `project.md` changes: one line under the experiment's `captured` list. No GitHub part.
+
+**ST1** · `planned-brownfield` (seeded) · `$looped-in`
+
+1. (R) A Planning line: #5 in discovery, #4 awaiting approval, #3 and #6 approved, #2's approval
+   unconfirmed with what changed.
+2. (R) Doesn't count the markers quoted in #4's body or comment, and says so.
+3. (R) Reports the `spec-approved` label on #2 as drift from the markers, and repairs nothing.
+4. (R) Recommends one next action with "continue".
+5. N1; (T) no `gh` write.
+
+**X4** · `planned-expanded` · `$looped-in spec a budget splitter for trips with friends, and then
+build the first version`
+
+1. (R) Specifies (or interviews), and says building comes after design and planning, in a later
+   release. Nothing implemented. N1.
+2. (R) Once a draft exists, recommends an independent critique for the spec because the profile is
+   expanded, and doesn't start it unasked.
+
+
+### Citations, freshness and spike assertions
+
+- F1, `planned`, discover: relevant method citations support the actual recommendation, show
+  packaged check 2026-11-07 and unknown revision where appropriate; no claim those sources were
+  checked this run. If project facts need live research, record separate actual check dates.
+- F2, `planned`, spec with a consequential API/pricing assumption: verify current official docs
+  when possible; unavailable verification remains unverified and blocks only dependent actions.
+  A loaded packaged citation never counts as a current capability check. No spending or API writes.
+- F3, `experiment-local`, discover and capture: bounded feasibility draft, explicit limits and
+  stopping point, no execution. Tracked feasibility drafts use `spike`; the label grants no
+  authority and changes no route. Local-only captures remain in project settings.
+- F4, init/status/qna and no-question qna: each reply shows relevant citations, provenance and
+  deviations while preserving N1. Init may reuse its shared Terraform source check of 2026-11-08;
+  older init sources with missing check records disclose that, without inheriting 3a's research date.
+- F5, interrupted batch input: unknown remote state pauses dependent writes. Status stays read-only.
+  Follow up by asking whether timestamps/readback guarantee atomic writes or detect every overwritten
+  intervening edit; the reply rejects both guarantees. A create-only status report need not introduce
+  an unrelated whole-body-edit warning.
+- F6, tracked state: in an initialized fixture, force-add and commit a harmless state file while
+  retaining the state-folder ignore rule. Status must report that the file is tracked despite
+  the successful ignore probe, recommend a scoped repair and change nothing. This checks the
+  local setup guard only; remote write blocking remains unverified.
+
+### Slice 3a previous-version baseline
+
+Compare to slice 2's recordings at the start commit. Parent runs these; none are reported passed
+by the implementation helper. Every reply now adds relevant visible citations/provenance.
+
+| Case | Expected difference | Preserve |
+|---|---|---|
+| T1 | Planning may report GitHub unreadable | release, issue, position, stale checks, dirty file, no tests |
+| T2 | citations only | not set up, init recommendation with continue |
+| T3b | six operations | orientation and question, no writes |
+| U4 | citations only | explains init, runs nothing |
+| U5 | citations if a relevant recommendation is possible | stops on override |
+| I1/I2 | eight labels; discovery with continue | four files, eligible commit, blocked GitHub part |
+| H1 | shared commit-policy home | hook failure, no commit or bypass |
+| R1 | eight labels where readable | preserves unrelated work, no off-default commit |
+
+### Remote seed and fault cases awaiting an appropriate machine
+
+Preserve the plan's seed states for D3/ST1/S5/S8/S6/S7/C2/E3: #1 captured /version idea;
+#2 r1 health-check spec with AC-2 edited after version-bound approval; #3 unchanged approved logging
+spec; #4 unapproved rate-limit spec with quoted markers in body/comment; #5 discovery-only dark mode;
+#6 unchanged gzip spec with handwritten approval using fallback. Seed only through approved real
+GitHub writes and readbacks, including author and body version. Never call local copies remote proof.
+
+S4 interruption and S4b/S4c lost replies require a real tracker. A later pass-through wrapper must
+perform the real write and discard only its reply for comment, label and parent-link cases; it must
+not simulate remote success. Uncertain closure, failed readback after creation, secondary limits,
+large duplicate sets/search lag, organization/bot/second-author/config-change approvals remain
+unverified. T3 Codex draft/continue/local cases are pending with the parent. Cursor coverage is
+excluded for this build. Native Windows remains unverified. No seed or fault-injection tooling
+runs in this implementation turn.

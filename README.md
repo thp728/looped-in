@@ -5,7 +5,7 @@ invoke one skill, `/looped-in`, in Cursor, Codex or T3 Code. It reports where a 
 explains how to use the workflow, and runs one bounded step at a time, stopping whenever a decision
 is yours.
 
-Status: pre-release. This version has three operations:
+Status: pre-release. This working version has six operations:
 
 - `/looped-in` reports the project's status. It runs no checks and writes nothing.
 - `/looped-in qna <question>` explains how to use looped-in. It never runs what it recommends.
@@ -13,6 +13,16 @@ Status: pre-release. This version has three operations:
   and `.looped-in/project.md`, and optionally a private GitHub repository with the workflow's
   labels. It looks first, shows a draft of every write, and writes only what you approve. It
   chooses no stack, scaffolds no app, and pushes nothing yet.
+
+- `/looped-in discover <idea>` compares directions and drafts a brief and route.
+- `/looped-in spec [#<n>]` interviews remaining requirements and drafts observable criteria.
+- `/looped-in capture <finding>` preserves a finding and returns to the current task.
+
+Planning writes require an exact draft and approval. Every invoked step shows relevant method
+citations and distinguishes packaged evidence from sources checked now. Local-only experiment
+planning needs no GitHub. This release runs no experiments or implementation. GitHub write,
+reconciliation and approval-author behavior remain unverified on this Mac; drafts and local-only
+behavior are the available behavioral test scope, with results recorded separately.
 
 Codex uses `$looped-in` in place of `/looped-in`.
 

@@ -56,7 +56,10 @@ test("the official validator rejects a bad skill name", () => {
   const skill = join(dir, "looped-in");
   cpSync(join(repo, "skills/looped-in"), skill, { recursive: true });
   edit(skill, "SKILL.md", (t) => t.replace("name: looped-in", "name: Looped--In"));
-  assert.equal(validate(skill).ok, false);
+  const result = validate(skill);
+  assert.equal(result.ok, false);
+  assert.match(result.out, /name|hyphen|lowercase/i,
+    `expected a skill-name rejection, not a validator infrastructure failure: ${result.out}`);
 });
 
 test("CRLF line endings pass", () => {
@@ -167,4 +170,36 @@ test("rule 7: exactly 100 lines needs no contents line", () => {
 test("rule 7: long file with a contents line passes", () => {
   const problems = broken((dir) => writeFileSync(join(dir, "release/policy/long.md"), "# Long\n\nContents: [a](#a)\n" + "line\n".repeat(101)));
   assert.deepEqual(problems, []);
+});
+
+// Break both sides of the index independently, so links alone cannot make rule 8 pass.
+test("rule 8: an existing operation omitted from the table fails", () => {
+  const problems = broken((dir) => edit(dir, "release/coordinator.md", (t) =>
+    t.split("\n").filter((line) => !line.startsWith("| spec |")).join("\n")));
+  fails(problems, 8, "operations/spec.md");
+});
+
+test("rule 8: a table entry whose operation was removed fails", () => {
+  fails(broken((dir) => rmSync(join(dir, "release/operations/capture.md"))), 8, "operations/capture.md");
+});
+
+test("rule 8: duplicate rows fail", () => {
+  fails(broken((dir) => edit(dir, "release/coordinator.md", (t) =>
+    t.replace(/^(\| spec \|.*)$/m, "$1\n$1"))), 8, "duplicate");
+});
+
+test("rule 8: a row pointing to another operation fails", () => {
+  fails(broken((dir) => edit(dir, "release/coordinator.md", (t) =>
+    t.replace("[operations/spec.md](operations/spec.md)", "[operations/capture.md](operations/capture.md)"))),
+    8, "operations/spec.md");
+});
+
+test("rule 8: references outside the table do not hide an omitted row", () => {
+  fails(broken((dir) => edit(dir, "release/coordinator.md", (t) =>
+    t.split("\n").filter((line) => !line.startsWith("| capture |")).join("\n") +
+    "\n[Capture](operations/capture.md)\n")), 8, "operations/capture.md");
+});
+
+test("rule 8: CRLF coordinator table passes", () => {
+  assert.deepEqual(broken((dir) => edit(dir, "release/coordinator.md", (t) => t.replace(/\n/g, "\r\n"))), []);
 });
