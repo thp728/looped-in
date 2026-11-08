@@ -335,7 +335,7 @@ Pinned upstream dependencies and controlled updates are accepted under Q19 and Q
 |---|---|---|
 | Q23 | When a personal-vault idea becomes a tracked project | Current practice is personal-vault notes; dedicated repos may be created before or after discovery. User wants flexibility by project. Q28 permits quick setup and Q30 permits local-only experiments. The promotion procedure is explicitly deferred under Q32; there is no fixed mandatory promotion moment. |
 | Q32 | Procedure for promoting a local experiment to a standalone project | Explicitly deferred by the user. The draft in [initialization](step-01-initialize.md#local-experiment-to-standalone-project) is retained but not adopted. |
-| Q185 | How looped-in stretches usage limits on $20-class plans | Its own slice after slice 4, when real implement and review runs exist to measure. Slices 3 and 4 use the lean defaults (Q95, D24) until then. Evidence so far: [usage research](skill-publishing-practices-usage-research.md#3-saving-tokens-on-20-class-plans). |
+| Q185 | How looped-in stretches usage limits on $20-class plans | Its own slice after slice 4, when real implement and review runs exist to measure. Slices 3 and 4 use the lean defaults (Q95, D24) until then. Evidence so far: [usage research](skill-publishing-practices-usage-research.md#3-saving-tokens-on-20-class-plans). The classifier idea is recorded separately under [Future improvements](#future-improvements), outside the current build. |
 | Q186 | Whether greenfield discovery always includes a research step | Settled for this build by Q194: focused in-session research, no delegate by default. Reconsider delegation with Q185 in slice 5. |
 | Q187 | When the repo gets a remote | Tabled. Development and evaluation of looped-in happen on the current Mac until Tejas is satisfied; publication is discussed then. |
 
@@ -347,6 +347,19 @@ These questions were asked but recorded elsewhere, so they have no row above.
 - Q27, promoting an idea into tracked work: folded into the open Q23.
 - Q53, choosing a visual direction: folded into Q58 (compare alternatives where the direction is uncertain).
 - Q93, parallel agents: answered by D24 (sequential issues on the current subscription).
+
+## Future improvements
+
+Keep ideas outside the current build here. Recording an idea does not approve its design, implementation, or release. When Tejas selects one for a build, move it into tracked scope and leave a pointer here.
+
+Prerequisite for the model classifier and deterministic scripts: complete comprehensive research on optimising token usage before implementing either. Use the findings to decide which approaches to adopt and how to measure their effect.
+
+| Added | Idea | Intended benefit and related scope |
+|---|---|---|
+| 2026-11-08 | Model classifier for different tasks | Match tasks to suitable models to optimise usage limits. Related to Q185, but outside the current build; design and adoption remain open. |
+| 2026-11-08 | Move deterministic actions into scripts | Reduce agent token use by scripting repeatable actions with fixed rules. Outside the current build; which actions to script remains open. |
+| 2026-11-08 | Companion UI for the skill | Provide a UI to use alongside looped-in. Scope and technology remain open, including basic HTML, CSS and JavaScript or a lightweight React app. Outside the current build. |
+| 2026-11-08 | Stack-specific VS Code extensions during initialization | Search the web during project initialization and recommend suitable extensions for the project's tech stack. Research how `.vscode/` and other VS Code mechanisms can keep only the extensions required by the currently open project active, distinguishing recommendations from installation, enablement and activation. Outside the current build; mechanism and approval boundaries remain open. |
 
 ## Step-by-step interview
 
