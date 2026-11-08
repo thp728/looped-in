@@ -125,3 +125,10 @@ unignored state folder) shows it incomplete, or nothing. State its scope and whe
 This release can run init, so for setting up or finishing setup say that "continue" starts init.
 It can't run checks or the other steps: for those, say what the user can do instead, and don't offer
 "continue".
+
+## Basis
+
+Use [shared source records](../policy/sources.md#shared-basis): `gh issue view` supports reading
+existing evidence; Terraform's inspect/preview model supports recommending a change before applying.
+Own choice: compact planning aggregation and read-only status. Tracker version checks are
+provenance, not atomic-write guarantees. Follow [freshness](../policy/sources.md) for live claims.

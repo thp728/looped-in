@@ -41,6 +41,14 @@ With a question, an answer covering:
 
 Keep it short. Use the user's words for what they want to do.
 
+## Basis
+
+Use [shared source records](../policy/sources.md#shared-basis) for the distinction between reading
+evidence and applying changes, and the explained operation's own Basis for its method. Show a
+relevant citation with what it supports, recorded revision/date and deviations. Own choice: qna
+explains the selected release without executing the recommendation. Follow
+[freshness](../policy/sources.md); do not present packaged research as checked now.
+
 ## Answering a question
 
 1. Find the operation the question is about in the coordinator's table, and read its file. Answer

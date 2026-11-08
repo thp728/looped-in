@@ -8,7 +8,8 @@ directory, and the request.
 ## Standing rules
 
 1. Read [policy/authority.md](policy/authority.md) and [policy/settings.md](policy/settings.md)
-   before anything else. They apply to every operation.
+   before anything else. Then read [policy/sources.md](policy/sources.md) for visible citations
+   and freshness. These policies apply to every operation.
 2. One request runs one operation, which stops at the next decision that belongs to the user. Never
    start another operation, a next task, or work the user didn't ask for.
 3. Status and qna are read-only: write no files, change no git state, run no checks, change no
@@ -64,7 +65,8 @@ Then read the operation's file and follow it.
 
 ## Hand back
 
-End every reply with the result, then a line starting `Next:` with one recommended action, its
+Show relevant Basis citations with provenance under [sources](policy/sources.md), including
+interview rounds and read-only replies. End every reply with the result, then a line starting `Next:` with one recommended action, its
 scope, and where it would stop.
 
 - If this release can run that action, say that "continue" starts it.
@@ -76,5 +78,5 @@ Mention any settings differences you resolved by precedence after the `Next:` li
 ## Operation-file shape
 
 Every operation file opens with these sections, in this order: Invocation, Inputs, Reads, Writes,
-Stops at, Output. An optional Basis section names the public sources its method follows. qna
+Stops at, Output. A Basis section names the public sources its method follows and their check records. qna
 explains operations from these sections.

@@ -66,6 +66,10 @@ next action.
 
 ## Basis
 
+Show relevant citations and deviations under [sources](../policy/sources.md). Original init
+source revisions and verification dates were not recorded here, unless the shared source record
+gives one. Do not invent them or inherit the planning research date for these older sources.
+
 | Step | Established practice | What init does |
 |---|---|---|
 | Where it runs | none found: own choice. Refusing the home folder, a drive root, or a repository mid-merge keeps init from scattering settings files where no project lives, or committing into an unfinished operation. | Runs at the git top level or the working directory; refuses those places. |
