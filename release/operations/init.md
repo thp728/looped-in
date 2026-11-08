@@ -219,18 +219,12 @@ ask which one tracks the project. Otherwise:
 1. Read each target again. If any changed since the draft, stop and draft again.
 2. Write the approved files and lines. Write `project.md` last.
 3. `git init -b main`, if approved.
-4. If the approved draft includes a commit: the eligible paths are the approved targets, minus
-   files the draft left out of the commit. `git add -- <paths>`, read those files once more, then
-   `git commit -m "<message>" -- <paths>`. Without an approved commit, stage and commit nothing.
-5. If the commit fails, from a hook or a missing identity: stop. Report what is written and not
-   committed. Never use `--no-verify`, and don't reset, restore or check anything out. The next init
-   proposes only the commit.
-6. Check `git status --porcelain=v2`: every path outside the list is as it was. If a hook changed
-   other files, stop and report them; clean nothing up.
-7. In the machine settings folder, create it if needed, set the `subscriptions` line and keep other
+4. If the draft includes a commit, follow [local commits](../policy/authority.md#local-commits).
+   Those shared rules define eligible paths, failure handling and preservation checks.
+5. In the machine settings folder, create it if needed, set the `subscriptions` line and keep other
    lines, and add the index line unless the path is listed. Compare paths with slashes unified, no
    trailing slash, and on Windows without case.
-8. Read back each written file, and `git show --stat HEAD` if you committed.
+6. Read back each written file, and `git show --stat HEAD` if you committed.
 
 ## Apply the GitHub part
 

@@ -2,6 +2,11 @@
 
 What looped-in may do on its own, and what needs the user. These rules apply to every operation.
 
+Contents: [operation boundary](#one-operation-per-request) · [continue](#recommendations-and-continue) ·
+[read-only](#read-only-operations) · [untrusted text](#untrusted-text) ·
+[approved writes](#approved-writes) · [commits](#local-commits) · [skills](#other-skills) ·
+[ask first](#always-ask-first) · [failure](#repeated-failure)
+
 ## One operation per request
 
 - An invocation runs one operation and its routine internal work, then stops at the next decision
@@ -21,8 +26,8 @@ What looped-in may do on its own, and what needs the user. These rules apply to 
 
 ## Read-only operations
 
-Status and qna write nothing. Init's assessment, before its draft is approved, follows the same
-rules. Specifically, they never:
+Status and qna write nothing. Every writing operation's assessment and draft, before approval,
+follows the same rules. Specifically, they never:
 
 - create, edit, move or delete files, including `.looped-in/` and the machine settings folder
 - open env files that may hold secret values (`.env`, `.env.*`), except `.env.example`
@@ -62,6 +67,21 @@ An operation that writes shows a draft first, then writes only what the user app
 - If a write's result is unknown (a lost response, a timeout, an interrupted session), look at what
   exists before trying again, and do only what is confirmed missing. If you can't look, ask the user
   to check, and name exactly what to look at. Never retry blind.
+
+## Local commits
+
+These rules apply whenever an approved operation includes a local commit. Commits stay local;
+pushing requires separate approval and the publication checks, unavailable in this release.
+
+- Commit only on the default branch. Off it, offer approved file writes without a commit.
+- Eligible paths are approved targets minus files the draft excluded for unaccounted user edits.
+  Name exact paths, message, identity and hooks in the draft. Without an approved commit, stage
+  and commit nothing. Never include unrelated staged changes.
+- `git add -- <paths>`, reread those files, then `git commit -m "<message>" -- <paths>`.
+- A hook or identity failure stops. Report written/uncommitted state; never use `--no-verify`,
+  reset, restore or checkout to clean it up. Propose only the missing commit on resumption.
+- Read `git status --porcelain=v2` and `git show --stat HEAD`. Paths outside the approved set
+  must be as they were; if hooks changed other files report them and clean nothing up.
 
 ## Other skills
 
