@@ -113,8 +113,9 @@ On "critique", give one fresh context only the spec, discovery and those four qu
 only. If the host cannot provide it, give the brief for a new session and disclose that limit.
 Findings return to the user for decisions; critique changes nothing and grants no approval.
 
-Next: planned features need UX or architecture as applicable, small changes need an issue plan.
-Those operations are not in this release; say so and offer no "continue" into them.
+Next: recommend [UX](ux.md) or [architecture](architecture.md) for planned features as applicable,
+or [plan](plan.md) for a small change after readiness. Name one target and stopping point;
+"continue" starts that operation only. If the next choice is ambiguous, ask instead.
 
 ## Basis
 

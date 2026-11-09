@@ -75,6 +75,13 @@ test("rule 1: missing required file", () => {
   fails(broken((dir) => rmSync(join(dir, "release/operations/qna.md"))), 1, "release/operations/qna.md");
 });
 
+for (const file of ["operations/ux.md", "operations/architecture.md", "operations/breakdown.md",
+  "operations/plan.md", "templates/hld.md", "templates/adr.md", "templates/wireframe.html"]) {
+  test(`rule 1: slice 3b required file ${file}`, () => {
+    fails(broken((dir) => rmSync(join(dir, "release", file))), 1, `release/${file}`);
+  });
+}
+
 test("rule 1: SKILL.md inside a release", () => {
   fails(broken((dir) => writeFileSync(join(dir, "release/policy/SKILL.md"), "x")), 1, "release/policy/SKILL.md");
 });

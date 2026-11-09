@@ -69,11 +69,13 @@ explains the selected release without executing the recommendation. Follow
 
 ## No question
 
-Give three or four lines:
+Give a short orientation:
 
 - looped-in guides one bounded step of solo development at a time and stops at each decision that
   is yours.
-- The operations in this release, one line each, from the coordinator's table.
+- All ten operations in this release, one short line each, from the coordinator's table. Read
+  the six required sections of UX, architecture, breakdown and plan too when explaining their
+  inputs, writes and handbacks. Mention that plan approval cannot start implementation here.
 - Then ask: "What do you want help with?"
 
 If the user answers in the next message, treat the answer as the qna question.

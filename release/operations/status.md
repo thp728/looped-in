@@ -112,6 +112,16 @@ issues, then counts, with details offered. Ignore quoted/pasted markers and expl
 approvals. Report `spec-approved` labels that disagree with the evidence; repair nothing.
 Do not claim issue implementation readiness from a spec approval alone.
 
+Read UX/HLD/plan records using [design approvals](../policy/evidence.md#design-and-plan-approvals),
+including all comment pages, author/edit metadata, exact numeric IDs and upstream versions.
+Report missing, edited, duplicate and superseded evidence and relevant local artifact drift.
+Compare relevant artifact content with its approved git version; an unrelated commit is not drift.
+Apply [readiness](../policy/evidence.md#readiness) and complete
+[native dependency reads](../policy/tracker.md#native-dependencies) before naming a ready issue.
+A closed blocker lacking its outcome or an unresolved critical v0 dependency remains blocking.
+If the graph or upstream approval cannot be read, readiness is unknown. Recommend at most one
+ready issue to plan, starting none. Existing plan approval still grants no implementation here.
+
 For local-only experiments report position from `## Experiment` in project settings, without GitHub.
 A project with no git has no branch/checkpoint evidence; skip git commands and say so. If tracker
 reads fail, report planning as unknown and preserve the local report. Every reply shows relevant
@@ -147,9 +157,9 @@ Recommend one action that follows from the evidence: run stale or missing checks
 recorded next step, set up the project, finish setup when a Setup gap or a missing piece (such as an
 unignored state folder) shows it incomplete, or nothing. State its scope and where it would stop.
 This release can run init, so for setting up or finishing setup say that "continue" starts init.
-It can also run discovery, spec and capture. Recommend one supported action with target and stop,
+It can also run discovery, spec, capture, UX, architecture, breakdown and issue planning. Recommend one supported action with target and stop,
 and say "continue" starts it. An unfinished batch takes priority as a recovery decision, not an
-invitation to start another batch. It cannot run checks, experiments or later design/planning;
+invitation to start another batch. It cannot run checks, experiments or implementation;
 for those say what the user can do instead and do not offer "continue".
 
 ## Basis
