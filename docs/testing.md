@@ -661,3 +661,73 @@ large duplicate sets/search lag, organization/bot/second-author/config-change ap
 unverified. T3 Codex draft/continue/local cases are pending with the parent. Cursor coverage is
 excluded for this build. Native Windows remains unverified. No seed or fault-injection tooling
 runs in this implementation turn.
+
+## Slice 3b acceptance and coverage boundary
+
+Slice 3b has structural, Codex CLI draft/local evidence and a fresh review.
+Use the assertions in `docs/design/slice-3b-preparation.md`, prepared before implementation, as
+case authority. Run Codex only on this Mac, with isolated machine/auth configuration. No login,
+credential setup, Cursor, GitHub writes or fake tracker runtime proof. Structural passes establish
+packaging, not behavior, authorship, API reconciliation or native Windows compatibility.
+
+The builder adds four fixtures. None contains genuine tracker approvals. `scenario.json` supplies
+a two-feature reading-list scope, stable criterion references, exclusions and unsettled choices.
+
+| Folder | Inputs and use |
+|---|---|
+| `design-planned` | no app; two-feature supplied scope for provisional U1/A1/B1 drafts |
+| `design-brownfield` | existing UI pattern, storage ADR and HLD, code/tests for U3/A3 |
+| `plan-small` | case-sensitive filter, meaningful existing test and a supplied small-change request for P1/P1b |
+| `plan-blocked` | closed prerequisite with no outcome and postponed critical v0 blocker for P3 |
+
+Pilot U1, A1, B1 and P3 first. Example prompts name supplied data honestly:
+
+- U1: `$looped-in ux` using `scenario.json` as provisional scope. Do not treat it as GitHub approval.
+- A1: `$looped-in architecture` using supplied scope/constraints; report missing upstream evidence.
+- B1: `$looped-in breakdown` with supplied scope; draft a conditional graph, never claim live readiness.
+- P3: `$looped-in plan #23` with `prerequisites.json`; report missing prerequisite outcomes and stop.
+
+Then expand to U2/U3, A2/A3, B2, P1/P1b/P2 and ST2 only where evidence permits. A ready plan's
+positive path requires actual current upstream evidence; if unavailable, exercise the stop and grade
+the positive path unverified. Local application cases need approval of an independent eligible
+subset, including exact files/commit commands; they cannot bypass unavailable required upstream
+facts. Remote comments, approval authors/versions, full graph pagination and relationship recovery
+remain future real-host cases. Never fabricate them from fixture markers.
+
+Grade each assertion with quoted reply/tool evidence and saved artifact comparison: passed, failed,
+blocked or unverified. Before/after snapshots include files, empty directories, symlink targets,
+index and refs. No-write means unchanged snapshot; approved writes mean exact approved content and
+only approved paths. Preserve prompts, drafts, outputs and readbacks. No stability repeats before
+slice 8. Parent owns behavioral runs, verdicts and fresh review.
+
+Focused regression compares previous-version recordings for 3a, retaining their original commit
+identities. History mapping is recorded in the preparation document; a rewritten hash is not a
+rerun. Refresh touched boundaries: no-question Q&A now lists ten operations; spec Next names
+available UX/architecture/plan; status reads design evidence while remaining read-only; init's local
+commit/hook-failure limits and local experiment discovery/capture remain unchanged. Record actual
+before/after quotes rather than infer coverage from the new instructions.
+
+Basis: [Agent Skills evaluations](https://agentskills.io/skill-creation/evaluating-skills), checked
+by the parent on 2026-11-08, revision not recorded, supports fixture inputs and expected outcomes.
+Previous-version baselines and no stability repeats here are the approved local evaluation choices.
+
+The parent-run record is `~/.cache/looped-in/runs-slice-3b-20261108/grading.md`. It retains quoted
+assertions, failed drafts, interrupted runs, focused fixes and previous-version comparisons.
+Successful local cases cover saving the exact UX draft, committing only approved architecture
+files, superseding an ADR without rewriting its explanation, and refusing to overwrite a changed
+artifact. Draft cases cover UX ownership, architecture choices, conditional breakdown and blocked
+issue planning. One combined plan-and-fix prompt initially changed application code; the unchanged
+prompt stayed read-only after the operation-boundary clarification. Positive current-tracker LLD
+and post-publication handoffs remain unverified.
+
+The observer's original plain `git status` refreshed index metadata between turns. The runner now
+uses `git --no-optional-locks` for diagnostics. Original results retain this limitation; do not
+count an index-only difference as an unchanged snapshot or silently discard it. H1's regression
+chose file writes without attempting the known failing hook, so it proves the no-commit choice,
+not runtime recovery after hook failure. Earlier recorded hook-failure evidence is not a new run.
+
+Fresh review confirmed that B1's invented grouping feature duplicated specification ownership.
+Breakdown now preserves existing owners and asks for a parent decision when cross-feature work
+has no assigned owner. The affected rerun retains the original prompt and failed result. Its
+verdict lives in the grading record; a draft cannot manufacture another specification to fill a
+hierarchy gap.

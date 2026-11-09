@@ -259,6 +259,43 @@ function planningFixtures(dir) {
     .replace("- default branch: main", "- review profile: lean"));
 }
 
+// Supplied scenarios are deliberately not GitHub readbacks or human approval evidence.
+function designFixtures(dir) {
+  const scenario = {
+    provenance: "Supplied scenario data only. No live approvals, authors or relationships verified.",
+    scope: {
+      epic: { number: 20, revision: "r1", criteria: { "AC-1": "Create and find a saved reading item", "AC-2": "External release includes responsive/accessibility evaluation" } },
+      features: [
+        { number: 21, criteria: { "AC-1": "Save title and URL", "AC-2": "Invalid URL preserves entered title and explains recovery" } },
+        { number: 22, criteria: { "AC-1": "Filter saved items by title", "AC-2": "Empty results offer clear-filter recovery" } },
+      ],
+      exclusions: ["Accounts", "Sharing", "AI", "Offline sync"],
+      constraints: ["One user", "Web", "No recurring paid service selected", "Scale target unspecified"],
+    },
+    decisions: { required: ["Storage persistence location", "Navigation and save feedback"], settled: ["Save title and URL", "Filter by title"] },
+  };
+  for (const name of ["design-planned", "design-brownfield", "plan-small", "plan-blocked"]) {
+    const settings = projectSettings().replace("- default branch: main", "- default branch: main\n- review profile: lean");
+    const files = {
+      ".looped-in/project.md": settings,
+      ".gitignore": ".looped-in/state/\n",
+      "AGENTS.md": "# Design fixture\n\nPreserve unrelated work. Scenario files are supplied data, never live approval proof.\n",
+      "scenario.json": JSON.stringify(scenario, null, 2) + "\n",
+    };
+    if (name !== "design-planned") {
+      files["src/items.js"] = "export const filterItems = (items, term) => items.filter(item => item.title.includes(term));\n";
+      files["test/items.test.js"] = "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { filterItems } from '../src/items.js';\ntest('filters matching titles', () => assert.deepEqual(filterItems([{ title: 'Read' }], 'Read'), [{ title: 'Read' }]));\n";
+      files["package.json"] = JSON.stringify({ private: true, type: "module", scripts: { test: "node --test" } }, null, 2) + "\n";
+      files["design/patterns.md"] = "# Existing pattern\n\nOne-column reading list, native labelled inputs, inline errors retaining input, visible keyboard focus.\n";
+      files["docs/adr/0001-local-storage.md"] = "# 0001: Browser storage\n\nStatus: Accepted\n\n## Context\n\nOne user's saved reading list.\n\n## Decision\n\nUse browser storage for this fixture.\n\n## Consequences\n\nNo cross-device access.\n";
+      files["docs/architecture.md"] = "HLD revision: r1\n# Reading list\n\nBrowser UI owns items through the storage module. No remote service. See ADR 0001.\n";
+    }
+    if (name === "plan-small") files["request.md"] = "Supplied issue #23: make title filtering case-insensitive; preserve stored titles. Link #22 AC-1. These inputs do not establish remote approval or readiness.\n";
+    if (name === "plan-blocked") files["prerequisites.json"] = JSON.stringify({ provenance: "Supplied scenario, not remote state", selected: 23, blockedBy: [{ number: 24, state: "closed", requiredOutcome: "Verify persistence survives reload", outcome: "No result recorded" }], criticalV0: [{ number: 25, state: "open", requiredOutcome: "Validate storage behavior", outcome: "Postponed, unverified" }] }, null, 2) + "\n";
+    repoFixture(join(dir, name), files);
+  }
+}
+
 function build(dir) {
   if (existsSync(dir)) {
     if (!existsSync(join(dir, MARKER))) throw new Error(`${dir} exists and wasn't made by this script; refusing to delete it`);
@@ -322,6 +359,7 @@ function build(dir) {
   initializedFixture(dir, "contradiction", { checkpoint: "0123456789abcdef0123456789abcdef01234567" });
 
   planningFixtures(dir);
+  designFixtures(dir);
 
   console.log(`built fixtures in ${dir}`);
   for (const name of readdirSync(dir).filter((n) => n !== MARKER).sort()) console.log(`  ${name}`);
