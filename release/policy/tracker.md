@@ -1,11 +1,11 @@
 # Tracker reads and writes
 
-Read this before discovery, spec or capture in a tracked project, and before reconciling any of
-those operations. Follow [authority](authority.md#approved-writes),
+Read this before any tracked writing operation and before reconciling its writes. Follow [authority](authority.md#approved-writes),
 [evidence](evidence.md) and [sources](sources.md). Init retains its repository/label procedure.
 
 Contents: [target and reads](#target-and-reads) · [draft and batch](#draft-and-batch) ·
-[apply](#apply) · [recovery](#recovery) · [Basis](#basis)
+[apply](#apply) · [maintained comments](#maintained-comments) ·
+[native dependencies](#native-dependencies) · [recovery](#recovery) · [Basis](#basis)
 
 ## Target and reads
 
@@ -44,6 +44,14 @@ Show one combined result, split into local and GitHub parts with dependencies an
 optional captures, scope approvals, labels and relationships. Show exact text, targets and old/new
 body lines. Publishing text and recording scope approval are distinct choices. A marked issue-number
 reference may resolve from a prior batch item; show that substitution explicitly.
+
+Include the local bookkeeping part in that same draft, even when tracker access is blocked. Show
+the batch record's exact initial content, draft-file paths and their content or an unambiguous
+reference to the exact body already shown, plus planned readback updates and temporary-file cleanup.
+Do not defer these writes to a second approval after the step result. Unknown IDs, versions and
+commits stay explicit readback substitutions; unresolved evidence blocks application, not drafting.
+The user may approve an independent local artifact without approving this bookkeeping or any
+tracker write.
 
 Tracked writes require a git repository and ignored `.looped-in/state/`. Verify with
 `git --no-optional-locks check-ignore -q .looped-in/state/x.md`; if not ignored, stop dependent
@@ -91,6 +99,53 @@ Whole-body edits can race between read and write. Readback detects some conflict
 that an intervening edit was not overwritten. Timestamps are version checks, not atomic-write
 or exact-content guarantees. Report this residual risk; never claim these steps close that race.
 
+## Maintained comments
+
+Find UX/plan candidates by their first line under
+[evidence](evidence.md#design-and-plan-approvals), reading every comment page. Duplicate candidates
+stop for the user; never choose the latest. For zero candidates draft a create; for one draft an
+edit naming its exact numeric comment ID, old version and full old/new text. Never use edit-last.
+Keep the spec body and unrelated comments unchanged. Preserve existing batch keys when editing.
+
+After approval, reread that exact comment and compare full text/version with the draft, then use
+`gh api --method PATCH repos/<owner>/<name>/issues/comments/<comment_id> -F body=@<draft-path>`.
+Read it back using `gh api repos/<owner>/<name>/issues/comments/<comment_id>` and read edit
+metadata through GraphQL as needed. Confirm exact text, author, ID and version before posting any
+dependent approval. This is a whole-body update with the same concurrency limitation as issue
+bodies: intervening edits may be overwritten between read and write despite readback.
+
+For a later approval-only invocation require retained exact approved text from the session or
+finished batch, compare current target and upstream versions, and stop for a new draft on drift.
+After an unknown create/edit reconcile the target and all candidate comments before retrying.
+
+## Native dependencies
+
+Read native parent/sub-issues and blocked-by/blocking links separately. Follow every GraphQL
+connection's `pageInfo` cursor, including nested connections, or every REST pagination link.
+Read relevant connected issues until the prerequisite graph is complete enough for cycle and
+readiness checks. Incomplete reads leave those conclusions unknown, never empty or ready.
+For REST, use `gh api --method GET repos/<owner>/<name>/issues/<number>/dependencies/blocked_by -f per_page=100 --paginate`
+and the corresponding `dependencies/blocking` path for outgoing relationships.
+Read actual required outcomes, not only closed state. Priority never implies a prerequisite.
+
+Inspect installed `gh issue create --help` and `gh issue edit --help` and current official API
+support before writes. Where supported, create with `--blocked-by <number-or-URL>`; edit with
+`--add-blocked-by <number-or-URL>` or `--remove-blocked-by <number-or-URL>`. Use native parent
+links for hierarchy, not blocked-by. Implementation issues have no epic/feature level label.
+
+For hosts lacking those flags, resolve each issue's REST `id` with
+`gh api repos/<owner>/<name>/issues/<number>`. Add a prerequisite using
+`gh api --method POST repos/<owner>/<name>/issues/<dependent-number>/dependencies/blocked_by -F issue_id=<blocker-id>`.
+Remove using `gh api --method DELETE repos/<owner>/<name>/issues/<dependent-number>/dependencies/blocked_by/<blocker-id>`.
+REST `issue_id` is not the human issue number; never substitute the latter. CLI flags instead
+use numbers/URLs. An unavailable supported API blocks that relationship, not permission to fake it.
+
+Draft edge direction, targets, expected old/new relationships and dependency order explicitly.
+Create approved labels before issues using them; parents/blockers before dependent creates or
+links. Read back actual native relationships after each write. On unknown outcome, reread the
+relationships of both targets, match the approved change and do only confirmed missing work after
+the recovery decision. Never blindly repeat an add/remove or infer success from issue creation.
+
 ## Recovery
 
 An unfinished batch takes priority on the next invocation. Read it as evidence, reread remote state,
@@ -109,11 +164,19 @@ missing. Multiple key matches, changed content, incomplete reads or indistinguis
 for the user. If GitHub is unavailable, name exactly what the user must inspect. Never retry blind.
 
 When all approved items are read back, mark the record finished and remove only this batch's draft
-files. Keep approved body text and confirmed versions in the finished record for later approval.
+files. Keep exact approved issue and comment text, upstream bindings, local artifact versions and
+confirmed readbacks in the finished record for later approval.
 Delete a finished record only when the next approved batch starts, after carrying forward any
 still-needed approval evidence. Preserve unfinished records and their drafts.
 
 ## Basis
+
+- [Update comment](https://docs.github.com/en/rest/issues/comments#update-an-issue-comment) and
+  [native dependencies](https://docs.github.com/en/rest/issues/issue-dependencies), checked
+  2026-11-08, revisions not recorded, support exact numeric IDs and native prerequisite writes.
+  Packaged CLI help was 2.103.3, with blocked-by flags; inspect the invoking host anew.
+  Documentation establishes provenance, not remote runtime or concurrency proof.
+
 
 Packaged research checked 2026-11-07, revisions not recorded unless noted:
 

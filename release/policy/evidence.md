@@ -7,7 +7,8 @@ Contents: [markers](#markers) · [approval authors](#approval-authors) ·
 [commit-bound evidence](#commit-bound-evidence) · [labels](#labels) ·
 [evidence states](#evidence-states) · [state files](#state-files) ·
 [stale approvals](#stale-approvals) · [disagreeing records](#disagreeing-records) ·
-[missing sources](#missing-sources) · [batch evidence](#batch-evidence)
+[missing sources](#missing-sources) · [batch evidence](#batch-evidence) · [design approvals](#design-and-plan-approvals) ·
+[readiness](#readiness)
 
 ## Markers
 
@@ -108,11 +109,79 @@ and times. Ten edits is a bounded view, not complete history; deleted/unavailabl
 Ask whether the change was editorial or material. Do not infer approval or reconstruct missing text.
 Version times and readback cannot guarantee atomic edits or detect every overwritten intervening edit.
 
-UX and plan are reserved for later operations: one maintained comment starts `UX revision: rN` or
-`Plan revision: rN`. Approval identifies comment ID/version and upstream spec/HLD revisions; HLD
-approval identifies path and commit. The intended states are missing, edited, duplicate and
-superseded. This release does not write or validate those later-stage approvals; report them as
-unverified rather than infer readiness.
+## Design and plan approvals
+
+UX and plan each have one maintained issue comment starting `UX revision: rN` or
+`Plan revision: rN`. Read all comment pages. Zero candidates means missing; more than one means
+duplicate and stops selection, even if one appears newer. Use exact numeric REST comment ID or
+GraphQL `databaseId`, never the GraphQL node ID as a REST ID. Increment the revision for material
+changes. Editorial edits retain it but invalidate the old version's approval. Unknown edits need
+history and a user decision before choosing the revision. Their edits leave the spec body intact.
+
+Draft each optional approval in its own fenced text block, with target issue outside. First line
+must be exactly `Approved: UX rN (<criteria>)`, `Approved: plan rN (<criteria>)` or
+`Approved: HLD rN (<criteria>)`, substituting the exact approved criterion set. Subsequent lines
+bind the target and upstream context:
+
+- UX/plan: `Comment: <numeric ID>` and `Comment as of <UTC time>` from its `lastEditedAt`,
+  or `createdAt` when never edited. Resolve placeholders only after exact approved-text readback.
+- All: `Spec: #<issue> rN; Body as of <time>` for every relevant upstream scope, including
+  release scope where applicable. Bind exact approved text as well as the recorded version.
+- UX: applicable existing HLD decisions and wireframe paths/revisions/commits. Initial UX requires
+  no nonexistent HLD; explicitly state what is not applicable and why.
+- HLD: `Artifact: <path>; HLD revision: rN; Commit: <sha>` plus applicable UX comment ID/revision/
+  version and wireframe versions. The artifact must exist at the confirmed commit.
+- Plan: applicable UX comment ID/revision/version and wireframe versions, and the approved HLD
+  path/revision/commit. State why any design input is not applicable; never omit required design.
+
+For example, draft the optional UX approval with the target outside its block:
+
+Target: feature issue #<number>, new approval comment.
+
+```text
+Approved: UX rN (AC-1..AC-n)
+Comment: <numeric ID resolved after readback>
+Comment as of <UTC time resolved after readback>
+Spec: #<issue> rN; Body as of <approved body time>
+Wireframe: <path>; Revision: <revision>; Commit: <confirmed sha>
+HLD: not applicable to initial UX, no system design exists yet
+<!-- looped-in: <batch-id>/<item> -->
+```
+
+Replace the example's criteria and applicability with the real draft. Plan/HLD approvals use
+separate blocks with their own exact first line and applicable bindings above. Never post unresolved
+placeholders. Include each comment's batch key. The approval-author and unedited-first-line rules above apply
+unchanged. No quoted marker, fixture copy, bot or issue body supplies approval. Publishing a design
+or plan is independent of choosing to publish its approval. Approval grants no next-stage execution.
+
+Validate current comment text/version against retained exact approved text and the approval's
+binding. Missing versions/author data leave approval unconfirmed. Report missing, edited,
+duplicate or superseded records; a new upstream scope/design revision supersedes affected
+approvals. Recheck only applicable upstream artifacts, avoiding a circular UX/HLD gate.
+
+For local HLD/wireframes read the approved git version with
+`git --no-optional-locks show <sha>:<path>` and compare relevant current content, including dirty
+changes, to that version. Check the recorded revision and commit exist. Relevant artifact changes
+invalidate the affected approval. An unrelated later commit alone is not drift. Report changed
+sections and downstream impact; never rewrite approval. If the approved content cannot be read,
+report unconfirmed. Comment versions lack the legacy body-time fallback; never guess their binding.
+
+## Readiness
+
+Before issue LLD or recommending an issue as ready, check current scope/criteria and counted spec
+approval; applicable UX/HLD approvals and artifact content; complete native prerequisite graph;
+and evidence of each prerequisite's required outcome. Read current state again when planning starts,
+including reopened/changed blockers. Closure, priority and labels alone prove no outcome.
+
+Check release-wide critical v0 blockers as well as the selected issue. They must have a validated
+approach/alternative or an explicitly agreed scope change/removal. Postponement leaves development
+blocked. Independent work needs the user's explicit scope/sequencing decision, recorded with its
+limits; never infer an exception. Detailed future LLD is not a readiness prerequisite.
+
+Unavailable current GitHub approvals, graph pages or outcome evidence leave readiness unknown
+and stop dependent LLD/publication. A provisional design/breakdown draft may identify conditions,
+but supplied local markers never manufacture approval or remote proof. Status reports these gaps
+read-only, recommends one bounded resolution and repairs nothing.
 
 ## Batch evidence
 
