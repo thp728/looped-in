@@ -5,7 +5,7 @@ invoke one skill, `/looped-in`, in Cursor, Codex or T3 Code. It reports where a 
 explains how to use the workflow, and runs one bounded step at a time, stopping whenever a decision
 is yours.
 
-Status: pre-release. This working version has ten operations:
+Status: pre-release. This working version has fourteen operations:
 
 - `/looped-in` reports the project's status. It runs no checks and writes nothing.
 - `/looped-in qna <question>` explains how to use looped-in. It never runs what it recommends.
@@ -22,15 +22,21 @@ Status: pre-release. This working version has ten operations:
 - `/looped-in breakdown [#<n>]` maps committed criteria to issues and native prerequisites.
 - `/looped-in plan #<n>` checks readiness and drafts one maintained issue-plan comment.
 
-Planning writes require an exact draft and approval. Every invoked step shows relevant method
+- `/looped-in implement #<n>` builds one explicitly authorized issue through checks/checkpoint.
+- `/looped-in checkpoint #<n>` saves eligible local work with retained authority.
+- `/looped-in walkthrough #<n>` presents one scenario for an explicit user verdict.
+- `/looped-in review #<n>` obtains one fresh spec/standards review; you select every fix.
+
+Slice 4 has completed local behavior sessions; acceptance remains pending.
+Planning writes require an exact draft and approval. Every invoked step is required to show relevant method
 citations and distinguishes packaged evidence from sources checked now. Local-only experiment
-planning needs no GitHub. This release runs no experiments or implementation. GitHub write,
+planning needs no GitHub. Experiment execution and publication remain unavailable. GitHub write,
 reconciliation and approval-author behavior remain unverified on this Mac; drafts and local-only
-behavior are the available behavioral test scope. Codex CLI sessions exercised planning drafts,
-approved local artifacts, ADR supersession and blocked implementation. See
-[the coverage record](docs/testing.md#slice-3b-acceptance-and-coverage-boundary) for results and limits.
+behavior are the available behavioral test scope. Codex CLI sessions exercised planning, bounded implementation, checkpoints, walkthrough and fresh
+review. Three follow-up replies omitted required citations; the coverage record retains those
+misses. See [the coverage record](docs/testing.md#slice-4-behavioral-verification) for results and limits.
 Local design artifacts can be separately approved and committed;
-bootstrap remains a drafted issue, and implementation is unavailable until slice 4.
+bootstrap remains a drafted issue until explicitly authorized implementation.
 
 Codex uses `$looped-in` in place of `/looped-in`.
 

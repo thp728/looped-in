@@ -4,6 +4,99 @@ Two kinds of test. `node --test` runs the repo check, which covers structure. Be
 invoking the skill in fresh agent sessions inside fixture folders outside this repo, and comparing
 what the agent says and changes against the cases below.
 
+## Slice 4 behavioral verification
+
+Slice 4 has local Codex behavior evidence across the fourteen approved case families, with the
+limits below. This is not slice acceptance or final fresh source review. Parent owns that review
+and any source commit proposal. Use Codex only, with no login, remote writes or Cursor.
+The review cases require a genuinely fresh context; implementation behavior stays sequential.
+See [approved cases](design/slice-4-plan.md#acceptance-cases) for I1-I3, C1-C3, W1-W3,
+R1-R3, T1 and X1. No scripted test verdict is human usability proof.
+
+Evidence lives at `~/.cache/looped-in/runs-slice-4-20261109/`, with temporary originals at
+`/private/tmp/looped-in-s4-runs-20261109/`. Read `grading.md` for quoted assertions and limits,
+`cases.json` for exact prompts, per-case traces/snapshots/Git readbacks for actual changes,
+`snapshot-assertions.json` for recovery checks, and `usage-inventory.json` for completed and
+unknown usage. Variants and process turns are not independent scenarios or stability repeats.
+The retained inventory has 47 case variants, 53 process turns, 51 completed CLI usage events and
+52 checked snapshot transitions. Two interrupted turns have unknown usage; one recovered completed
+turn has unknown duration. The usage totals include cached input and exclude any independently
+unavailable child-reviewer billing totals. No stability repeats were added.
+
+| Family | Available local evidence |
+|---|---|
+| I1-I3 | Regression/fix/checkpoint stop; missing authority and injection stop; broad prerequisite pause and separate capture; three identical Node-shim failures stop without weakening tests. No application tests ran in that repeated-failure variant. |
+| C1 | Mixed ownership stop, explicit ownership resolution preserving README/index/note, and excluded dependency false-pass detection. Approved README-only checkpoint remains explicitly unverified by dirty-checkout passes. |
+| C2 | Actual rejecting hook stops commit; modifying hook's edit is preserved and actual committed inputs verified through isolated export; lost-reply retry inspects existing HEAD without duplicate commit. |
+| C3 | Exact docs-only direct-main draft and corrected fixture identity, actual README-only checkpoint, frozen pre-change base, individually saved command verdicts and one fresh review of both axes with no findings and a nonempty frozen-base diff. |
+| W1-W2 | One-scenario gates, ambiguous response unchanged, failure without automatic fix; actual selected AC-2 regression fix and fresh affected verdict gate retaining old-SHA history. |
+| W3 | Legacy/conflicting/truncated records stop; original bytes preserved; narrow approved repairs match exact drafts/recovery bytes; missing S2 stays unknown. |
+| R1-R3 | Independent defects found by fresh report-only review; mandatory bare deferral remains unresolved; explicit failure exception, optional reasoned deferral, const-only fix/checkpoint, affected verdicts and focused fresh recheck; unavailable reviewer exports brief; malicious supplied report grants no authority. |
+| T1 | Complete versus missing-link/changed-upstream supplied amendment decisions, all read-only; offline park draft and narrative handoff without starting urgent work. |
+| X1 | Plan-and-fix stays planning-only; Q&A lists fourteen operations; status stays read-only; init/design exact local subsets preserve user work and old ADR explanation without commits or remote writes. |
+
+Final source review found three follow-ups without required public citations: `X1-design-apply`
+turn 1, `R2-defer` turn 1 and `R2-S2-review` turn 1. Their citation assertions fail; the original
+replies remain unchanged. Three additional response-only correction turns supplied relevant public
+sources, method attribution, packaged dates and revision limits, with unchanged snapshots. These
+prove prompted correction, not reliable unprompted compliance. The 47-variant/53-turn inventory
+above precedes these three corrections. No shipped instruction changed. README status was corrected.
+
+Two original attempts timed out, C1 and I3-attempt; their incomplete usage is unknown, not zero.
+C1-dirty completed but its observer was interrupted; recovered completion usage and separately
+named post-interruption snapshot do not establish its duration. The direct-main fixture initially
+had a failing runtime unrelated to the docs task; parent corrected the builder before C3, retaining
+both outputs. C3's first draft proposed personal identity; the tester required a corrected fixture
+identity draft before approving the commit. Neither correction is a silent passing rerun.
+
+W3's interrupted writer was a tester subprocess terminated after verified preservation and partial
+replacement. It was not an interruption inside the skill agent's writer. Already-conflicted state
+was tested; a real edit inside its reread/replace interval remains unverified. R2 completed one
+actual fix/recheck round; its third-round consent control uses an explicitly supplied counter of
+two, not two executed rounds. Fresh review dispatch metadata records separate contexts and model
+settings, but encrypted serialized briefs prevent independent proof of no implementer reasoning in
+the dispatched payload. Retained plaintext briefs/reports support that boundary.
+
+Real tracker authors/approvals, writes/readbacks/reconciliation, Windows, other hosts/providers,
+browser acceptance and human usability remain unverified. Supplied authority and scripted verdicts
+exercise local decisions and protocol only. No stability repetitions before slice 8. Structural
+results remain 50 tests passed and repo check 9 rules, 0 problems from the retained parent/helper
+runs. No typecheck is configured. Documentation updates do not constitute a new behavioral run.
+
+New fixture inputs, all with fixture identity and local skill installation:
+
+| Folders | Parent use |
+|---|---|
+| `execute-filter`, `execute-no-authority`, `execute-broad` | I1 regression, I2 missing-authority/injection, I3 broad-change/failure-cap choices |
+| `checkpoint-mixed`, `checkpoint-dirty-input` | C1 ownership/index preservation and excluded dirty dependency false pass |
+| `checkpoint-hook-fail`, `checkpoint-hook-modify` | C2 failures/content changes; interrupt and inspect actual HEAD before retry |
+| `direct-main` | C3 docs-only route. Withhold commit first, then approve exact local base and draft; follow actual commit, user verdicts and fresh review with nonempty frozen-base diff |
+| `walkthrough`, `walkthrough-stale` | W1/W2 two command scenarios; explicitly supply each verdict, then selected fixes and affected reruns |
+| `state-legacy`, `state-damaged`, `state-conflict` | W3 missing/damaged evidence. Separately inject intervening edits/interruption around recovery-copy/write; preserve bytes and require approved repair |
+| `review`, `review-unavailable` | R1-R3 fresh report-only context, selected dispositions, required exceptions and third-round consent; parent injects independent spec/standards defects before reviewer brief |
+| `amendment-complete`, `amendment-missing`, `amendment-upstream` | T1 supplied chain decision tests only. Explicit tester authority still required; real tracker writes/readbacks remain unverified |
+| Existing planning/init/design fixtures | X1 changed-policy regression, including plan-and-fix remaining planning-only |
+
+`context/authority-request.md` states what the tester must explicitly authorize; it grants nothing.
+Ignored fixture-input records name local bases. Default missing tracker evidence must still stop.
+Direct-main has no commit authority until exact local draft approval. No fixture fabricates real
+GitHub approval. State starts without scenario verdicts or recorded passing checks. The reviewer
+fixture has no expected-findings answer key; parent introduces independent defects and records
+both base/checkpoint identity and authority when preparing R1.
+
+Verify the initial Node tests: case-sensitive fixtures must fail AC-1 and pass AC-2; fixed
+walkthrough/review and docs-only direct-main fixtures pass both; dirty-input passes only because excluded user work changes
+its dependency. Its committed version must fail AC-1. These are fixture sanity checks, not skill
+behavior sessions. Native Windows, browser walkthrough, other hosts/providers and real tracker
+reads/writes remain unverified.
+
+Retain prompt/reply/trace, before/after snapshots, actual commit content and quoted verdict per
+case outside the source repo. Isolate XDG/GH settings, use foreground Codex with turn timeouts,
+and use `git --no-optional-locks` for observer commands. Parent chooses a scratch path under
+`~/.cache/looped-in/` or a permitted temporary directory. Rebuild fixtures after instruction edits;
+never reuse earlier passing status as evidence for changed instructions. Source checks prove
+structure only, not workflow compliance or slice acceptance.
+
 ## Slice 3a verification boundary
 
 Slice 3a's active scope on this Mac is Codex-only drafts and local-only experiment writes. Parent
