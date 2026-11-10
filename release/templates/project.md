@@ -11,6 +11,9 @@
 - default branch: main
 - review profile: <lean | expanded>
 
+Execution defaults are in the release's settings policy. Record deliberate changes under Overrides;
+candidate direct-main categories grant no commit or publication authority.
+
 ## Overrides
 
 Each override says what it changes, the default it replaces, why, and the release it was written

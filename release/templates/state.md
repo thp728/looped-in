@@ -1,31 +1,64 @@
-<!-- looped-in progress for one issue. Local only, never committed. Holds no secret values. -->
+<!-- looped-in progress for one issue. Local only, ignored and untracked. No secrets. -->
 # Issue #<n> progress
 
-- issue: <issue URL>
-- branch: <n>-<slug>
-- route: <experiment | small change | planned feature>
-- position: <where the issue stands, for example "walkthrough, scenario 3 of 5">
-- spec: r<N>, approval comment <URL>
-- checkpoint: <full commit ID>
+- issue: <URL; distinguish supplied context from verified remote>
+- branch: <n>-<slug> or explicitly approved direct-main
+- route: <small change | planned feature>
+- position: <operation and pending decision>
+- base: <full frozen pre-change SHA, including direct-main; accepted local-base limits>
+- checkpoint: <full actual SHA, or not created>
 - updated: <ISO 8601 time>
+- fix round: <number, further-consent evidence if required>
+
+## Scope and authority
+
+- spec: <revision, criteria, approval text/author/version and exact approved text reference>
+- design: <applicable UX comment/version, wireframe/HLD/ADR versions and commits>
+- plan: <numeric maintained comment ID, original approved revision/version/text and approval>
+- execution: <explicit issue instruction, transcript or retained approval record, scope/limits>
+- upstream: <exact original bindings; unchanged or stop>
+- exceptions: <explicit user decision and reason; preserve failed/unverified observations>
+- artifact approval: <current approved | amended artifact not newly approved | unknown>
+- resume authority: <bounded original authority plus complete chain | blocked, with evidence>
+
+## Routine amendment chain
+
+For each link retain exact before/after text, old/new versions, reason, unchanged upstream,
+authority and confirmed readback ID/version/text. Link outputs must equal subsequent inputs and
+the current maintained comment. Pending proposals remain unapplied and block dependent code.
 
 ## Checks
 
-| command | result | at commit | when |
-|---|---|---|---|
+| command | actual result | checkpoint or working inputs | relevant input scope and environment limits | when |
+|---|---|---|---|---|
+
+Record correspondence across dependencies/tests/config/untracked inputs, hook changes and affected
+reruns. A dirty checkout's pass does not prove excluded content at the checkpoint.
 
 ## Scenarios
 
-| id | criterion | verdict | at commit | note |
-|---|---|---|---|---|
+| id | criterion | setup/removal and steps | expected | exact user verdict | observed result | at SHA | current/stale and reason |
+|---|---|---|---|---|---|---|---|
 
-Verdict is one of: passed, failed, pending.
+Verdicts: passed, failed, blocked, pending, accepted-gap. Keep observed failure with an accepted
+exception. Retain historical entries at original SHAs; missing verdicts remain unknown.
 
 ## Findings
 
-| id | basis | impact | decision | status |
-|---|---|---|---|---|
+| stable id | spec/standards axis | basis and reference | impact | location/evidence/problem/smallest fix | user decision/reason/evidence | status and SHA |
+|---|---|---|---|---|---|---|
+
+Mandatory breaches need a fix, evidenced dismissal, explicit scope amendment or accepted exception.
+Bare deferral resolves only optional improvements. Record fresh review/recheck context and coverage.
+
+## Pending remote changes
+
+<unapplied routine amendments, separately drafted labels/captures; unknown readbacks and limits>
+
+## Conflicts and recovery
+
+<contradictions, damaged records, inspected evidence, approved repair and recovery-copy path>
 
 ## Next
 
-<the next scenario or decision>
+<one exact action/decision with target, scope and stopping point; no automatic next issue>

@@ -5,13 +5,15 @@ Read this before any tracked writing operation and before reconciling its writes
 
 Contents: [target and reads](#target-and-reads) · [draft and batch](#draft-and-batch) ·
 [apply](#apply) · [maintained comments](#maintained-comments) ·
-[native dependencies](#native-dependencies) · [recovery](#recovery) · [Basis](#basis)
+[routine amendments](#routine-plan-amendments) · [native dependencies](#native-dependencies) · [recovery](#recovery) · [Basis](#basis)
 
 ## Target and reads
 
 Use the `tracker` GitHub URL in project settings. Name `--repo <owner>/<name>` on each issue or
 label command. `gh api` takes no `--repo`: name REST paths explicitly and pass GraphQL owner,
-name and number as `-F` variables. Read only until the combined draft is approved.
+name and number as `-F` variables. Planning and other drafted writes read only until the combined
+draft is approved. Explicit execution's narrow [routine amendment](#routine-plan-amendments)
+exception instead uses retained execution authority and its exact chain.
 
 Run `gh auth status`, read `gh api user` for the login and `gh api repos/<owner>/<name>` for the
 owner's login/type. Count human approvers as [evidence](evidence.md#approval-authors) defines. Read author type
@@ -117,6 +119,29 @@ bodies: intervening edits may be overwritten between read and write despite read
 For a later approval-only invocation require retained exact approved text from the session or
 finished batch, compare current target and upstream versions, and stop for a new draft on drift.
 After an unknown create/edit reconcile the target and all candidate comments before retrying.
+
+## Routine plan amendments
+
+Only within explicit issue-execution authority, amend the single maintained plan comment for
+routine implementation detail without another draft prompt. Retain the original exact approved
+text, numeric comment ID/version, approval and upstream bindings, plus explicit execution
+instruction. Follow [active authority](evidence.md#active-execution-authority). This exception
+changes neither ordinary readiness nor the gates for new scope, design, captures or labels.
+
+Before each edit reread the exact ID, complete text/version and upstream bindings. Compare to
+the last confirmed chain link, preserving intervening edits; unexplained differences stop.
+Record exact before/after, reason, unchanged upstream bindings and retained authority in ignored
+state before writing. Use the maintained-comment PATCH/readback procedure, confirming exact
+text, ID, author and new version. Append that readback to the chain; each output must match the
+next input and current comment. Never derive authority from revision increments alone, forge an
+approval or call the latest artifact newly user-approved. Report that artifact's approval state
+separately from retained execution authority.
+
+A missing link, material change or altered upstream binding stops dependent work for revised
+agreement. Offline proposals stay pending and unapplied in ignored state; dependent code waits.
+After an unknown result inspect the comment and reconcile exact content before any retry. The
+usual read/write race remains; this procedure claims no atomic update. Other tracker writes keep
+their exact combined draft and batch approval gates.
 
 ## Native dependencies
 

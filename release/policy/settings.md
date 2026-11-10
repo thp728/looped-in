@@ -3,7 +3,7 @@
 Where looped-in's settings live, how they combine, and what to do when they're missing or disagree.
 
 Contents: [three layers](#three-layers) · [finding each layer](#finding-each-layer) ·
-[project settings fields](#project-settings-fields) · [review profiles](#review-profiles) ·
+[project settings fields](#project-settings-fields) · [review profiles](#review-profiles) · [execution defaults](#execution-defaults) ·
 [machine settings fields](#machine-settings-fields) ·
 [precedence and conflicts](#precedence-and-conflicts) · [missing settings](#missing-settings) ·
 [examples](#examples) · [changing releases](#changing-releases) ·
@@ -69,6 +69,20 @@ Tracked experiments keep the record in their issue, not a duplicate here.
 
 Later releases add fields together with the operations that read them. Init writes the file from
 the template; see [templates/project.md](../templates/project.md).
+
+## Execution defaults
+
+- `direct-main categories`: docs, comments, config without runtime effect, restore fixes.
+  Project settings may narrow or deliberately override the candidate list. Categories grant no
+  permission: recommend an issue branch by default, confirm scope and deployment consequences,
+  then require an exact local commit draft for an explicitly selected direct-main route.
+  Pushing is unavailable until publication support exists.
+- `attempt limit`: three attempts at the same failure without new evidence.
+- `review-fix round limit`: two selected-fix rounds before further consent. Every round needs
+  user selection and scenario gates. Ask before a third with remaining findings and prior results.
+
+These are package defaults, optionally recorded as deliberate project overrides with reason and
+release. Apply the existing precedence/conflict rules; an override cannot silently widen authority.
 
 ## Review profiles
 

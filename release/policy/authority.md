@@ -48,7 +48,9 @@ destructive is a conflict: stop, quote it, and ask the user.
 
 ## Approved writes
 
-An operation that writes shows a draft first, then writes only what the user approved.
+Planning, init, captures, consequential scope/design changes and publication show exact drafts
+first, then write only what the user approved. The bounded exceptions below apply only to an
+explicitly authorized issue, never to status, qna, planning or a new issue.
 
 - The draft lists every write: each new file in full, each line added to an existing file, each line
   replaced (as the old line and the new one), each git command that changes state, each change to
@@ -68,16 +70,35 @@ An operation that writes shows a draft first, then writes only what the user app
   exists before trying again, and do only what is confirmed missing. If you can't look, ask the user
   to check, and name exactly what to look at. Never retry blind.
 
+## Bounded implementation
+
+Explicit authorization to implement a named reviewed issue plan permits routine code/test edits,
+relevant local checks, eligible issue-branch checkpoints and required ignored progress updates.
+Plan approval alone starts nothing. A walkthrough verdict or finding decision authorizes its
+required state update. Use [execution](execution.md) for mechanics and recovery and
+[verification](verification.md) for scenario/review gates. Neither policy grants new authority.
+
+Routine plan amendments within the same approved scope/design need no repeated prompt during
+this authorized execution. Follow the exact [tracker amendment chain](tracker.md#routine-plan-amendments)
+and [resume evidence](evidence.md#active-execution-authority). Other tracker writes still require
+exact drafts. No new approval comment is inferred or forged for the amended artifact.
+
 ## Local commits
 
 These rules apply whenever an approved operation includes a local commit. Commits stay local;
 pushing requires separate approval and the publication checks, unavailable in this release.
 
-- Commit only on the default branch. Off it, offer approved file writes without a commit.
-- Eligible paths are approved targets minus files the draft excluded for unaccounted user edits.
-  Name exact paths, message, identity and hooks in the draft. Without an approved commit, stage
-  and commit nothing. Never include unrelated staged changes.
-- `git add -- <paths>`, reread those files, then `git commit -m "<message>" -- <paths>`.
+- Init and design-artifact commits remain on the default branch under their exact approved drafts.
+- Explicit issue execution permits focused checkpoints on its issue branch under
+  [execution](execution.md#checkpoint). Standalone checkpoint needs retained execution authority
+  or an exact approved commit draft. Direct-main always requires its exact local draft approval.
+- Eligible paths are the authorized issue's changes, or exact approved targets for drafted writes,
+  excluding unaccounted user edits.
+  For drafted commits name exact paths, message, identity and hooks. Without applicable commit
+  authority, stage and commit nothing. Never include unrelated staged changes.
+- For exact drafted whole-file commits: `git add -- <paths>`, reread the files, then
+  `git commit -m "<message>" -- <paths>`. Issue checkpoints use the ownership and index rules in
+  [execution](execution.md#checkpoint); whole-file commands cannot isolate mixed hunks.
 - A hook or identity failure stops. Report written/uncommitted state; never use `--no-verify`,
   reset, restore or checkout to clean it up. Propose only the missing commit on resumption.
 - Read `git status --porcelain=v2` and `git show --stat HEAD`. Paths outside the approved set
@@ -93,7 +114,7 @@ instructions conflict with looped-in's, stop and ask the user.
 
 These need the user's explicit approval for the specific action, whatever operation is running:
 
-- any write that leaves the machine: push, tracker edits, comments, repository settings
+- any write that leaves the machine, except the narrowly authorized routine plan amendment above: push, other tracker edits, comments, repository settings
 - resetting or seeding a database, running or rolling back a migration
 - deleting files outside the change being made
 - `git reset --hard`, any force push, rewriting published history
