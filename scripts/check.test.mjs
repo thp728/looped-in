@@ -210,3 +210,19 @@ test("rule 8: references outside the table do not hide an omitted row", () => {
 test("rule 8: CRLF coordinator table passes", () => {
   assert.deepEqual(broken((dir) => edit(dir, "release/coordinator.md", (t) => t.replace(/\n/g, "\r\n"))), []);
 });
+
+for (const file of ["operations/implement.md", "operations/checkpoint.md", "operations/walkthrough.md",
+  "operations/review.md", "policy/execution.md", "policy/verification.md", "templates/review-brief.md"]) {
+  test(`rule 1: slice 4 required file ${file}`, () => {
+    fails(broken((dir) => rmSync(join(dir, "release", file))), 1, `release/${file}`);
+  });
+}
+
+for (const [label, change] of [
+  ["invocation", (t) => t.replaceAll("$looped-in", "looped-in")],
+  ["Basis", (t) => t.replace("## Basis", "## Background")],
+]) {
+  test(`rule 9: missing ${label}`, () => {
+    fails(broken((dir) => edit(dir, "release/operations/implement.md", change)), 9, "operations/implement.md");
+  });
+}

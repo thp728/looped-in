@@ -30,8 +30,9 @@ issue-body plan, application code, install, test run, seed/reset or implementati
 ## Stops at
 
 Failed or unknown readiness, before LLD; consequential unresolved choices; then exact comment
-and optional approval draft; then approved readback. Hand back to implementation, unavailable
-until a later release. Do not offer continue into implementation.
+and optional approval draft; then approved readback. If readiness and plan approval are confirmed,
+recommend explicitly implementing only this issue through checks/checkpoint, stopping before
+walkthrough. Say that continue starts that bounded action; approval alone does not start it.
 
 ## Output
 
@@ -69,7 +70,7 @@ changed bookkeeping paths and omitted critique. Distinguish provisional drafts f
    [approval binding](../policy/evidence.md#design-and-plan-approvals). Keep one plan comment,
    linking scope/design instead of copying them. Draft exact text and a separately optional
    approval. `approve` requires retained exact approved text, not just a marker or timestamp.
-   After publication/approval report implementation as unavailable in this release.
+   After publication/approval hand back as above; implement nothing during this operation.
 
 ## Basis
 

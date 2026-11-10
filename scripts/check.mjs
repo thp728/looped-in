@@ -17,9 +17,9 @@ const REQUIRED = [
   `${RELEASE}/operations/status.md`,
   `${RELEASE}/operations/qna.md`,
   `${RELEASE}/operations/init.md`,
-  ...["discover", "spec", "capture", "ux", "architecture", "breakdown", "plan"].map((name) => `${RELEASE}/operations/${name}.md`),
-  ...["tracker", "routes", "sources"].map((name) => `${RELEASE}/policy/${name}.md`),
-  ...["issue", "capture", "batch", "hld", "adr"].map((name) => `${RELEASE}/templates/${name}.md`),
+  ...["discover", "spec", "capture", "ux", "architecture", "breakdown", "plan", "implement", "checkpoint", "walkthrough", "review"].map((name) => `${RELEASE}/operations/${name}.md`),
+  ...["tracker", "routes", "sources", "execution", "verification"].map((name) => `${RELEASE}/policy/${name}.md`),
+  ...["issue", "capture", "batch", "hld", "adr", "review-brief"].map((name) => `${RELEASE}/templates/${name}.md`),
   `${RELEASE}/templates/wireframe.html`,
   `${RELEASE}/policy/authority.md`,
   `${RELEASE}/policy/settings.md`,
@@ -173,6 +173,15 @@ export function checkRepo(root) {
     }
   }
 
+  // 9. Every operation exposes both host invocations and a method provenance section.
+  for (const path of walk(join(root, RELEASE, "operations")).filter((p) => p.endsWith(".md"))) {
+    const text = readFileSync(path, "utf8");
+    if (!text.includes("/looped-in") || !text.includes("$looped-in")) {
+      problems.push(`9 ${at(path)} needs both invocation forms`);
+    }
+    if (!/^## Basis\r?$/m.test(text)) problems.push(`9 ${at(path)} needs a Basis section`);
+  }
+
   return problems;
 }
 
@@ -180,6 +189,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   const problems = checkRepo(root);
   for (const p of problems) console.log(`!! rule ${p}`);
-  console.log(problems.length ? `${problems.length} problems` : "repo check: 8 rules, 0 problems");
+  console.log(problems.length ? `${problems.length} problems` : "repo check: 9 rules, 0 problems");
   process.exitCode = problems.length ? 1 : 0;
 }

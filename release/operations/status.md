@@ -46,8 +46,8 @@ Checks    passed at a1b2c3d; HEAD is e4f5a6b, so stale
 Remaining scenarios 3, 4, 5; then review
 Waiting on you  nothing recorded
 Also      branch 7-old-fix is merged into main · worktree ../extra is still checked out
-Next      run the checks at HEAD, then resume scenario 3. Release v0.1.0 can't run checks;
-          run them yourself. Nothing started.
+Next      resume explicitly authorized implementation #12 to refresh affected checks/checkpoint,
+          stopping before scenario 3. Continue starts only that action. Nothing started.
 ```
 
 ## In a project
@@ -65,7 +65,8 @@ project root, and run every git command as `git --no-optional-locks -C "<project
    - `branch --format="%(refname:short)"` and `branch --merged <default branch>` for local branches
    - `worktree list --porcelain` for extra worktrees
 3. **Issue.** If the branch is named `<n>-<slug>`, the issue is `#<n>` and implementation has
-   started. Otherwise no issue is in progress on this branch.
+   started. On explicitly selected direct-main, use state and retained execution evidence to
+   identify the issue; a branch name alone cannot prove authority. Otherwise report no known issue.
 4. **State files.** Read unfinished `batch-*.md` records first. Report them as waiting on the user,
    without writing bookkeeping or retrying anything. Use [tracker recovery](../policy/tracker.md#recovery)
    for read-only remote reconciliation and recommend continuing only confirmed missing items.
@@ -75,6 +76,10 @@ project root, and run every git command as `git --no-optional-locks -C "<project
    `ls-files -- .looped-in/state/`; report any tracked state paths as a setup gap
    even when the ignore probe succeeds. Change no files or index entries. From the current
    issue's state file, take the route, position, checks, scenario verdicts, findings and next step.
+   Read [execution recovery](../policy/execution.md#interruption-and-state-replacement) and
+   [verification](../policy/verification.md) before classifying progress. Report damaged/conflicted
+   state as blocking; repair nothing. Legacy missing authority stays unknown. Report local
+   verification separately from integration, which remains unavailable.
    For the checkpoint and each result's commit, check that the commit exists and is in HEAD's
    history (`cat-file -e "<id>^{commit}"`, `merge-base --is-ancestor <id> HEAD`), and compare it
    with HEAD, as [evidence](../policy/evidence.md#commit-bound-evidence) describes. Keep the quotes
@@ -120,7 +125,10 @@ Apply [readiness](../policy/evidence.md#readiness) and complete
 [native dependency reads](../policy/tracker.md#native-dependencies) before naming a ready issue.
 A closed blocker lacking its outcome or an unresolved critical v0 dependency remains blocking.
 If the graph or upstream approval cannot be read, readiness is unknown. Recommend at most one
-ready issue to plan, starting none. Existing plan approval still grants no implementation here.
+ready issue to plan, starting none. Plan approval alone grants no execution. Apply
+[active execution authority](../policy/evidence.md#active-execution-authority) on resume: report
+amended artifact approval separately from retained bounded authority and complete exact amendment
+chain. Missing links or altered upstream stop dependent execution; repair no records.
 
 For local-only experiments report position from `## Experiment` in project settings, without GitHub.
 A project with no git has no branch/checkpoint evidence; skip git commands and say so. If tracker
@@ -159,8 +167,9 @@ unignored state folder) shows it incomplete, or nothing. State its scope and whe
 This release can run init, so for setting up or finishing setup say that "continue" starts init.
 It can also run discovery, spec, capture, UX, architecture, breakdown and issue planning. Recommend one supported action with target and stop,
 and say "continue" starts it. An unfinished batch takes priority as a recovery decision, not an
-invitation to start another batch. It cannot run checks, experiments or implementation;
-for those say what the user can do instead and do not offer "continue".
+invitation to start another batch. Implementation/checkpoint/walkthrough/review are available
+only with their prerequisites and explicit authority. Recommend at most one target/stop, never
+run checks in status. Experiments and publication remain unavailable; do not offer continue for them.
 
 ## Basis
 
