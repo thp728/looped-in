@@ -27,7 +27,7 @@ Never claim that exception proves remote freshness. Stacking requires an explici
 Direct-main candidates are in [settings](settings.md#execution-defaults). Confirm category, scope,
 repository rules and deployment consequences with the user. Behavior fixes are not automatically
 restore fixes. Exact local files/hunks, diff, message, identity and hooks need approval before
-checkpoint; no push is available. A branch remains the recommendation by default.
+checkpoint; pushing requires the separate [publish](../operations/publish.md) approval. A branch remains the recommendation by default.
 
 ## Implement within scope
 
@@ -38,6 +38,9 @@ Co-evolve checks for exploratory work; add no trivial tests or arbitrary coverag
 Pre-existing failures are findings. Stop if they prevent meaningful verification; otherwise
 report them and separately propose a [capture](../operations/capture.md) through its draft gate.
 No mandatory remote capture write blocks otherwise meaningful local work.
+
+For approved bootstrap/repair hook work, read [hooks](hooks.md) before configuration or install.
+Preserve existing managers; prove partial-stage and recovery behavior before enabling auto-staging.
 
 Implement coherent increments. Necessary local refactoring within agreed architecture is allowed.
 Broad required restructuring pauses affected work: explain the blocker, investigate the smallest
@@ -57,7 +60,7 @@ No unapproved migration, destructive seed/reset or paid operation. Report unknow
    never an add-all. Inspect the resulting staged and working content before committing. Use
    path-limited commits only when whole working files are eligible. Do not make empty commits,
    amend history, rebase, merge or delete branches as checkpoint housekeeping.
-3. Run existing hooks normally. Failure stops; never bypass or silently undo hook changes.
+3. Read [hook preservation/recovery](hooks.md#commit-and-recover) and run existing hooks normally. Failure stops; never bypass or silently undo hook changes.
    Read back actual commit, full committed diff and remaining index/working/untracked state.
    Check unrelated work is preserved; report any hook changes. A failed check may be retained in
    a WIP checkpoint but remains failed and blocks verification without an explicit exception.

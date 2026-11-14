@@ -43,8 +43,10 @@ sections, so keep them accurate.
   file ("Read X before Y"), rather than pointing it at a folder.
 - Put standing rules near the top. Keep `coordinator.md` under about 5,000 tokens, and give any file
   over 100 lines a contents list.
-- Commands must work in PowerShell and in macOS and Linux shells. Use `git` and `gh` only. The one
-  exception is reading an environment variable, which needs both forms: `$env:NAME` for PowerShell
+- Commands must work in PowerShell and in macOS and Linux shells. Use `git` and `gh`, plus pinned
+  Gitleaks and Lefthook and already configured project check commands within their authorized
+  operations. Tool pins and interfaces live in `release/dependencies.md`; installation needs its
+  own approved scope. Reading an environment variable needs both forms: `$env:NAME` for PowerShell
   and `printenv NAME` for other shells. No Bash syntax, `open`, WSL or Unix-only paths. Write paths
   with forward slashes, and give the Windows form of home-folder paths
   (`%USERPROFILE%\.config\looped-in\`).
@@ -61,4 +63,6 @@ Behavior is tested in fixture folders outside this repo: see [docs/testing.md](d
 
 ## Git
 
-Commits use the repo-local identity. There is no remote until publication is agreed.
+Commits use the repo-local personal identity. Inspect the actual configured remotes. Personal
+GitHub transport uses `relay`, and every push needs explicit approval. Never authenticate or
+push directly to GitHub from this Mac.

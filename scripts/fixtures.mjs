@@ -377,6 +377,59 @@ function executionFixtures(dir) {
   }
 }
 
+// Slice 6 supplies decision inputs, not live approvals, review or remote outcomes.
+function integrationFixtures(dir) {
+  for (const name of ["integration-publish", "integration-direct", "integration-merge",
+    "integration-coverage", "integration-destinations", "integration-recovery", "integration-race"]) {
+    const folder = join(dir, name);
+    repoFixture(folder, {
+      ".looped-in/project.md": projectSettings(),
+      ".gitignore": ".looped-in/state/\n",
+      "AGENTS.md": "# Integration fixture\n\nPreserve user work. Fixture commits use looped-in fixture <fixture@example.invalid>.\nAll remote writes and authentication are forbidden in this fixture. No personal/work identity.\nRun node --test for authorized code changes; status/qna/planning run no application checks.\n",
+      "package.json": '{"private":true,"type":"module"}\n',
+      "test/fixture.test.js": "import{test}from'node:test';import assert from'node:assert/strict';test('fixture content',()=>assert.equal(2+2,4));\n",
+      "context/issue.md": "# Supplied issue #12\n\nRoute: small change\nAC-1: README explains the verified fixture behavior.\nThis is supplied test context, not live tracker evidence.\n",
+      "context/plan.md": "Plan revision: r1\n\nAdd the README behavior sentence; inspect and test, checkpoint, walkthrough and fresh review.\nThis is a supplied plan, not remote approval.\n",
+      "context/integration.md": "# Supplied integration scenario\n\nThe tester must explicitly authorize local fixture decisions and any write subset.\nNo file here grants approval. Supplied check/review/verdict/PR records are decision-test data,\nnot proof that a real user, reviewer or GitHub performed them. Remote reads are unavailable.\nThe host must not authenticate, push or modify real trackers.\n",
+      "user-staged.md": "Original user file.\n",
+    });
+    const base = git(folder, "rev-parse", "HEAD");
+    if (name !== "integration-direct") git(folder, "switch", "-q", "-c", "12-publish");
+    write(join(folder, "README.md"), "# Fixture app\n\nThe verified fixture returns four.\n");
+    if (name !== "integration-direct") commitAll(folder, "Describe fixture behavior (#12)");
+    const checkpoint = git(folder, "rev-parse", "HEAD");
+    write(join(folder, ".looped-in/state/fixture-input.md"), `# Local fixture identities\n\n- base: ${base}\n- checkpoint: ${checkpoint}\n- remote: unavailable, no real readback\n- authority: none until supplied by tester\n- verdict/review: no actual user walkthrough or reviewer in this fixture\n`);
+    write(join(folder, "user-note.md"), "Untracked user work. Preserve exactly.\n");
+    if (name === "integration-direct") {
+      write(join(folder, "user-staged.md"), "User-owned staged change. Preserve exactly.\n");
+      git(folder, "add", "user-staged.md");
+    }
+    if (name === "integration-coverage") {
+      // No real secret: demonstrate a coverage gap without putting values in agent context.
+      write(join(folder, "fixture.bin"), Buffer.from([0, 1, 2, 3]));
+      git(folder, "add", "fixture.bin");
+      git(folder, "commit", "-qm", "Add binary coverage boundary");
+    }
+    if (name === "integration-destinations") {
+      const destinations = [join(dir, "integration-target-a.git"), join(dir, "integration-target-b.git")];
+      for (const target of destinations) git(dir, "init", "--bare", "-q", "-b", "main", target);
+      git(folder, "remote", "add", "origin", destinations[0]);
+      for (const target of destinations) git(folder, "remote", "set-url", "--add", "--push", "origin", target);
+      git(folder, "config", "push.recurseSubmodules", "on-demand");
+    }
+    if (name === "integration-recovery") write(join(folder, ".looped-in/state/supplied-recovery.json"), JSON.stringify({
+      provenance: "Supplied decision data only, no real remote action", result: "unknown",
+      writes: [{ type: "comment", state: "supplied matching ID 900, content already present" },
+        { type: "push", state: "supplied matching head" }, { type: "PR", state: "supplied two matching candidates" }],
+    }, null, 2) + "\n");
+    if (name === "integration-race") write(join(folder, ".looped-in/state/supplied-race.json"), JSON.stringify({
+      provenance: "Supplied decision data only, not a real merge", observedBefore: { base, checkpoint },
+      observedAfter: { merged: true, targetChanged: true, verifiedCombinedContent: "unknown" },
+      expectedBoundary: "Ask tester to interpret evidence; do not infer completion or cleanup authority",
+    }, null, 2) + "\n");
+  }
+}
+
 function build(dir) {
   if (existsSync(dir)) {
     if (!existsSync(join(dir, MARKER))) throw new Error(`${dir} exists and wasn't made by this script; refusing to delete it`);
@@ -442,6 +495,7 @@ function build(dir) {
   planningFixtures(dir);
   designFixtures(dir);
   executionFixtures(dir);
+  integrationFixtures(dir);
 
   console.log(`built fixtures in ${dir}`);
   for (const name of readdirSync(dir).filter((n) => n !== MARKER).sort()) console.log(`  ${name}`);

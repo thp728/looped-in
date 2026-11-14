@@ -51,6 +51,17 @@ exception. Retain historical entries at original SHAs; missing verdicts remain u
 Mandatory breaches need a fix, evidenced dismissal, explicit scope amendment or accepted exception.
 Bare deferral resolves only optional improvements. Record fresh review/recheck context and coverage.
 
+## Integration
+
+- scans: <actual commands/date/tool/config/ignore/head/index/coverage/results/limits; no values>
+- publication: <draft/approved/blocked/unknown/confirmed; exact destination/ref/head and approval>
+- completion comment: <one exact numeric ID/URL/version/text reference or missing/ambiguous>
+- PR: <actual URL/head/base; user inspection evidence, or unknown>
+- merge: <exact approval/expected head/base; actual outcome/commit/content evidence, or unknown>
+- completion: <comment update, closure, main update and cleanup; each approval and readback>
+
+Keep integrated-but-unverified distinct from completed. Historical check/verdict SHAs stay intact.
+
 ## Pending remote changes
 
 <unapplied routine amendments, separately drafted labels/captures; unknown readbacks and limits>

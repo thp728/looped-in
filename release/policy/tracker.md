@@ -1,7 +1,8 @@
 # Tracker reads and writes
 
 Read this before any tracked writing operation and before reconciling its writes. Follow [authority](authority.md#approved-writes),
-[evidence](evidence.md) and [sources](sources.md). Init retains its repository/label procedure.
+[evidence](evidence.md) and [sources](sources.md). Init retains its repository/label procedure. Publication/merge and their uncertain outcomes also
+require [integration](integration.md); issue recovery alone does not recover a PR or push.
 
 Contents: [target and reads](#target-and-reads) · [draft and batch](#draft-and-batch) ·
 [apply](#apply) · [maintained comments](#maintained-comments) ·

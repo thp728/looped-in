@@ -25,7 +25,8 @@ whether GitHub tracks it (owner, name, visibility). Init infers what it can and 
 File names in the project folder; the contents of its README, guidance files (`AGENTS.md`,
 `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`), `.gitignore`, `.env.example`,
 package manifests, hook and CI configuration; git state; the machine settings folder; the GitHub
-repository and its labels when one is named. It never opens other env files.
+repository and its labels when one is named. It never opens other env files. Before proposing
+first publication read [integration](../policy/integration.md) and [secrets](../policy/secrets.md).
 
 ## Writes
 
@@ -35,9 +36,10 @@ Nothing until the user approves the draft. Then exactly what the draft showed:
   adds to ones that exist; `git init` for a folder that isn't a repository; one commit of its own
   files; the subscriptions line and the index line in the machine settings folder.
 - GitHub part: a private repository (public only if the user chooses), the `origin` remote, the
-  labels the repository lacks.
+  labels the repository lacks, and an explicitly listed first-publication subset with its scans
+  and exact destination/ref. Publication depends on eligible committed content and actual coverage.
 
-Never: application code, packages, stack or CI configuration, hooks, pushes, deletions, changes to
+Never: application code, packages, stack or CI configuration, hooks, unapproved pushes, deletions, changes to
 installed skills, or env files.
 
 ## Stops at
@@ -57,7 +59,7 @@ Workflow    personal tool: discovery, spec, design as needed, then per issue pla
 Questions   1. Your coding-agent subscriptions? (for example "Codex on ChatGPT Plus")
 Local part  README.md, AGENTS.md, .gitignore, .looped-in/project.md in full; git init -b main;
             one commit of those four files as Me <me@example.com>; machine settings lines
-GitHub part create me/recipe-scaler, private; origin; eight labels. Nothing is pushed.
+GitHub part create me/recipe-scaler, private; origin; eight labels; separately listed scanned first push
 Next        approve both parts, one, or ask for changes. Nothing is written yet.
 ```
 
@@ -81,11 +83,16 @@ gives one. Do not invent them or inherit the planning research date for these ol
 | Files | README: what the project does and how to start ([GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)); AGENTS.md: a README for agents ([agents.md](https://agents.md/)); ignore `.env` and `.env.*`, keep `.env.example` ([Node.gitignore](https://github.com/github/gitignore/blob/main/Node.gitignore)); no credentials in code ([Twelve-Factor](https://12factor.net/config)). | Short files with no invented commands. Deviates: the README has no getting-started section until there is something to run. |
 | Visibility | Public repositories expose everything ([About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories)). | Recommends private. |
 | Commit | Files named on `git commit` are committed alone ([git-commit](https://git-scm.com/docs/git-commit)); hooks can be skipped, a failing one aborts ([githooks](https://git-scm.com/docs/githooks)). | Commits only its own files; never skips hooks. Deviates: leaves the user's other files untracked in a new repository, and doesn't run tests the guidance lists for its docs-only commit. |
-| GitHub | Create with an explicit name and visibility ([gh repo create](https://cli.github.com/manual/gh_repo_create)); add only labels the tracker lacks ([setup skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md), [labels](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels)). | Deviates: pushes nothing until looped-in can scan for secrets, and uses fixed label names rather than mapping onto a repository's own. |
+| GitHub | Create with an explicit name and visibility ([gh repo create](https://cli.github.com/manual/gh_repo_create)); add only labels the tracker lacks ([setup skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md), [labels](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels)). | Initial publication requires an approved exact subset and staged/full-history scanning. Fixed label names remain a local choice. |
 | Retries | After a lost response, reconcile before retrying a create ([AWS](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)). | Reads what exists before every write and after any unknown result. |
 | Run again | `git init` is safe to rerun and overwrites nothing ([git-init](https://git-scm.com/docs/git-init)); a plan with nothing to change reports that no actions are needed ([terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan)); update an existing block in place rather than appending a duplicate ([setup skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)). | Proposes only missing pieces; a complete project gets a report and no writes. |
 | Report | Tell the user setup is complete and what now reads the new files ([setup skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)). | Reports what was written, kept and left unverified, and one next action. |
 | Machine folder | Honor `XDG_CONFIG_HOME` ([XDG spec](https://specifications.freedesktop.org/basedir-spec/latest/)). | Uses the folder the loader worked out by that rule. |
+
+The added publication method uses [Gitleaks v8.30.1 staged scanning](https://github.com/gitleaks/gitleaks/blob/v8.30.1/.pre-commit-hooks.yaml)
+and [Git push](https://git-scm.com/docs/git-push), checked 2026-11-13; Git page revision not recorded.
+Full-history scanning, explicit destination and split approvals are local safeguards. This is
+packaged provenance; follow [sources](../policy/sources.md) on each invocation.
 
 ## Where init runs
 
@@ -114,6 +121,7 @@ and guidance as the [settings reference](../policy/settings.md) describes.
    guidance (`.agents/`, `.codex/`, `.vscode/`, `.idea/`) is new. Anything else is an existing
    project: name its manifests and lockfiles, hook configuration (`lefthook.yml`, `.husky/`,
    `.pre-commit-config.yaml`) and CI (`.github/workflows/`), and say they stay as they are.
+   Report hook gaps for a later approved bootstrap/repair issue; never install hooks during init.
 4. **Git.** Whether it is a repository; the branch (`symbolic-ref --short HEAD`); the default branch
    (`symbolic-ref --short refs/remotes/origin/HEAD`, else the current branch, which you ask the user
    to confirm); staged, unstaged and untracked files; remotes (`remote -v`); the commit identity
@@ -208,11 +216,17 @@ than the one named, stop here: draft no GitHub writes, whether or not `gh` works
 ask which one tracks the project. Otherwise:
 
 - `gh repo create <owner>/<name> --private --description "<purpose>"`, unless it exists.
-- `git remote add origin https://github.com/<owner>/<name>.git`, unless `origin` exists. Needs a
-  git repository, from the local part or already there.
+- Add the exact approved remote only when absent, using the project's required transport rather
+  than assuming direct GitHub access. Needs a Git repository from the local part or already there.
 - `gh label create <label> --repo <owner>/<name> --color <hex> --description "<text>"` for each
   [label](../policy/evidence.md#labels) the repository lacks. Report existing ones that differ.
-- Say that nothing is pushed: this release has no secret scan, so publishing waits for one that does.
+- List first publication separately: exact destination/branch, complete commits/content being
+  sent, selected head or explicit post-commit readback substitution, scan dependencies, deployment
+  consequences and readback. Use [integration](../policy/integration.md); init's scan runs only
+  inside this approved subset, never during its assessment. Missing tools/coverage/access block
+  the push, not independent repository/label drafts. No hook installation or application checks.
+  A shell-only final diff does not limit prior history; unapproved ancestor content stops for a
+  revised scope decision. Do not create a synthetic implementation issue or completion comment.
 - If `gh` can't read or write (missing, signed out, an account that can't create under that owner),
   still draft every step above, each with its "unless it exists" condition, then mark the part
   blocked and give the fix, such as `gh auth login` as the owner. Never run `gh auth` commands
@@ -235,14 +249,19 @@ ask which one tracks the project. Otherwise:
 1. Read again: `gh repo view`, `git remote get-url origin`, `gh label list`.
 2. Do only what is still missing, in the draft's order.
 3. Read each result back: visibility, the remote URL, the labels.
-4. A failure or unknown result: follow the [approved-writes rules](../policy/authority.md#approved-writes).
+4. Only when its publication subset is approved and dependencies complete, follow shared
+   [publication application](../policy/integration.md#apply-publication). Scan staged content and
+   complete actual selected-head history even when the index is empty, recheck transfer controls
+   and confirm remote head. No implicit PR or merge follows from shell publication.
+5. A failure or unknown result: follow the [approved-writes rules](../policy/authority.md#approved-writes).
    Never create a second repository because a response was lost.
 
 ## Run again
 
 Each run starts with the assessment. Pieces that are present and committed stay as they are. Shell
 files present but uncommitted get only the commit proposed. Missing pieces, missing labels, a
-missing repository or `origin` get drafted. With nothing missing, give a short report that the
+missing repository, remote or confirmed initial publication get drafted. If a prior push result
+is unknown, reconcile it before proposing a retry. With nothing missing, give a short report that the
 project is set up, with its release, tracker and review profile, write nothing, and recommend status.
 
 ## Report

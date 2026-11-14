@@ -16,7 +16,7 @@ Standalone invocation without it stops for an exact files/message/identity draft
 
 Read [authority](../policy/authority.md#local-commits), [execution](../policy/execution.md),
 [evidence](../policy/evidence.md), current plan/authorization, full index, working/untracked inputs,
-hooks and current HEAD. Compare with any interrupted attempt before retrying.
+[hook preservation](../policy/hooks.md), and current HEAD. Compare with any interrupted attempt before retrying.
 Read [sources](../policy/sources.md) before citing method provenance.
 
 ## Writes

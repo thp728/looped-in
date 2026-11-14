@@ -23,7 +23,7 @@ Read [sources](../policy/sources.md) before citing method provenance.
 
 Ignored brief/state with recovery protection; reviewer writes nothing. User-selected fixes alone
 authorize affected edits/checks/checkpoint/scenarios/focused fresh recheck. Draft completion summary
-only; posting, push, PR, closure and merge remain unavailable.
+only; posting, push, PR, closure and merge require the separate integration gates.
 
 ## Stops at
 
@@ -43,7 +43,8 @@ implementer reasoning. Present all findings, then apply
 [selected-fix sequencing](../policy/verification.md#findings-and-selected-fixes). Bare deferral
 cannot resolve a mandatory breach. Preserve observed failures under explicit exceptions. Finish
 only with valid dispositions and actual recheck evidence; distinguish local verification from
-integration. Do not install or invoke an unpinned upstream review skill.
+integration. After valid resolutions recommend [publish](publish.md), with its scan/draft stop;
+never start it automatically. Do not install or invoke an unpinned upstream review skill.
 
 ## Basis
 

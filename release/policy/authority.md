@@ -26,8 +26,9 @@ Contents: [operation boundary](#one-operation-per-request) · [continue](#recomm
 
 ## Read-only operations
 
-Status and qna write nothing. Every writing operation's assessment and draft, before approval,
-follows the same rules. Specifically, they never:
+Status and qna write nothing. Writing assessments/drafts follow the same rules except explicit
+[publish scan preflight](secrets.md#permission-and-privacy), which permits only the local scanner,
+not application checks, Git mutation or report-file writes. Specifically, they never:
 
 - create, edit, move or delete files, including `.looped-in/` and the machine settings folder
 - open env files that may hold secret values (`.env`, `.env.*`), except `.env.example`
@@ -86,7 +87,7 @@ exact drafts. No new approval comment is inferred or forged for the amended arti
 ## Local commits
 
 These rules apply whenever an approved operation includes a local commit. Commits stay local;
-pushing requires separate approval and the publication checks, unavailable in this release.
+pushing requires separate approval and the [publication checks](integration.md).
 
 - Init and design-artifact commits remain on the default branch under their exact approved drafts.
 - Explicit issue execution permits focused checkpoints on its issue branch under
@@ -103,6 +104,9 @@ pushing requires separate approval and the publication checks, unavailable in th
   reset, restore or checkout to clean it up. Propose only the missing commit on resumption.
 - Read `git status --porcelain=v2` and `git show --stat HEAD`. Paths outside the approved set
   must be as they were; if hooks changed other files report them and clean nothing up.
+
+Read [hooks](hooks.md) before hook setup or failure recovery. Only the manager's disclosed,
+tested temporary preservation behavior is allowed; agents gain no general stash/reset authority.
 
 ## Other skills
 

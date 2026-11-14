@@ -164,6 +164,17 @@ No layer overrides the host's own permissions. A setting can't grant what the ho
 - **Machine preference.** The machine settings file sets `default-release: v0.1.0`. It applies on
   this computer only, and only where no project setting decides.
 
+## Integration defaults
+
+[Dependencies](../dependencies.md) pins new scanner/hook setups. Read [hooks](hooks.md) during
+approved bootstrap or repair; keep viable existing managers. Concrete formatter/linter commands
+belong in project configuration. No default grants installation permission.
+
+Publication uses full selected-head scans and one approved destination under [secrets](secrets.md).
+Use the project's required transport; no automatic authentication or substitution. Squash is the
+default merge method, with separately approved closure/cleanup. Overrides must identify their
+changed default and reason; consequential permission/safety conflicts still stop affected work.
+
 ## Changing releases
 
 - A project keeps its release until the user moves it on purpose. Updating the installed package

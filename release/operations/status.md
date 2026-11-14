@@ -79,7 +79,9 @@ project root, and run every git command as `git --no-optional-locks -C "<project
    Read [execution recovery](../policy/execution.md#interruption-and-state-replacement) and
    [verification](../policy/verification.md) before classifying progress. Report damaged/conflicted
    state as blocking; repair nothing. Legacy missing authority stays unknown. Report local
-   verification separately from integration, which remains unavailable.
+   verification separately from [integration evidence](../policy/evidence.md#integration-evidence).
+   Scan records are prior evidence only; status never refreshes scans or writes. A merged PR
+   does not by itself establish verified integrated content, issue closure or safe cleanup.
    For the checkpoint and each result's commit, check that the commit exists and is in HEAD's
    history (`cat-file -e "<id>^{commit}"`, `merge-base --is-ancestor <id> HEAD`), and compare it
    with HEAD, as [evidence](../policy/evidence.md#commit-bound-evidence) describes. Keep the quotes
@@ -169,7 +171,9 @@ It can also run discovery, spec, capture, UX, architecture, breakdown and issue 
 and say "continue" starts it. An unfinished batch takes priority as a recovery decision, not an
 invitation to start another batch. Implementation/checkpoint/walkthrough/review are available
 only with their prerequisites and explicit authority. Recommend at most one target/stop, never
-run checks in status. Experiments and publication remain unavailable; do not offer continue for them.
+run checks in status. Publish may prepare scans and an exact draft; merge may prepare its separate
+approval draft only after actual PR inspection. Unknown writes take recovery priority under
+[integration](../policy/integration.md#recover-uncertain-writes). Experiment execution remains unavailable.
 
 ## Basis
 

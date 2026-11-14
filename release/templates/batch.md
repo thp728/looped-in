@@ -25,6 +25,14 @@ pre-write state, draft-file path, and any marked substitution such as a newly cr
 or the body-version time resolved after exact readback. Retain confirmed full bodies for later
 publish-only scope approval. Name separately approved local bookkeeping and cleanup.
 
+## Integration items, when applicable
+
+Bind exact destination/branch, full head and observed remote/base SHAs, scan tool/config/ignore/index
+identities, single completion-comment ID/version, PR identity/head/base and retained user inspection.
+Name each local and remote approval separately. A future SHA/URL is a marked readback substitution,
+never permission to publish changed content. Record merge outcome and content-verification status
+separately; closure/cleanup stay pending until both evidence and their explicit approval permit them.
+
 ## Recovery
 
 Record remote observations, completeness, ambiguities and remaining items. A fresh session asks

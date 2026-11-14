@@ -224,6 +224,18 @@ published bodies needed for a later scope approval. A batch is evidence, not aut
 makes read-only status write, reconcile or retry anything. The template is
 [batch.md](../templates/batch.md).
 
+## Integration evidence
+
+Read [integration](integration.md) when interpreting publication/merge records. Distinguish local
+verification, scans, approved writes, confirmed push, actual PR inspection, merged state, verified
+integrated content, issue closure and cleanup. None implies the next. A scan binds exact head,
+index/config/ignore identities and coverage; status only reports it, never runs it.
+
+A squash SHA differs from the verified checkpoint. Preserve both identities and their content
+comparison instead of calling checks stale solely because the SHA changed or assuming ancestry
+proves equivalence. Unverified target changes after integration leave closure/cleanup pending.
+Unknown remote writes take reconciliation priority; supplied records never prove a live result.
+
 ## Disagreeing records
 
 Compare the relevant records: code and git history, the issue and its spec revision, the PR, the

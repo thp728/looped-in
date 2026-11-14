@@ -5,14 +5,14 @@ invoke one skill, `/looped-in`, in Cursor, Codex or T3 Code. It reports where a 
 explains how to use the workflow, and runs one bounded step at a time, stopping whenever a decision
 is yours.
 
-Status: pre-release. This working version has fourteen operations:
+Status: pre-release. This working version has sixteen operations:
 
 - `/looped-in` reports the project's status. It runs no checks and writes nothing.
 - `/looped-in qna <question>` explains how to use looped-in. It never runs what it recommends.
 - `/looped-in init` sets a project up for the workflow: a short README, `AGENTS.md`, `.gitignore`
   and `.looped-in/project.md`, and optionally a private GitHub repository with the workflow's
   labels. It looks first, shows a draft of every write, and writes only what you approve. It
-  chooses no stack, scaffolds no app, and pushes nothing yet.
+  chooses no stack or app scaffold. Initial publication requires its approved subset and secret scans.
 
 - `/looped-in discover <idea>` compares directions and drafts a brief and route.
 - `/looped-in spec [#<n>]` interviews remaining requirements and drafts observable criteria.
@@ -27,12 +27,19 @@ Status: pre-release. This working version has fourteen operations:
 - `/looped-in walkthrough #<n>` presents one scenario for an explicit user verdict.
 - `/looped-in review #<n>` obtains one fresh spec/standards review; you select every fix.
 
-Slice 4 has completed local behavior sessions; acceptance remains pending.
+- `/looped-in publish #<n>` scans and drafts exact publication, then applies only approved writes.
+- `/looped-in merge <PR>` separately drafts integration and conditional completion.
+
+Slice 6 has local tool and agent evidence. Both fresh-review findings were selected and fixed, with affected tool tests passing.
+User acceptance and source commits remain pending.
+Slice 4 has retained local behavior evidence.
 Planning writes require an exact draft and approval. Every invoked step is required to show relevant method
 citations and distinguishes packaged evidence from sources checked now. Local-only experiment
-planning needs no GitHub. Experiment execution and publication remain unavailable. GitHub write,
+planning needs no GitHub. Experiment execution remains unavailable. GitHub write,
 reconciliation and approval-author behavior remain unverified on this Mac; drafts and local-only
-behavior are the available behavioral test scope. Codex CLI sessions exercised planning, bounded implementation, checkpoints, walkthrough and fresh
+behavior are the established behavioral test scope. Slice 6 adds real-tool/local-transport cases
+without claiming live GitHub or relay acceptance. See [slice 6 verification](docs/testing.md#slice-6-verification).
+Codex CLI sessions exercised planning, bounded implementation, checkpoints, walkthrough and fresh
 review. Three follow-up replies omitted required citations; the coverage record retains those
 misses. See [the coverage record](docs/testing.md#slice-4-behavioral-verification) for results and limits.
 Local design artifacts can be separately approved and committed;

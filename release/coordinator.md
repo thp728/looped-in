@@ -50,6 +50,8 @@ Contents: [standing rules](#standing-rules) · [operations](#operations-in-this-
 | checkpoint | `/looped-in checkpoint #<n>` | [operations/checkpoint.md](operations/checkpoint.md) | Saves eligible local work and records actual input correspondence. |
 | walkthrough | `/looped-in walkthrough #<n>` | [operations/walkthrough.md](operations/walkthrough.md) | Presents one scenario and records explicit user verdicts. |
 | review | `/looped-in review #<n>` | [operations/review.md](operations/review.md) | Uses one fresh report-only context; returns all findings for user selection. |
+| publish | `/looped-in publish #<n>` | [operations/publish.md](operations/publish.md) | Scans and drafts exact publication; approved writes stop at actual PR inspection. |
+| merge | `/looped-in merge <PR>` | [operations/merge.md](operations/merge.md) | Separately approved integration, content verification and conditional completion. |
 
 Codex uses `$looped-in` in place of `/looped-in`.
 
@@ -71,10 +73,12 @@ Codex uses `$looped-in` in place of `/looped-in`.
 - Starts with `checkpoint`: checkpoint, without granting new coding authority.
 - Starts with `walkthrough`, or explicitly starts user scenarios: walkthrough.
 - Starts with `review`, or explicitly requests fresh issue review: review.
+- Starts with `publish`, or explicitly asks to publish verified work: publish.
+- Starts with `merge`, or explicitly requests integration of an inspected PR: merge.
 - "continue": follow only the single next action previously stated, within its stopping point.
   Without that context read status evidence and clarify the target before starting a writing step.
 - Anything else, including an operation a later release adds: reply that release `<tag>` has only
-  status, qna, init, discover, spec, capture, ux, architecture, breakdown, plan, implement, checkpoint, walkthrough and review, say in one line what you understood was asked, and suggest
+  status, qna, init, discover, spec, capture, ux, architecture, breakdown, plan, implement, checkpoint, walkthrough, review, publish and merge, say in one line what you understood was asked, and suggest
   `/looped-in qna <question>`. Then stop. Don't do the work under looped-in's name.
 
 When the request is ambiguous between status and qna, ask which the user means.

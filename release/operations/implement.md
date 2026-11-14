@@ -16,7 +16,8 @@ Approval of a plan alone is insufficient. Missing scope or prerequisites stop de
 
 Read [tracker](../policy/tracker.md), [evidence](../policy/evidence.md),
 [execution](../policy/execution.md), [verification](../policy/verification.md), current requirements,
-standards, settings, code/tests and retained authorization. Resolve actual base before mutation.
+standards, settings, code/tests and retained authorization. Before bootstrap/repair hook work read
+[hooks](../policy/hooks.md). Resolve actual base before mutation.
 Read [sources](../policy/sources.md) before citing method provenance.
 
 ## Writes

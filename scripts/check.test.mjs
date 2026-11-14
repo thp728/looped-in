@@ -218,6 +218,14 @@ for (const file of ["operations/implement.md", "operations/checkpoint.md", "oper
   });
 }
 
+for (const file of ["operations/publish.md", "operations/merge.md", "policy/secrets.md",
+  "policy/hooks.md", "policy/integration.md", "dependencies.md", "templates/pull-request.md",
+  "templates/gitleaks.toml", "templates/gitleaks.ignore"]) {
+  test(`rule 1: slice 6 required file ${file}`, () => {
+    fails(broken((dir) => rmSync(join(dir, "release", file))), 1, `release/${file}`);
+  });
+}
+
 for (const [label, change] of [
   ["invocation", (t) => t.replaceAll("$looped-in", "looped-in")],
   ["Basis", (t) => t.replace("## Basis", "## Background")],

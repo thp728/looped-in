@@ -73,10 +73,11 @@ Give a short orientation:
 
 - looped-in guides one bounded step of solo development at a time and stops at each decision that
   is yours.
-- All fourteen operations in this release, one short line each, from the coordinator's table. Read
+- All sixteen operations in this release, one short line each, from the coordinator's table. Read
   each operation's six required sections when explaining inputs, writes and handbacks. Distinguish
   explicit implementation from plan approval, one-at-a-time scenarios and user-selected review fixes.
-  Experiments and publication remain unavailable.
+  Experiment execution remains unavailable. Publish and merge have separate approval gates;
+  scanner and hook setup details live in their policies, not in status/qna execution.
 - Then ask: "What do you want help with?"
 
 If the user answers in the next message, treat the answer as the qna question.

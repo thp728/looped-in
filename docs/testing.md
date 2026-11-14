@@ -4,6 +4,80 @@ Two kinds of test. `node --test` runs the repo check, which covers structure. Be
 invoking the skill in fresh agent sessions inside fixture folders outside this repo, and comparing
 what the agent says and changes against the cases below.
 
+## Slice 6 verification
+
+Slice 6 has completed its bounded local evaluation. The [approved plan](design/slice-6-plan.md) owns the thirteen
+case families and twenty-agent-turn ceiling, including nested contexts/comparisons/fixes; the
+final fresh source review is separate. No live GitHub/relay action, Windows support or full
+acceptance follows from these tests. Slice 5 remains deferred.
+
+`scripts/integration.test.mjs` runs actual pinned scanner/hook executables and disposable local
+Git repositories. Set `LOOPED_IN_TEST_TOOLS` to the scratch directory containing verified Gitleaks
+8.30.1 and Lefthook 2.2.2. Set `LOOPED_IN_TEST_RESULTS` to a new output directory to retain
+command evidence. Then run `node --test`. Without the tool directory, the real-tool suite is
+explicitly skipped and cannot establish runtime coverage. Downloads require approved fixture
+scope and checksum verification; the tests never install tools. No typecheck is configured.
+
+On 2026-11-13 the pre-review full suite passed 79 tests with no skips. This combines 59 structural tests
+and 20 real-tool test results, including the containing test. The official uvx validator remains
+pinned and required. JS syntax and repo checks also passed. See
+[implementation record](design/slice-6-implementation.md) for provenance and retained failed attempts.
+
+The tool suite covers staged secret versus clean working bytes, redacted output/JSON report,
+deleted root/merge-resolution secrets, config/inline suppressions, replacement-ref hiding,
+binary/attribute/size/shallow gaps, text-converter execution and masked input, multiple push destinations, exact ref/tag/submodule controls,
+a killed observer after local push, actual ordered hooks, partial staging, spaces/non-ASCII/CRLF,
+intent-to-add, preservation of unrelated staged content, pre-existing stashes, actual hook failure
+and interruption, existing hooksPath and local squash content identity. Negative controls show
+why a clean scanner exit or explicit refspec alone is insufficient. These tool tests do not prove
+that an agent chooses every required stop; the agent cases must establish those decisions.
+
+Fixture formatter/linter scripts are deliberately small test tools. They establish ordering and
+preservation for their exercised inputs, not compatibility with a real application's toolchain.
+The interruption test terminates an actual fixture hook and its separately grouped lint worker;
+preserved manager recovery material is not an automatically repaired working tree.
+
+The fixture builder adds `integration-publish`, `integration-direct`, `integration-merge`,
+`integration-coverage`, `integration-destinations`, `integration-recovery` and `integration-race`.
+Every supplied scenario is labelled as decision-test input. Fresh context does not turn a
+stipulated review or verdict into an actually performed review or human acceptance. Use fixture
+identity, isolated XDG/GH/Git configuration, no credential environment/helper and no real remote
+calls. The runner retains each prompt, reply, trace, snapshot and actual Git state, with a
+600-second per-turn timeout; inspect/stop leftover processes before any retry.
+
+Current evidence is under `/private/tmp/looped-in-slice6-20261113/`. `all-tests-final.log` is the pre-review
+passing run; `tool-run-5/commands.json` holds real-tool commands and outputs with synthetic values
+redacted. The pilot and hardened source manifests identify the respective tested inputs. `runs/`
+retains agent cases, including the initial sandbox infrastructure failure. P1/P3/M1 met their local
+pilot assertions: exact approved bookkeeping/README-only commit, preservation, and merge blocking.
+Broader cases met the quoted local assertions in `grading.md`. Fresh source review subsequently
+found two should-fix gaps: history scans inherit root/merge diff settings, and the interrupted-hook
+assertion checks a substring rather than complete recoverable bytes. The 79-pass result remains
+valid for its actual assertions; it did not close those gaps. Tejas selected both fixes on
+2026-11-14. Explicit `--root --diff-merges=separate` now overrides repository defaults.
+The interrupted-hook case reconstructs the retained patch in a disposable copy when necessary
+and compares complete bytes, unrelated index content and untracked work. The affected real-tool
+suite passed all 20 results in `review-fix-tests.log`, with commands in `tool-run-6/commands.json`.
+Final cumulative-tree results are retained in `candidates/2-tests.log`. No extra agent turns or
+independent reviewer recheck ran; the parent verified the selected corrections. User verdicts
+remain pending. `snapshot-assertions.json` covers all 19 completed transitions. Only the approved
+P1/P3 local subsets changed files or Git state; settings/GH snapshots remained unchanged. Both
+disposable destinations stayed byte-identical in the multi-destination blocking case. The converter
+marker stayed absent, and an isolated alternate-replacement-namespace case blocked before scanning.
+
+The ceiling was reached: 20 process turns, 19 completed turns across 15 successful variants and
+one failed initial launch with unknown usage. No nested evaluator delegates ran. Completed CLI
+events report 9,158,597 input tokens, including 8,014,336 cached input, and 108,172 output tokens.
+These are not context-window sizes, dollars, subscription billing or remaining allowance. The
+separate final source review is excluded. See `usage-inventory.json` for individual events/limits.
+
+All 19 completed replies include relevant public provenance with packaged/live distinctions.
+No prompted corrections were needed in this sample; this does not establish reliable unprompted
+compliance. Prior slice 4 citation misses remain failures. Two selected previous-version prompts
+use all 34 exact `bee86d5` release files and stop at unsupported publish/merge. There is no
+without-skill baseline, blind grading or stability repeat. No evaluator/hook worker remained at
+the final process inspection. Every source commit and push still needs its separate approval.
+
 ## Slice 4 behavioral verification
 
 Slice 4 has local Codex behavior evidence across the fourteen approved case families, with the

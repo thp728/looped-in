@@ -12,7 +12,10 @@ steps. Diff size alone cannot justify a shorter route, especially for sensitive 
 This release runs discovery, spec, capture, UX, architecture, breakdown, issue planning,
 implementation, checkpoint, walkthrough and fresh review. Experiment execution remains unavailable;
 report that boundary rather than inventing a checkpoint model for a no-Git experiment.
-Publication, PRs, closure and merge remain unavailable. Small changes reuse applicable design; planned features use the design they need.
+[Publish](../operations/publish.md) and [merge](../operations/merge.md) are separate approved
+steps. Initial/design-artifact routes use their producing approvals under
+[integration](integration.md); direct-main issue work retains mandatory verification. Small changes
+reuse applicable design; planned features use the design they need.
 
 Tracked work always needs an issue. Every route keeps applicable fresh implementation review,
 manual scenario decisions, publication approval and separate merge approval. A route changes no

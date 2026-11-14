@@ -62,5 +62,6 @@ next action. Scope/design changes retain their separate approval gate.
 Draft a concise completion summary with issue outcome and checkpoint, local commands/results,
 manual verdicts, both review axes, resolutions, accepted exceptions and deferred optional findings.
 Link existing detail, omit full logs and assumed hosted URLs. Verification completion and
-integration are separate. Posting the summary, pushing, PR creation, closure and merge are
-unavailable in this release. No per-scenario GitHub progress comments.
+integration are separate. After valid resolutions recommend [publish](../operations/publish.md),
+which prepares its exact draft and scans; posting, push and PR creation need its approval.
+[Merge](../operations/merge.md) needs separate confirmation. No per-scenario GitHub progress comments.

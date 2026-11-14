@@ -70,7 +70,8 @@ compatibility evidence limits, changed absolute paths, local-only links and omit
    versions are unknown. Mark those substitutions and block posting until confirmed; missing
    evidence is a reason to block the draft item, not omit it. Include any proposed commit's exact
    paths, command, message and identity, separately selectable from file writes.
-   Explain that local artifact links may be unavailable remotely until publication checks exist.
+   Explain that local artifact links remain unavailable remotely until separately approved
+   [publication](publish.md) passes its scans and confirmed push.
 7. Self-check against product/UX, constraints and dependency evidence, unnecessary complexity,
    missing responsibilities and failures. Lean offers fresh critique for costly choices; expanded
    recommends it for substantial HLD. Label self-check honestly and report omitted independent
