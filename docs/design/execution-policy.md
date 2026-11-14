@@ -34,6 +34,11 @@ Use a meaningful step with its internal routine work, not one permission prompt 
 - During the walkthrough, present one scenario and wait for the user's result/approval before the next.
 - Starting review authorizes the agreed review pass, ending with all findings for the user's decision. Selecting fixes authorizes those fixes and agreed affected verification/rechecks; manual scenarios still need the user's participation. New findings return for selection.
 - Publication ends with the PR ready for the user's inspection. Merge occurs only after separate confirmation. Neither action authorizes release or another issue.
+- Q211-Q216 implement that boundary with explicit publish scan preflight, exact local/remote
+  subsets, full selected-head history coverage and separate guarded merge/content verification.
+  Init scans only inside its approved initial-publication subset; hook setup belongs to bootstrap.
+  Unknown outcomes reconcile before retry; integrated but unverified content leaves closure and
+  cleanup pending. Slice 6 local tool/transport evidence cannot establish live GitHub/relay support.
 
 This establishes the grouping of internal work within a step. It does not assume that acceptance of an artifact alone authorizes the next step. Transition wording is Q128.
 
