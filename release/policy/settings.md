@@ -7,7 +7,7 @@ Contents: [three layers](#three-layers) · [finding each layer](#finding-each-la
 [machine settings fields](#machine-settings-fields) ·
 [precedence and conflicts](#precedence-and-conflicts) · [missing settings](#missing-settings) ·
 [examples](#examples) · [changing releases](#changing-releases) ·
-[improving the instructions](#improving-the-instructions)
+[improving the instructions](#improving-the-instructions) · [maintenance settings](#maintenance-settings)
 
 ## Three layers
 
@@ -76,7 +76,7 @@ the template; see [templates/project.md](../templates/project.md).
   Project settings may narrow or deliberately override the candidate list. Categories grant no
   permission: recommend an issue branch by default, confirm scope and deployment consequences,
   then require an exact local commit draft for an explicitly selected direct-main route.
-  Pushing is unavailable until publication support exists.
+  Pushing requires the separate [publication approval](integration.md).
 - `attempt limit`: three attempts at the same failure without new evidence.
 - `review-fix round limit`: two selected-fix rounds before further consent. Every round needs
   user selection and scenario gates. Ask before a third with remaining findings and prior results.
@@ -185,6 +185,24 @@ changed default and reason; consequential permission/safety conflicts still stop
 - Moving releases never changes project data, code or tracker records. Rolling back a release
   doesn't undo work done under the newer one.
 
+## Maintenance settings
+
+Optional project fields, recorded only after approval:
+
+- `architecture review cadence`: positive integer followed by `days`, or `off`. Unset means
+  not configured, not a package-selected interval. See [reminders](maintenance.md#review-reminders).
+- `architecture glossary`: agreed authoritative glossary path. For upstream architecture review,
+  GLOSSARY.md conventions apply; existing CONTEXT.md needs an approved migration or blocks review.
+  This field cannot silently rename or duplicate content.
+
+The expected dependency revision lives in the release [manifest](../dependencies.md). A project
+may record that same expected revision as `architecture dependency revision`; a disagreement is
+an incompatibility, not an override authorizing another version.
+Machine settings may name `architecture dependency <revision>: <absolute external package root>`.
+Use that exact revision-bound root, never a same-named ambient skill. An explicit task may supply
+verified scratch paths without saving a machine setting. Keep machine paths out of project files.
+Missing paths/pins block review, not unrelated operations. Precedence and host permissions still apply.
+
 ## Improving the instructions
 
 When looped-in sees a way to improve its own instructions (a correction the user gave twice, a
@@ -196,3 +214,5 @@ belongs in:
 - Machine: a personal preference. Goes into machine settings.
 
 Nothing changes until the user agrees. A one-off exception is not a rule.
+Read [improve-instructions](../operations/improve-instructions.md) for exact proposals and readback;
+read [update](../operations/update.md) before changing a selected release.

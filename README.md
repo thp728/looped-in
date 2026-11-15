@@ -5,7 +5,7 @@ invoke one skill, `/looped-in`, in Cursor, Codex or T3 Code. It reports where a 
 explains how to use the workflow, and runs one bounded step at a time, stopping whenever a decision
 is yours.
 
-Status: pre-release. This working version has sixteen operations:
+Status: pre-release. This working version has twenty operations:
 
 - `/looped-in` reports the project's status. It runs no checks and writes nothing.
 - `/looped-in qna <question>` explains how to use looped-in. It never runs what it recommends.
@@ -76,3 +76,15 @@ Installation from a pinned release isn't set up yet. To try it now, build the te
 - `docs/design/` is the design record. `docs/testing.md` lists the behavior cases.
 
 [AGENTS.md](AGENTS.md) covers working on looped-in itself.
+
+## Maintenance
+
+- `/looped-in maintain <symptom>` diagnoses and proposes the smallest suitable repair.
+- `/looped-in update` compares sources/dependencies; tested adoption needs separate approval.
+- `/looped-in improve-instructions <friction>` proposes an exact edit in its owning layer.
+- `/looped-in architecture-review [#issue] [area]` offers scoped improvement candidates through
+  unchanged pinned external skills. Missing pins, glossary migration or host support block it.
+
+Project-selected cadence reminders run only on invocations, including status. They start no review.
+Stopping offers an optional handoff and preserves work. Production operations remain deferred.
+Slice 7 runtime acceptance is pending; dependency provenance is not host compatibility proof.

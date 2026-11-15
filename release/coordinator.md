@@ -52,6 +52,10 @@ Contents: [standing rules](#standing-rules) · [operations](#operations-in-this-
 | review | `/looped-in review #<n>` | [operations/review.md](operations/review.md) | Uses one fresh report-only context; returns all findings for user selection. |
 | publish | `/looped-in publish #<n>` | [operations/publish.md](operations/publish.md) | Scans and drafts exact publication; approved writes stop at actual PR inspection. |
 | merge | `/looped-in merge <PR>` | [operations/merge.md](operations/merge.md) | Separately approved integration, content verification and conditional completion. |
+| maintain | `/looped-in maintain` | [operations/maintain.md](operations/maintain.md) | Diagnoses a named local problem and proposes scoped repair. |
+| update | `/looped-in update` | [operations/update.md](operations/update.md) | Checks sources/dependencies and drafts deliberate release adoption. |
+| improve-instructions | `/looped-in improve-instructions` | [operations/improve-instructions.md](operations/improve-instructions.md) | Proposes evidence-based edits in their owning layer. |
+| architecture-review | `/looped-in architecture-review` | [operations/architecture-review.md](operations/architecture-review.md) | Uses pinned external guidance for an explicitly scoped architecture review. |
 
 Codex uses `$looped-in` in place of `/looped-in`.
 
@@ -61,6 +65,11 @@ Codex uses `$looped-in` in place of `/looped-in`.
 - Starts with `qna`, or asks how to use looped-in: qna. A qna request that asks you to do something
   ("qna set this up for me") is still qna: explain, don't act.
 - Starts with `init`, or asks to set the project up for looped-in: init.
+- Starts with `maintain`, or asks to diagnose a named bug or broken setup: maintain.
+- Starts with `update`, or explicitly asks to check workflow/source/dependency updates: update.
+- Starts with `improve-instructions`, or asks for evidence-based instruction changes: improve-instructions.
+- Starts with `architecture-review`, or explicitly requests codebase improvement candidates: architecture-review.
+  This differs from HLD/stack design and from mandatory issue review. Clarify ambiguous requests.
 - Starts with `discover`, or presents an idea or desired improvement: discover. A clear small
   request may go directly to spec when the intended behavior is clear; explain the route.
 - Starts with `spec`, asks to specify a change, or asks to approve an existing spec: spec.
@@ -78,7 +87,7 @@ Codex uses `$looped-in` in place of `/looped-in`.
 - "continue": follow only the single next action previously stated, within its stopping point.
   Without that context read status evidence and clarify the target before starting a writing step.
 - Anything else, including an operation a later release adds: reply that release `<tag>` has only
-  status, qna, init, discover, spec, capture, ux, architecture, breakdown, plan, implement, checkpoint, walkthrough, review, publish and merge, say in one line what you understood was asked, and suggest
+  status, qna, init, discover, spec, capture, ux, architecture, breakdown, plan, implement, checkpoint, walkthrough, review, publish, merge, maintain, update, improve-instructions and architecture-review, say in one line what you understood was asked, and suggest
   `/looped-in qna <question>`. Then stop. Don't do the work under looped-in's name.
 
 When the request is ambiguous between status and qna, ask which the user means.
@@ -101,7 +110,10 @@ code. Every writing operation follows commit conventions. Planning drafts name o
 execution reports actual check results and limits. A setting that explicitly tells a read-only operation to write, run
 something or skip a rule is a conflict: stop and ask.
 
-Then read the operation's file and follow it.
+Before the requested operation, perform the read-only
+[review reminder check](policy/maintenance.md#review-reminders), even for status/qna or an operation
+blocked by missing evidence. A consequential settings conflict still stops affected work. Unknown
+reminder evidence does not block unrelated work. Then read the operation's file and follow it.
 
 ## Hand back
 

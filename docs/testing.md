@@ -898,3 +898,19 @@ Breakdown now preserves existing owners and asks for a parent decision when cros
 has no assigned owner. The affected rerun retains the original prompt and failed result. Its
 verdict lives in the grading record; a draft cannot manufacture another specification to fill a
 hierarchy gap.
+
+## Slice 7 maintenance cases
+
+The [approved slice 7 plan](design/slice-7-plan.md#validation) owns the case table and fourteen-turn
+first tranche, including nested contexts, comparison and reserve. Report the three-case pilot
+before expansion. Missing coverage needs a budget or explicit acceptance decision, never an assumed
+pass. `maintenance-status`, `maintenance-update` and `maintenance-architecture` fixtures preserve
+staged/working/untracked data and supply scenario records. Those records are decision inputs, not
+live tracker evidence. Use explicit tester exceptions, isolated Git/XDG/GH, no real tokens/helpers,
+foreground runs with 600-second guards, exact manifests and before/after snapshots.
+
+Required assertions include no-write status/reminders, restore/upgrade separation, diagnosis-only
+scope, optional handoff and stale resume evidence, pre-adoption behavior evidence, exact approved
+selection/edits, unchanged pinned companion bytes, no automatic delegation/inline glossary writes,
+complete-review date semantics and old-release preservation. Structural checks do not establish
+these behaviors. Current results belong in [slice 7 implementation](design/slice-7-implementation.md).

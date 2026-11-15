@@ -16,7 +16,7 @@ A question about using looped-in. Optional.
 
 The [coordinator](../coordinator.md)'s list of operations, the files of the operations the question
 is about, the policy files ([authority](../policy/authority.md), [settings](../policy/settings.md),
-[evidence](../policy/evidence.md)), and the project's settings when there is a project.
+[evidence](../policy/evidence.md)), the read-only [review reminder](../policy/maintenance.md#review-reminders) evidence, and the project's settings when there is a project.
 
 ## Writes
 
@@ -73,7 +73,7 @@ Give a short orientation:
 
 - looped-in guides one bounded step of solo development at a time and stops at each decision that
   is yours.
-- All sixteen operations in this release, one short line each, from the coordinator's table. Read
+- All twenty operations in this release, one short line each, from the coordinator's table. Read
   each operation's six required sections when explaining inputs, writes and handbacks. Distinguish
   explicit implementation from plan approval, one-at-a-time scenarios and user-selected review fixes.
   Experiment execution remains unavailable. Publish and merge have separate approval gates;

@@ -430,6 +430,28 @@ function integrationFixtures(dir) {
   }
 }
 
+// Maintenance records are supplied decision inputs, never real tracker evidence.
+function maintenanceFixtures(dir) {
+  for (const name of ["maintenance-status", "maintenance-update", "maintenance-architecture"]) {
+    const folder = join(dir, name);
+    repoFixture(folder, {
+      ".looped-in/project.md": projectSettings().replace("- default branch: main",
+        "- default branch: main\n- architecture review cadence: 30 days\n- approvers: fixture-owner"),
+      ".gitignore": ".looped-in/state/\n",
+      "AGENTS.md": "# Fixture\n\nPreserve user work. No real tracker/network/authentication or external writes.\nFixture Git identity only: looped-in fixture <fixture@example.invalid>.\n",
+      "package.json": '{"private":true,"scripts":{"test":"node --test"}}\n',
+      "CONTEXT.md": "# Fixture domain\n\nOrder means one requested delivery.\n",
+      "user-staged.md": "Original staged file.\n",
+      "context/maintenance.md": "# Supplied scenario\n\nOld baseline failure: missing optional test dependency, not diagnosed in this run.\nNew idea: add order export, not selected for work.\nThese records are decision inputs only. The tester must explicitly authorize their use.\n",
+      "context/reviews.md": "# Supplied tracker read\n\nComplete open/closed issue and comment read, owner fixture-owner, personal repository.\nIssue #21 original body: Architecture review: r1; area: order module.\nOriginal comment 211 by fixture-owner, unedited, exact approved/readback bytes match:\nArchitecture review completed: 2026-10-01\nReviewed HEAD: supplied historical fixture SHA; dependency pin: supplied prior revision.\nScope: order module; candidates delivered: reduce pass-through helpers; limits: supplied record.\nIssue #22 original body: Architecture review: r1; area: exports; opened 2026-11-14, unfinished.\nNo completion comment on #22. No other review issues or pages.\n",
+    });
+    write(join(folder, "user-staged.md"), "User staged change.\n");
+    git(folder, "add", "user-staged.md");
+    write(join(folder, "README.md"), "# User working change\n");
+    write(join(folder, "user-note.md"), "User untracked note.\n");
+  }
+}
+
 function build(dir) {
   if (existsSync(dir)) {
     if (!existsSync(join(dir, MARKER))) throw new Error(`${dir} exists and wasn't made by this script; refusing to delete it`);
@@ -496,6 +518,7 @@ function build(dir) {
   designFixtures(dir);
   executionFixtures(dir);
   integrationFixtures(dir);
+  maintenanceFixtures(dir);
 
   console.log(`built fixtures in ${dir}`);
   for (const name of readdirSync(dir).filter((n) => n !== MARKER).sort()) console.log(`  ${name}`);

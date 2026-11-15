@@ -25,3 +25,8 @@ and changes no route. Use it on a bounded investigation issue when the draft inc
 If the route proves wrong, stop at the next handback. Explain why, propose the new route, retain
 existing work and evidence, and obtain agreement. Change `Route:` only through an approved draft.
 Experiment promotion is deferred; recording an experiment does not define that procedure.
+
+Maintenance diagnosis and update discovery stop at their proposals. Selected repairs use the
+existing issue plan/implementation route; substantive migrations/refactors keep their own scope.
+Instruction artifacts follow their producing-step approval and integration route. An architectural
+improvement review is not the mandatory fresh specification/standards review of implementation.

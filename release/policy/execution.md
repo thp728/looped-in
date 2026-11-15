@@ -87,6 +87,13 @@ committed bytes, not runtime effectiveness. Later input changes make affected ev
 Parking checkpoints only eligible work and saves ignored state; a parked-label draft is separate
 and may remain pending offline. Never switch to urgent work automatically. Offer a narrative
 handoff on voluntary stopping; mandatory progress persists independently of that offer.
+Stopping alone authorizes no checkpoint, parked label, task switch, push, deletion or archive.
+No answer or refusal writes no narrative. A requested handoff names current code state, completed
+work, next action, decisions/blockers and authoritative links, without secrets. Draft its exact
+ignored path/content first; verify ignored/untracked status and preserve existing bytes as below.
+Without an issue use an explicitly named ignored path, never a fabricated issue number. Mandatory
+quota-stop handoff when fresh review cannot finish remains distinct from a voluntary-stop offer.
+Resume by rereading Git, issue revisions/approvals and progress. Stale narrative grants no execution.
 
 Before any state write verify `.looped-in/state/` is ignored and all state paths are untracked,
 including `.recovery/`. If not, stop and show an exact repair draft; never alter the index yourself.

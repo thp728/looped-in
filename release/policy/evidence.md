@@ -8,7 +8,7 @@ Contents: [markers](#markers) · [approval authors](#approval-authors) ·
 [evidence states](#evidence-states) · [state files](#state-files) ·
 [stale approvals](#stale-approvals) · [disagreeing records](#disagreeing-records) ·
 [missing sources](#missing-sources) · [batch evidence](#batch-evidence) · [design approvals](#design-and-plan-approvals) ·
-[readiness](#readiness) · [execution authority](#active-execution-authority)
+[readiness](#readiness) · [execution authority](#active-execution-authority) · [architecture reviews](#architecture-review-completion)
 
 ## Markers
 
@@ -248,3 +248,14 @@ reports disagreements and repairs nothing.
 When GitHub or another source can't be read, report what you could read locally and what's
 missing. Don't guess scope, approval or remote results. Anything that depends on the missing source
 waits; ask the user to check the fact or restore access.
+
+## Architecture review completion
+
+Read [reminder rules](maintenance.md#review-reminders) for the marker, UTC date and due calculation.
+A completion counts only as an original comment by a current configured approver or personal
+repository owner, with exact approved content/readback correspondence through the existing tracker
+batch. Ignore quoted markers and bots. Approval is version-bound: edited or ambiguous comments
+without a matching approved/readback version are unknown. Require scope, reviewed HEAD, dependency
+pin, delivered candidates and limits. A missing field is incomplete evidence, not a completed run.
+Keep the newest valid completion across open/closed issues; cancelled/unfinished reviews advance
+no date. Never copy last-run state into settings or silently repair records during status.

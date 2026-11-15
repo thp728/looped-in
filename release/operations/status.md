@@ -161,6 +161,12 @@ Not in a git repo, and no `.looped-in/project.md` above the working directory:
   unknown, and say when a listed folder no longer exists.
 - If there's no index, say so, and that status needs to run inside a project.
 
+## Maintenance reminder
+
+Include the coordinator's [review reminder](../policy/maintenance.md#review-reminders), without
+running architecture review or changing its date. Status reads recorded evidence only; report
+unknown dates/access. A declined reminder leaves the requested status/Next action intact.
+
 ## Next action
 
 Recommend one action that follows from the evidence: run stale or missing checks, resume the

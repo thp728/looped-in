@@ -234,3 +234,10 @@ for (const [label, change] of [
     fails(broken((dir) => edit(dir, "release/operations/implement.md", change)), 9, "operations/implement.md");
   });
 }
+
+for (const file of ["operations/maintain.md", "operations/update.md",
+  "operations/improve-instructions.md", "operations/architecture-review.md", "policy/maintenance.md"]) {
+  test(`rule 1: maintenance required file ${file}`, () => {
+    fails(broken((dir) => rmSync(join(dir, "release", file))), 1, `release/${file}`);
+  });
+}

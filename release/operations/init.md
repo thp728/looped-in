@@ -5,7 +5,7 @@ the user approves.
 
 Contents: [invocation](#invocation) · [inputs](#inputs) · [reads](#reads) · [writes](#writes) ·
 [stops at](#stops-at) · [output](#output) · [basis](#basis) · [where init runs](#where-init-runs) ·
-[assess](#assess) · [ask](#ask) · [draft](#draft) · [apply the local part](#apply-the-local-part) ·
+[assess](#assess) · [ask](#ask) · [maintenance choices](#maintenance-choices) · [draft](#draft) · [apply the local part](#apply-the-local-part) ·
 [apply the GitHub part](#apply-the-github-part) · [run again](#run-again) · [report](#report)
 
 ## Invocation
@@ -24,7 +24,7 @@ whether GitHub tracks it (owner, name, visibility). Init infers what it can and 
 
 File names in the project folder; the contents of its README, guidance files (`AGENTS.md`,
 `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`), `.gitignore`, `.env.example`,
-package manifests, hook and CI configuration; git state; the machine settings folder; the GitHub
+package manifests, hook and CI configuration, optional cadence and selected dependency provenance; git state; the machine settings folder; the GitHub
 repository and its labels when one is named. It never opens other env files. Before proposing
 first publication read [integration](../policy/integration.md) and [secrets](../policy/secrets.md).
 
@@ -48,6 +48,9 @@ installed skills, or env files.
 2. The report, after applying what the user approved.
 
 ## Output
+
+Include cadence as chosen, off or unset, plus any disclosed read-only update comparison and its
+unknowns. Detection changes neither the selected release nor dependencies.
 
 Stop 1, in a few short sections:
 
@@ -161,6 +164,19 @@ the user may change, and leave a value blank only when there is nothing to recom
 Show the effective workflow in a few lines: the steps that apply to this kind of project and the
 ones skipped, and the [review profile](../policy/settings.md#review-profiles) you recommend, with
 what it includes. Routes are chosen per issue later.
+
+## Maintenance choices
+
+During assessment read the selected release's [dependency manifest](../dependencies.md) and
+[maintenance settings](../policy/settings.md#maintenance-settings). Offer a project-specific
+architecture review cadence or off, without requiring a choice to finish setup. Unchosen stays
+unset. Preserve a recorded choice on rerun. Explain that reviews require tracked issues and that
+reminders never start work. Include a chosen cadence only in the exact local draft.
+
+Offer read-only workflow update discovery when relevant, or include it only within disclosed
+assessment scope. Use [update](update.md) for source freshness and comparison; detection never
+adopts, installs or changes this init's selected release. Report candidates/unknowns in Output,
+with a separate next action. Init still runs no application checks or dependency installation.
 
 ## Draft
 

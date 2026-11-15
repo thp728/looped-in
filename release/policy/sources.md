@@ -1,9 +1,12 @@
 # Sources and freshness
 
-Every invoked operation shows relevant public citations in its replies, says what each supports,
-and names deliberate deviations. Apply this policy to drafts, reports, interview rounds, status
-and qna, including outside a project. A short Basis line is enough; select sources for the actual
-step instead of repeating a bibliography. Citations give provenance, not proof of effectiveness.
+Every reply includes a short Basis line with relevant public links and what each supports,
+then an explicit `Local adaptation:` sentence naming the deliberate differences from those
+sources. If none applies, say so. A citation plus dates does not replace this sentence. Apply this
+format to drafts, reports, interview rounds, blocked actions, status and qna, including outside a
+project. Select sources for the actual step, not a repeated bibliography. For a review reminder,
+explain that the CLI documents retrieval while looped-in chooses completion-date cadence and
+invocation-time reminders. Citations give provenance, not proof of effectiveness.
 
 Keep this line on approval follow-ups and blocked-write reports too. A local policy link explains
 the rule but does not replace its public Basis citation. For example, an inspect-before-write
