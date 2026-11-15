@@ -62,6 +62,13 @@ The agent recommends a route from actual uncertainty and consequences, explains 
 | Q131 | What if durable records disagree? | Compare relevant code, issue/spec revisions, PR state, and verification identity. Explain contradictions; don't let a stale handoff override current evidence. Resolve factual differences by inspection, and ask the user when intended scope, approval, or priority remains ambiguous. Status mode reports gaps without repairing records. |
 | Q132 | What if GitHub or another required context source is inaccessible? | Report available local status and missing remote evidence. Ask the user to check needed facts or restore access. Continue only explicitly requested work that can be meaningfully performed from available approved context; pause dependent actions and avoid guessing scope, approval, or remote outcomes. |
 
+## Maintenance
+
+Q217-Q220 add maintain, update, improve-instructions and architecture-review. Read the approved
+[slice 7 plan](slice-7-plan.md). Reopening stays read-only status. Repairs, migrations and refactors
+retain separate scope. Explicit update adoption requires behavior evidence before selection edits.
+Reminder reads do not start reviews or change cadence. Voluntary stop offers a handoff only.
+
 ## Accepted write approvals and progress evidence
 
 - Q135: GitHub writes that create or change scope share one combined draft per step result. The completion comment and closure ride on the Q113 or Q119 approval.
