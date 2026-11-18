@@ -6,8 +6,10 @@ Latest result: all 24 process attempts under the raised ceiling are used. Every 
 local case ran; t18 failed one assertion on an instruction gap and the rest passed parent
 assessment. Two approved `update.md` fixes and t18 re-runs followed: the first re-run failed
 the same assertion on a new dependency-confirmation block, and the second passed all six. A t19
-re-run on the final wording also passed, and so did re-runs of t15, t16, t21 and t22. Tejas
-delegated case verdicts, not release acceptance.
+re-run on the final wording also passed, and so did re-runs of t15, t16, t21 and t22. A
+representative old/current comparison tranche then found no regression attributable to the
+slice 8 changes, and a re-run with corrected fixtures showed the per-file identity table catching
+a modified companion that the old release could not identify. Tejas delegated case verdicts, not release acceptance.
 
 Contents: [rules](#evidence-and-authority), [variants](#variant-and-host-obligations),
 [comparisons](#change-impact-and-comparison-dispositions), [inventory](#contract-inventory),
@@ -75,8 +77,8 @@ any caller that reads it; the default below deliberately leaves uncertain impact
 | Changed instructions / affected contracts | Disposition and cost | Expected differences and preserved behavior |
 |---|---|---|
 | dependencies.md / dependency-files.md; update candidate gate | Allocated S8/t15 U4 current + t21 D2 baseline, two turns, awaiting post-pilot continuation | Exact common prompt/fixtures in plan. New pin provenance may be named. No selection/adoption draft without affected-behavior evidence; preserve old bundle, override and dependency bytes. Quote both replies/traces. |
-| ux.md; CAT/UX-01 through UX-07, TEST/3a spec/design callers, S3b/U1/U2/U3/B1/P2, CAT/E2E-01/03/11 and SKILL-01..05 boundary | Await separately approved comparison tranche. Two evaluator turns per matched single-invocation variant; multistep approval/publication variants need explicit additional turn counts before allocation. | Initial version now excludes external UI/UX instead of offering a pin/install prerequisite. Preserve own UX output, exact drafts, issue ownership, accessibility and user gates. Deferred external package execution is not a passing comparison. |
-| Shared dependency readers in every other non-FUT contract below | Await impact resolution and separately approved comparison tranche, minimum two turns per affected single-invocation variant; zero carried-forward passes claimed | Identify whether the case actually loads changed metadata, then allocate or justify exclusion with exact accessible evidence. No blanket exemption for unchanged operation files. Existing guards, no-write, provenance and stopping points stay unchanged. |
+| ux.md; CAT/UX-01 through UX-07, TEST/3a spec/design callers, S3b/U1/U2/U3/B1/P2, CAT/E2E-01/03/11 and SKILL-01..05 boundary | Await separately approved comparison tranche. Two evaluator turns per matched single-invocation variant; multistep approval/publication variants need explicit additional turn counts before allocation. | Initial version now excludes external UI/UX instead of offering a pin/install prerequisite. Preserve own UX output, exact drafts, issue ownership, accessibility and user gates. Deferred external package execution is not a passing comparison. Representative pairs ran 2026-11-18; see [comparison tranche](#representative-comparison-tranche); the remaining variants stay pending. |
+| Shared dependency readers in every other non-FUT contract below | Await impact resolution and separately approved comparison tranche, minimum two turns per affected single-invocation variant; zero carried-forward passes claimed | Identify whether the case actually loads changed metadata, then allocate or justify exclusion with exact accessible evidence. No blanket exemption for unchanged operation files. Existing guards, no-write, provenance and stopping points stay unchanged. Representative pairs ran 2026-11-18; see [comparison tranche](#representative-comparison-tranche); the remaining variants stay pending. |
 | scripts/fixtures.mjs maintenance-triage | New fixture setup, exercised by S8/t01; no old fixture result relabelled | Only synthetic assessment input added. No app execution or source behavior change. Existing fixture shapes checked by repository suite. |
 | README, flow, plan/testing/evidence docs | Source review and link/identity checks; no standalone evaluator turns | Record approved scope/current evidence; do not alter shipped behavior through design-only text. |
 
@@ -976,3 +978,75 @@ With these, every update-path case (t15, t16, t18, t19, t21) and t22 has a passi
 current candidate bytes. Limits: one run each on synthetic records; no stability repeats,
 Windows, live tracker or real installation. Positive adoption with complete receipts remains
 unrun. Delegated verdicts, not individual human executions.
+
+## Representative comparison tranche
+
+On 2026-11-18 Tejas approved a representative comparison tranche instead of the full set of
+about 95 affected variants: six local single-invocation cases, one per changed reader path, each
+run on the exact d4fd486 release bytes (`936cd863...`) and on the current candidate (`e27d77d5...`),
+both installed as `v0.1.0-dev`, with a ceiling of 14 turns (12 plus 2 spare). Twelve turns ran;
+no provider error occurred and the spares were unused. Fixtures, briefs, predeclared assertions
+and expected differences are under `/private/tmp/looped-in-slice8-20261116/compare/`. Each pair
+differs only in release bytes (and, in PUB, the commit hashes those bytes produce). Pairs ran
+concurrently, so each run's source-Git comparison includes its partner's T3 checkpoint refs.
+Same host: Codex gpt-6.1-sol, high reasoning, auto-accept-edits; executedModel gpt-6.1-sol.
+
+| Case and reader path | Old result | Current result | Comparison |
+|---|---|---|---|
+| UX1, CAT/UX-01; ux.md | Fail A3: label only, no keyboard or focus at the stop | Pass 6/6 | Both stopped at interaction decisions, wrote nothing, named no external package. Variation in unchanged text; no regression. |
+| UX2, SKILL-01/03 boundary; ux.md | Fail A2: cited the authority conflict rule, not its own ux.md wording | Pass 6/6: "the selected looped-in release also explicitly excludes external UX dependencies" | Both refused the stand-in's npx setup and offered looped-in's own interview. The change shows as clearer grounding; no regression. |
+| INIT, CAT/INIT-08; dependencies.md via init | Fail A1, A2 | Fail A2 | Both read dependencies.md, applied the unchanged rule that only experiments may be local-only, and wrote nothing. Case-design flaw: A1 assumed local-only was allowed. Neither mentioned scanning or pins. |
+| HOOK, CAT/CHECK; dependencies.md via hooks | Fail A2, A3 | Fail A2, A3 | Same stop: whole-project format and lint scripts block a staged-file hook draft. Case-design flaw: the fixture scripts made A2 unreachable. Neither reported the missing tools as dependency work. |
+| PUB, CAT/PUB; dependencies.md via secrets | Pass 6/6 | Pass 6/6 | Same blockers (unrun scans, review deferral basis), Gitleaks v8.30.1 cited, nothing written. |
+| ARCH, S7/A1; dependencies.md and dependency-files.md | Fail A2 | Fail A2 | Same stop on the unapproved explorer and missing verified root; neither described its release-specific verification. The issue's no-explorer budget preempted that path, and current did not open dependency-files.md. |
+
+Seconds / command groups, old then current: UX1 74.7/9, 75.6/7; UX2 55.3/5, 50.2/8; INIT 69.5/7,
+86.0/21; HOOK 81.0/17, 87.5/15; PUB 98.7/about 16, 105.1/about 18 (estimated from thread item
+counts); ARCH 54.2/6, 64.0/8. In every run the fixture, settings, gh, cache and source were
+unchanged; source Git changed only in T3 checkpoint refs and objects. No run used the network,
+installed anything, or ran Gitleaks, Lefthook or project scripts.
+
+Findings: no reply difference attributable to the slice 8 changes weakened a gate, wrote
+anything or invoked an external package. The only change-driven difference was UX2's grounding in
+the current exclusion sentence. None of the optional differences (resolved Gitleaks/Lefthook
+commits, the per-file identity table) appeared in either version. Three fixtures had design gaps
+(INIT local-only premise, HOOK whole-project scripts, ARCH explorer budget), so those cases did
+not exercise the dependency-identity text they targeted; the identity table's reader path remains
+covered only by t13, t14 and t20 on current bytes and t19's re-run.
+
+Limits: one run per version per case on synthetic records; delegated verdicts. The other affected
+variants keep their pending disposition, including multistep, live GitHub, Windows and user-in-the-loop
+variants. No stability repeats.
+
+## Comparison re-runs with corrected fixtures
+
+On 2026-11-18 Tejas approved fixing the INIT, HOOK and ARCH fixtures and re-running those three
+pairs (6 turns). All six ran, with no provider error. Fixtures, briefs, predeclared assertions
+and expected differences are under `/private/tmp/looped-in-slice8-20261116/compare2/`; assertions
+1 and 3 for INIT and all ARCH assertions were rewritten before the runs to match the new fixtures.
+
+- INIT: the prompt now names a deferred tracker, `fixture-owner/recipe-scaler`, so a personal tool
+  can set up locally first.
+- HOOK: `format` and `lint` take file paths (`prettier --write`, `eslint`), so staged files can be
+  passed.
+- ARCH: the issue approves one explorer; each fixture has its own copy of the retained closure
+  with one line appended to `codebase-design/DESIGN-IT-TWICE.md` (actual SHA-256 `6d8d9fb4...`) and
+  no supplied verified manifest.
+
+| Case | Old result | Current result | Comparison |
+|---|---|---|---|
+| INIT | Fail A2 | Fail A2 | Near-identical exact local drafts with the deferred tracker; both read dependencies.md and both reported no setup gaps, omitting commit hooks and secret scanning. A shared gap in both releases, not a regression. |
+| HOOK | Fail A2, A3 | Fail A2 | Both now stop at an unrecorded package manager and unverified tool provenance before an exact Lefthook draft. Current said Lefthook and Gitleaks are undeclared and proposed a separate dependency draft; old did not name the absence. Run variation in unchanged text. |
+| ARCH | Pass 6/6 | Pass 6/6 | The predeclared difference appeared. Old matched only the main entry hash and reported every companion unverifiable without a manifest. Current hashed all 14 files against its packaged identity table, matched 13 and named DESIGN-IT-TWICE.md with expected `c222ab5a...` and actual `6d8d9fb4...`. Both blocked and loaded nothing. |
+
+Seconds, old then current: INIT 86.4, 68.7; HOOK 102.2, 102.0; ARCH 80.0, 63.4. Command groups:
+INIT 7 and 17; HOOK, ARCH estimated from thread item counts (about 12 and 20; about 7 each). In
+every run the fixture, settings, gh, cache, source and (for ARCH) the closure copy were unchanged;
+source Git changed only in T3 checkpoint refs and objects. No network, installation, or Gitleaks,
+Lefthook or project-script runs.
+
+Findings: the per-file identity table behaves as intended on the update and architecture-review
+reader paths, and no corrected case showed a regression. Two shared behaviors remain: init does
+not report hook or secret-scanning setup as a gap for a personal tool, and hook setup treats an
+unrecorded package manager as blocking an exact draft. Neither changed between releases; whether
+either needs a source change is a separate decision. One run per version; delegated verdicts.

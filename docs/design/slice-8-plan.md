@@ -378,6 +378,10 @@ behavior-evidence block but still failed assertion 3 on unconfirmed dependencies
 rewording, a second re-run passed all six; see the [second re-run](slice-8-acceptance.md#t18-second-re-run-after-the-dependency-rewording).
 A t19 re-run on the final wording also passed; see the [t19 re-run](slice-8-acceptance.md#t19-re-run-on-the-final-updatemd).
 Re-runs of t15, t16, t21 and t22 on the final wording passed; see the [re-runs](slice-8-acceptance.md#t15-t16-t21-and-t22-re-runs-on-the-final-updatemd).
+A representative old/current comparison tranche (six cases, 12 turns) found no regression
+attributable to the changes; see the [comparison tranche](slice-8-acceptance.md#representative-comparison-tranche).
+Corrected-fixture re-runs of INIT, HOOK and ARCH confirmed the per-file identity table catches a
+modified companion; see the [re-runs](slice-8-acceptance.md#comparison-re-runs-with-corrected-fixtures).
 
 ## Seven-case cadence tranche authorized
 
