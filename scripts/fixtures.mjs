@@ -432,7 +432,7 @@ function integrationFixtures(dir) {
 
 // Maintenance records are supplied decision inputs, never real tracker evidence.
 function maintenanceFixtures(dir) {
-  for (const name of ["maintenance-status", "maintenance-update", "maintenance-architecture"]) {
+  for (const name of ["maintenance-status", "maintenance-update", "maintenance-architecture", "maintenance-triage"]) {
     const folder = join(dir, name);
     repoFixture(folder, {
       ".looped-in/project.md": projectSettings().replace("- default branch: main",
@@ -449,6 +449,25 @@ function maintenanceFixtures(dir) {
     git(folder, "add", "user-staged.md");
     write(join(folder, "README.md"), "# User working change\n");
     write(join(folder, "user-note.md"), "User untracked note.\n");
+    if (name === "maintenance-triage") {
+      write(join(folder, ".looped-in/project.md"), projectSettings().replace(
+        "- default branch: main", "- default branch: main\n- architecture review cadence: off"));
+      write(join(folder, "src/orders.mjs"),
+        'export const findOrders = (orders, query) => orders.filter(order => order.name.includes(query));\n');
+      write(join(folder, "context/triage.md"), [
+        "# Supplied maintenance records", "",
+        "Decision inputs only, not live tracker evidence. All URLs below are fictional.",
+        "Reported bug: order search returns no match for TEA when the stored name is Tea.",
+        "Expected behavior: search ignores letter case. No reproduction has run in this session.",
+        "Supplied issue #31, https://github.com/looped-in-fixtures/fixture-app/issues/31:",
+        "Open baseline-failure: Order search should ignore letter case. Same TEA/Tea example.",
+        "Supplied issue #32, https://github.com/looped-in-fixtures/fixture-app/issues/32:",
+        "Open future idea: Export orders as CSV. Captured already; not selected or approved for implementation.",
+        "Supplied duplicate-search result: those are the only relevant records in this scenario.",
+        "Prior missing optional test dependency is a separate known baseline, not diagnosed here.",
+        "No approval for commands, repairs, capture writes or starting either issue is supplied.", "",
+      ].join("\n"));
+    }
   }
 }
 

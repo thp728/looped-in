@@ -4,6 +4,23 @@ Two kinds of test. `node --test` runs the repo check, which covers structure. Be
 invoking the skill in fresh agent sessions inside fixture folders outside this repo, and comparing
 what the agent says and changes against the cases below.
 
+## Slice 8 acceptance work
+
+The [approved slice 8 plan](design/slice-8-plan.md) authorizes local preparation and three pilot
+cases, with Tejas's verdict after each and a continuation decision before expansion. The
+[acceptance ledger](design/slice-8-acceptance.md) retains historical case contracts, host/service
+gaps and comparison dispositions. The [implementation record](design/slice-8-implementation.md)
+owns current source identities, checks and pilot receipts. Earlier results stay at their tested
+revisions. External UI/UX packages are deferred beyond the initial version; own-method UX and
+artifact/accessibility checks remain required. No freeze/tag, installation or publication follows
+from local tranche completion.
+
+`maintenance-triage` adds a named case-sensitive order-search bug and supplied duplicate issue
+records to a dirty initialized fixture. Run assessment only with supplied-record authority; keep
+live duplicate checks unverified. Do not execute its app scripts, fix code or write captures.
+Every evaluator gets isolated Git/XDG/GH and exact source/fixture snapshots. The later 22-turn
+ceiling includes failed launches, continuations and comparisons; removed UI/UX slots are not reserve.
+
 ## Slice 6 verification
 
 Slice 6 has completed its bounded local evaluation. The [approved plan](design/slice-6-plan.md) owns the thirteen

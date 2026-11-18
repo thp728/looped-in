@@ -75,8 +75,9 @@ counted/unconfirmed approvals, citations, assumptions and omitted critique.
    missing information, inconsistent patterns and recovery; start none without a request.
    Report what ran and resolve consequential findings with the user.
 
-Use looped-in's own method. Impeccable and Emil remain unavailable until pinned and installed;
-mentioning them grants no installation or invocation authority.
+Use looped-in's own method. External UI/UX dependencies, including Impeccable and Emil, are
+outside this release. Package selection and integration belong to a later release; mentioning
+an installed package grants no invocation or integration authority through this operation.
 
 ## Basis
 
@@ -93,5 +94,5 @@ Packaged checks, revisions not recorded:
   supports phased accessibility work. Our basic-now/comprehensive-later milestone is a deliberate
   sequencing choice; the source does not establish that release policy.
 
-Standalone guidance until upstream pins, profile-based critique and the artifact ownership split
+Standalone guidance without external UI/UX dependencies, profile-based critique and the artifact ownership split
 are deliberate workflow adaptations. Show relevant citations under the shared freshness policy.

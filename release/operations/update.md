@@ -18,7 +18,7 @@ Selected release, dependency manifest, verified installed inventory, overrides, 
 
 ## Writes
 
-Discovery writes nothing. After an exact approved adoption draft, only the selected release and named overrides; no installs or project migrations.
+Discovery writes nothing. After an exact approved adoption or restoration draft, only the selected release and named overrides; no installs or project migrations.
 
 ## Stops at
 
@@ -38,6 +38,7 @@ checked-now evidence under [sources](../policy/sources.md).
    dependencies and relevant host/configuration. Name cases, results and evidence locations.
    Loading or structural checks alone are insufficient. Missing/stale evidence blocks selection
    changes; propose separately approved validation rather than inventing successful tests.
+   Returning to a release this project selected before is restoration: step 6 replaces this step and step 3.
 3. Require a clean boundary with no active execution, uncertain batch, mixed settings edits or
    unaccounted user work in affected targets. Retain the old release and compatible dependencies.
    Missing new or old dependencies block adoption; propose installation as separate scope.
@@ -47,6 +48,13 @@ checked-now evidence under [sources](../policy/sources.md).
 5. On failure, preserve observed state and draft restoration of selection only. Release rollback
    does not undo code/data changes. Reconcile uncertain writes by reading actual bytes before any
    retry. Stop; no installation, migration, publication or second operation begins.
+6. Restoration is not adoption. It needs no new behavior evidence, and uncommitted settings edits
+   do not block it; active execution or an unreconciled uncertain write still does. Confirm the
+   release folder is retained and loads through the unchanged loader. Missing declared
+   dependencies block it; name any you could not confirm as a prerequisite in the draft, checked
+   before applying. Draft the release line only, old and new. Keep every override and uncommitted
+   user edit as found, and name them. An earlier approval of the forward change does not cover
+   the restoration; it needs its own exact approval. It never undoes code or data changes.
 
 ## Basis
 

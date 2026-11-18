@@ -87,4 +87,7 @@ Installation from a pinned release isn't set up yet. To try it now, build the te
 
 Project-selected cadence reminders run only on invocations, including status. They start no review.
 Stopping offers an optional handoff and preserves work. Production operations remain deferred.
-Slice 7 runtime acceptance is pending; dependency provenance is not host compatibility proof.
+Full release acceptance remains pending; dependency provenance is not host compatibility proof.
+Slice 8's [plan](docs/design/slice-8-plan.md) covers dependency verification and staged acceptance.
+External UI/UX packages are deferred beyond the initial version pending user selection;
+the existing UX operation uses looped-in's own method.

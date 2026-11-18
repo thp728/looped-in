@@ -9,9 +9,12 @@ an operation never installs a missing tool implicitly. Preserve working existing
 | Gitleaks | [Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1), v8.30.1; [MIT license](https://github.com/gitleaks/gitleaks/blob/v8.30.1/LICENSE) | `gitleaks version`, `gitleaks git`. Read [secrets](policy/secrets.md) before scanning. Keep default detection rules, full redaction, explicit config/ignore inputs and complete selected-head coverage. |
 | Lefthook | [Evil Martians Lefthook](https://github.com/evilmartians/lefthook/releases/tag/v2.2.2), v2.2.2; [MIT license](https://github.com/evilmartians/lefthook/blob/v2.2.2/LICENSE) | `lefthook version`, `lefthook install`, ordinary `git commit`. Read [hooks](policy/hooks.md) before setup or recovery. Sequential staged jobs, preservation tests, no force install. |
 
-Sources and local CLI interfaces checked 2026-11-13. Release tags identify inspected source;
-they are not immutable commit IDs. Upstream instruction bodies are not copied or invoked. The
-config template is looped-in's own use of Gitleaks's documented default-rule extension.
+Sources and local CLI interfaces checked 2026-11-13. On 2026-11-16 the public Git refs resolved
+Gitleaks v8.30.1 to commit `83d9cd684c87d95d656c1458ef04895a7f1cbd8e`, and Lefthook v2.2.2
+through tag object `85141db4e1fda882e2e7eadb7706f3ae44b177d3` to commit
+`eb4e504b7c1d1ea6cb1fd29542431cb6d1a93a03`. Read the [file identities](dependency-files.md)
+before verifying retained copies. This resolves source identity, not a signed build claim.
+The config template is looped-in's own use of Gitleaks's documented default-rule extension.
 
 Before using a downloaded executable record release URL, platform/architecture, asset name,
 published checksum and actual checksum. Require equality, preserve upstream notices, and check
@@ -72,3 +75,14 @@ These are explicit execution deviations under looped-in authority, not upstream 
 additional conflict stops for a decision. The source and required companion contents were inspected;
 that does not prove host dispatch, runtime compatibility, report safety or native Windows support.
 Use [controlled updates](policy/sources.md#controlled-updates) before adopting a different revision.
+
+## Other sources and excluded integrations
+
+External UI/UX packages are excluded from this release pending later user selection. Use
+[UX](operations/ux.md)'s own method; do not install or invoke an ambient design skill through it.
+
+Other public links in operation Basis sections describe methods, not instructions to load an
+upstream workflow. Their historical check dates and unknown revisions remain explicit. New
+candidate source snapshots do not retrospectively establish the historical bytes consulted.
+An adopted external instruction needs its complete pinned closure and compatibility evidence
+before invocation. Keep ordinary Basis articles distinct from runtime dependencies.
