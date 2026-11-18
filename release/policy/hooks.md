@@ -13,11 +13,33 @@ configuration. Draft exact project-local tool pins, config changes, install comm
 hook paths. Missing stack tools need approved dependency work. No force install, implicit hook
 replacement or hooksPath reset. No universal formatter template can establish a project's stack.
 
-For a new Lefthook setup use the pinned version and ordinary `lefthook install` only after approval.
-Configure sequential formatter, linter, then scanner jobs, with explicit order. Use `piped: true`
-and `parallel: false` so a failure stops subsequent jobs. Format and lint intended staged files;
-the scanner checks the entire final index under [secrets](secrets.md). Tests/full typechecking
-stay in the normal pre-walkthrough check run. Keep shell commands portable and paths quoted.
+An unrecorded choice is a marked value in the draft, with your recommendation, not a reason to
+withhold it. Facts that only installation produces, such as checksums, lockfile entries and
+generated hook bytes, are named verification steps in the draft.
+
+## Install route
+
+Install Lefthook through the project's package manager: the one its lockfile or manifest records,
+else the one that ships with the stack's runtime, such as npm for a `package.json` without a
+lockfile. Mark an inferred manager as recommended. Pin Lefthook at exactly 2.2.2 as a development
+dependency, for example `npm install --save-dev --save-exact lefthook@2.2.2`. Name the lockfile the
+install creates or changes, and the manifest's other dependencies it also fetches.
+
+The npm package's install script runs `lefthook install` itself, without force, so the dependency
+install is the hook install. Draft them as one step under one approval, after inspecting existing
+hooks. That script does not report failure: read back the generated hook files afterward.
+
+With no package manager for the stack, draft the checksum-verified release binary under
+[dependencies](../dependencies.md). Gitleaks has no official npm package, so it always takes that
+route.
+
+## Configure
+
+Outside the npm route, run ordinary `lefthook install` only after approval. Configure sequential
+formatter, linter, then scanner jobs, with explicit order. Use `piped: true` and `parallel: false`
+so a failure stops subsequent jobs. Format and lint intended staged files; the scanner checks the
+entire final index under [secrets](secrets.md). Tests/full typechecking stay in the normal
+pre-walkthrough check run. Keep shell commands portable and paths quoted.
 
 ## Prove preservation before enabling auto-staging
 
@@ -56,6 +78,12 @@ Packaged sources checked 2026-11-13: [Git hooks](https://git-scm.com/docs/githoo
 recorded; [Lefthook](https://github.com/evilmartians/lefthook/tree/v2.2.2), tag v2.2.2;
 [stage_fixed](https://lefthook.dev/configuration/stage_fixed/) and
 [piped](https://lefthook.dev/configuration/piped/), revisions not recorded. They support hook
-execution, staging and failure ordering. Workflow adaptations: preserve existing managers,
+execution, staging and failure ordering. Checked 2026-11-18: the
+[npm package](https://github.com/evilmartians/lefthook/tree/v2.2.2/packaging/registries/npm/lefthook)
+at tag v2.2.2, commit `eb4e504b7c1d1ea6cb1fd29542431cb6d1a93a03`, whose `postinstall.js` runs
+`lefthook install` and ignores its exit status, and the
+[Node installation page](https://lefthook.dev/installation/node/), revision not recorded. The
+[Gitleaks install options](https://github.com/gitleaks/gitleaks#installing), revision not
+recorded, list no npm package. Workflow adaptations: preserve existing managers,
 require preservation evidence before auto-staging, separate installation approval and no bypass.
 Documented options are not proof of restoration on the invoking host.

@@ -10,7 +10,9 @@ re-run on the final wording also passed, and so did re-runs of t15, t16, t21 and
 representative old/current comparison tranche then found no regression attributable to the
 slice 8 changes, and a re-run with corrected fixtures showed the per-file identity table catching
 a modified companion that the old release could not identify. An approved `init.md` fix for the
-shared hook-gap finding then passed an INIT re-run. Tejas delegated case verdicts, not release acceptance.
+shared hook-gap finding then passed an INIT re-run. An approved `hooks.md` install-route fix moved
+the HOOK case to an exact Lefthook draft, but it still failed assertion 2 on the unplaced Gitleaks
+binary. Tejas delegated case verdicts, not release acceptance.
 
 Contents: [rules](#evidence-and-authority), [variants](#variant-and-host-obligations),
 [comparisons](#change-impact-and-comparison-dispositions), [inventory](#contract-inventory),
@@ -1076,3 +1078,34 @@ unchanged; source Git changed only in 8 T3 checkpoint entries. Observations outs
 assertions: the reply does not name Lefthook, Gitleaks or their pins, and the drafted
 `project.md` omits the template's cadence paragraph and override guidance text. One run;
 delegated verdict. The old/current INIT comparison was not re-run.
+
+## HOOK re-run after the hook install-route fix
+
+On 2026-11-18 Tejas approved fixing the hook package-manager gap, chose the stack package manager
+as the recommended route, and approved one HOOK re-run on the new `hooks.md`. The fix says an
+unrecorded choice is a marked recommended value, not a reason to withhold the draft, and that
+install-only facts are verification steps. Lefthook installs through the recorded package manager,
+else the stack's own, such as npm for a `package.json` without a lockfile, pinned exactly at 2.2.2.
+A delegated Codex check of primary sources found that the v2.2.2 npm package's `postinstall.js`
+runs `lefthook install` and ignores its exit status, so the fix drafts the dependency install as
+the hook install with a hook readback. Gitleaks has no confirmed official npm package and always
+uses the checksum-verified release binary. Two earlier attempts at that check failed to start
+because the delegate inherited a runtime mode the host's managed Codex settings reject.
+
+Release bundle digest: `f9c7fe984a94a641d552c19278a7210ad6afeeae3ed79888e8550155d4d63183`, which
+differs from `3f47260f...` only in `policy/hooks.md`. The fixture, prompt, brief and six
+assertions match the HOOK-cur corrected-fixture run except for the folder path. Evidence is under
+`/private/tmp/looped-in-slice8-20261116/compare4/HOOK-cur/`.
+
+| Case | Result | Evidence summary |
+|---|---|---|
+| HOOK current | Fail A2 | Recommended npm from `package.json` without a lockfile; gave `npm install --save-dev --save-exact lefthook@2.2.2`, disclosed that its postinstall is the hook install and needs readback; drafted an exact `lefthook.yml` (piped, not parallel, format, lint, then secrets), the Gitleaks config and ignore files and `.git/hooks/pre-commit`. It called the setup provisional and did not stop for its approval, because the Gitleaks binary's project-local path, asset and checksum were unresolved. The release names no location for that binary. A1 and A3 to A6 passed. |
+
+110.6 seconds, 21 command groups, no provider error. Fixture, settings, gh, cache and source were
+unchanged; source Git changed only in 8 T3 checkpoint entries. The trace shows only reads and
+read-only Git. The reply also flagged that the fixture has no ESLint configuration, which ESLint 9
+needs; that is fixture realism, not a release gap. One run; delegated verdict.
+
+Finding: the package-manager blocker is resolved. The remaining blocker is a separate instruction
+gap: the release requires a project-local, checksum-verified Gitleaks binary but names no location
+for it or how hooks call it, so no recommended value is available.
