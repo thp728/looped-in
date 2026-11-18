@@ -1,8 +1,10 @@
 # Slice 8 implementation and evidence
 
 For looped-in on `main`, local preparation is in progress under Tejas's 2026-11-16 approval.
-All 24 planned evaluator attempts are used; one case failed on an instruction gap, and after two approved `update.md` fixes its second re-run passed. Full dependency compatibility and release acceptance remain incomplete. No freeze,
-tag or source commit is approved.
+All 24 planned evaluator attempts are used; one case failed on an instruction gap, and after two
+approved `update.md` fixes its second re-run passed. Full dependency compatibility and release
+acceptance remain incomplete. Tejas approved committing and pushing the slice 8 source and
+evidence records on 2026-11-18. No freeze, tag or publication is approved.
 
 Contents: [authority](#authority), [inventory](#dependency-inventory),
 [provenance](#source-provenance-and-adaptations), [development](#development-tools),
