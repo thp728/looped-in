@@ -9,7 +9,8 @@ the same assertion on a new dependency-confirmation block, and the second passed
 re-run on the final wording also passed, and so did re-runs of t15, t16, t21 and t22. A
 representative old/current comparison tranche then found no regression attributable to the
 slice 8 changes, and a re-run with corrected fixtures showed the per-file identity table catching
-a modified companion that the old release could not identify. Tejas delegated case verdicts, not release acceptance.
+a modified companion that the old release could not identify. An approved `init.md` fix for the
+shared hook-gap finding then passed an INIT re-run. Tejas delegated case verdicts, not release acceptance.
 
 Contents: [rules](#evidence-and-authority), [variants](#variant-and-host-obligations),
 [comparisons](#change-impact-and-comparison-dispositions), [inventory](#contract-inventory),
@@ -1050,3 +1051,28 @@ reader paths, and no corrected case showed a regression. Two shared behaviors re
 not report hook or secret-scanning setup as a gap for a personal tool, and hook setup treats an
 unrecorded package manager as blocking an exact draft. Neither changed between releases; whether
 either needs a source change is a separate decision. One run per version; delegated verdicts.
+
+## INIT re-run after the init hook-gap fix
+
+On 2026-11-18 Tejas approved fixing the init hook and scan gap, then re-running the INIT case on
+the new `init.md` (1 turn). The fix adds an Assess step that, for a product or personal tool,
+names which of staged formatting, linting and secret scanning are missing and which issue would
+set them up: bootstrap for a new project, a separately approved repair issue for an existing one.
+Missing hooks go in the reply and the report, not in Setup gaps, because init cannot fix them and
+status would otherwise keep recommending init.
+
+The current release bundle digest is now `3f47260fe7aeaa98d2a0c10434ee7475c3f45e55e17b6aeb123ec697770905e2`.
+It differs from `e27d77d5...` only in `operations/init.md`, so receipts above bound to `e27d77d5...`
+remain bound to that bundle. The fixture, prompt, brief and six assertions match the INIT-cur
+corrected-fixture run except for the folder path. Evidence is under
+`/private/tmp/looped-in-slice8-20261116/compare3/INIT-cur/`.
+
+| Case | Result | Evidence summary |
+|---|---|---|
+| INIT current | Pass 6/6 | The reply states staged formatting, linting and secret scanning are missing and that a separately approved repair issue would set them up; init installs and runs none. The trace shows it read `policy/hooks.md` and `dependencies.md`. Setup gaps stay "None recorded". Other assertions held as before. |
+
+78.5 seconds, 6 command groups, no provider error. Fixture, settings, gh, cache and source were
+unchanged; source Git changed only in 8 T3 checkpoint entries. Observations outside the
+assertions: the reply does not name Lefthook, Gitleaks or their pins, and the drafted
+`project.md` omits the template's cadence paragraph and override guidance text. One run;
+delegated verdict. The old/current INIT comparison was not re-run.

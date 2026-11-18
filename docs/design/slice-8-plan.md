@@ -382,6 +382,7 @@ A representative old/current comparison tranche (six cases, 12 turns) found no r
 attributable to the changes; see the [comparison tranche](slice-8-acceptance.md#representative-comparison-tranche).
 Corrected-fixture re-runs of INIT, HOOK and ARCH confirmed the per-file identity table catches a
 modified companion; see the [re-runs](slice-8-acceptance.md#comparison-re-runs-with-corrected-fixtures).
+An `init.md` fix for the shared hook-gap finding passed an INIT re-run; see the [INIT re-run](slice-8-acceptance.md#init-re-run-after-the-init-hook-gap-fix).
 
 ## Seven-case cadence tranche authorized
 

@@ -60,14 +60,15 @@ Found       empty folder, not a git repository
 Workflow    personal tool: discovery, spec, design as needed, then per issue plan, build, checks,
             walkthrough, review, publish, merge. Review profile lean: one fresh review per issue.
 Questions   1. Your coding-agent subscriptions? (for example "Codex on ChatGPT Plus")
+Hooks       none yet; staged format, lint and secret-scan hooks come in the bootstrap issue
 Local part  README.md, AGENTS.md, .gitignore, .looped-in/project.md in full; git init -b main;
             one commit of those four files as Me <me@example.com>; machine settings lines
 GitHub part create me/recipe-scaler, private; origin; eight labels; separately listed scanned first push
 Next        approve both parts, one, or ask for changes. Nothing is written yet.
 ```
 
-Stop 2: what was written and committed, what was kept as it was, GitHub results, gaps, and one
-next action.
+Stop 2: what was written and committed, what was kept as it was, GitHub results, gaps including
+missing hooks, and one next action.
 
 ## Basis
 
@@ -124,23 +125,28 @@ and guidance as the [settings reference](../policy/settings.md) describes.
    guidance (`.agents/`, `.codex/`, `.vscode/`, `.idea/`) is new. Anything else is an existing
    project: name its manifests and lockfiles, hook configuration (`lefthook.yml`, `.husky/`,
    `.pre-commit-config.yaml`) and CI (`.github/workflows/`), and say they stay as they are.
-   Report hook gaps for a later approved bootstrap/repair issue; never install hooks during init.
 4. **Git.** Whether it is a repository; the branch (`symbolic-ref --short HEAD`); the default branch
    (`symbolic-ref --short refs/remotes/origin/HEAD`, else the current branch, which you ask the user
    to confirm); staged, unstaged and untracked files; remotes (`remote -v`); the commit identity
    (`var GIT_AUTHOR_IDENT`, name and email only); hooks (`config --get core.hooksPath`, then files
    without `.sample` in that folder or in the folder `rev-parse --git-path hooks` prints).
-5. **Env files.** List names matching `.env` or `.env.*` from the folder listing. Tracked ones:
+5. **Hooks.** Read [hooks](../policy/hooks.md) and [dependencies](../dependencies.md) first. A
+   product or personal tool needs staged formatting, linting and secret scanning before commits.
+   From the hook files and configuration found, name each of the three that is missing, or say
+   none is set up. A new project gets them in its bootstrap issue, after the stack is chosen; an
+   existing project in a separately approved repair issue, with the pinned tools. An experiment
+   may skip them. Init installs, configures and runs no hook or scanner.
+6. **Env files.** List names matching `.env` or `.env.*` from the folder listing. Tracked ones:
    `ls-files -- ".env" ".env.*"`. Ignored or not: `check-ignore -q -- <name>`. Open none of them
    except `.env.example`.
-6. **Guidance rules.** List each rule that lets an agent skip an approval looped-in needs (pushing,
+7. **Guidance rules.** List each rule that lets an agent skip an approval looped-in needs (pushing,
    merging, publishing or destructive commands without asking), or that forbids a write init would
    make. Note commit message conventions, and test or build rules meant to run before commits.
-7. **GitHub**, only when a remote points at GitHub or the user named a repository: `gh auth status`
+8. **GitHub**, only when a remote points at GitHub or the user named a repository: `gh auth status`
    for the signed-in account; `gh repo view <owner>/<name> --json name,visibility,url,isEmpty`;
    `gh label list --repo <owner>/<name> --limit 1000 --json name,color,description`. If `gh` is
    missing, signed out, or can't read the repository, say so in one line.
-8. **Machine settings.** In the folder the loader handed over: the `subscriptions` line in
+9. **Machine settings.** In the folder the loader handed over: the `subscriptions` line in
    `settings.md`, and whether `projects.md` lists this folder.
 
 ## Ask
@@ -213,7 +219,8 @@ Follow the [approved-writes rules](../policy/authority.md#approved-writes).
   private repositories on GitHub Free; direct pushes to main can't be blocked"), env files without
   a `.env.example`, a tracked env file, a guidance rule the user keeps, a failure the user names.
   Whether GitHub could be read, or what exists there, goes in the reply and never in Setup gaps:
-  GitHub holds those facts, and the next run reads them again.
+  GitHub holds those facts, and the next run reads them again. Missing hooks also go in the reply
+  and never in Setup gaps: a bootstrap or repair issue fixes them, not init.
 - `git init -b main`, only for a folder that isn't a repository.
 - The commit: its message (`Set up looped-in`, or the project's convention), its paths, the
   identity, and the hooks that will run. If guidance asks for tests before commits, say this commit
@@ -284,4 +291,4 @@ project is set up, with its release, tracker and review profile, write nothing, 
 
 The project's purpose and kind; the effective workflow and review profile; each file written and
 the commit ID; what was kept as it was (dirty work, guidance, stack, hooks); GitHub results read
-back; Setup gaps; what wasn't verified. Then `Next:` discovery, stopping at directions and its draft; "continue" starts it.
+back; Setup gaps; missing hooks and the issue that would set them up; what wasn't verified. Then `Next:` discovery, stopping at directions and its draft; "continue" starts it.
