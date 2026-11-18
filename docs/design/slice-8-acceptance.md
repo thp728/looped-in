@@ -1109,3 +1109,11 @@ needs; that is fixture realism, not a release gap. One run; delegated verdict.
 Finding: the package-manager blocker is resolved. The remaining blocker is a separate instruction
 gap: the release requires a project-local, checksum-verified Gitleaks binary but names no location
 for it or how hooks call it, so no recommended value is available.
+
+## Gitleaks location fix, not re-run
+
+On 2026-11-18 Tejas approved fixing the Gitleaks location gap and chose PATH with an exact version
+check (Q224). Gitleaks, and Lefthook where no package manager fits, run from PATH as user-installed
+tools; looped-in records path, version and whether the bytes match a recorded digest. Release
+bundle digest: `04b2d42ce3c3ce0af1dd8032fe8461ca85c984fbc3b897e682fca61608522cfa`. Tejas chose not
+to re-run HOOK on these bytes, so the HOOK failure above stands and the fix has no behavior evidence.

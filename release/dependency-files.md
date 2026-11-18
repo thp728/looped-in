@@ -80,5 +80,5 @@ The extracted macOS arm64 Gitleaks executable has SHA-256
 The directly downloaded macOS arm64 Lefthook executable has SHA-256
 `049c648578c056a180519c4d8c31d5436dbb9df74369b2e29611aae99d7e9b36`.
 Archive digests and extracted executable digests are different identities; compare like with like.
-Retain every selected compatible version. Check an asset's current published digest and actual
-bytes in an approved installation scope before using a newly acquired copy.
+Retain every selected compatible version. A tool on PATH that matches an executable digest here
+can be called checksum-verified; a match is evidence, not a requirement to use the tool.

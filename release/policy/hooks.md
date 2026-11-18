@@ -29,9 +29,10 @@ The npm package's install script runs `lefthook install` itself, without force, 
 install is the hook install. Draft them as one step under one approval, after inspecting existing
 hooks. That script does not report failure: read back the generated hook files afterward.
 
-With no package manager for the stack, draft the checksum-verified release binary under
-[dependencies](../dependencies.md). Gitleaks has no official npm package, so it always takes that
-route.
+With no package manager for the stack, Lefthook runs from PATH under
+[dependencies](../dependencies.md). Gitleaks has no official npm package, so it always runs from
+PATH: the scanner job calls plain `gitleaks`, and the draft names the version check it needs. A
+missing scanner fails the job and blocks the commit; never bypass it.
 
 ## Configure
 
@@ -84,6 +85,7 @@ at tag v2.2.2, commit `eb4e504b7c1d1ea6cb1fd29542431cb6d1a93a03`, whose `postins
 `lefthook install` and ignores its exit status, and the
 [Node installation page](https://lefthook.dev/installation/node/), revision not recorded. The
 [Gitleaks install options](https://github.com/gitleaks/gitleaks#installing), revision not
-recorded, list no npm package. Workflow adaptations: preserve existing managers,
-require preservation evidence before auto-staging, separate installation approval and no bypass.
+recorded, list no npm package. Workflow adaptations: preserve existing managers, run
+user-installed tools from PATH with an exact version check, require preservation evidence before
+auto-staging, separate installation approval and no bypass.
 Documented options are not proof of restoration on the invoking host.

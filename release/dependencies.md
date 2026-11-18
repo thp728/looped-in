@@ -16,12 +16,17 @@ through tag object `85141db4e1fda882e2e7eadb7706f3ae44b177d3` to commit
 before verifying retained copies. This resolves source identity, not a signed build claim.
 The config template is looped-in's own use of Gitleaks's documented default-rule extension.
 
-Before using a downloaded executable record release URL, platform/architecture, asset name,
-published checksum and actual checksum. Require equality, preserve upstream notices, and check
-the actual binary version/help. Pin any package-manager dependency in the project's normal
-lockfile. An unavailable compatible executable blocks dependent work; offer a scoped repair.
-Do not install globally, substitute another version or claim native Windows compatibility from
-an upstream Windows build alone. Apply [controlled updates](policy/sources.md#controlled-updates).
+Pin any package-manager dependency in the project's normal lockfile. Gitleaks, and any pinned
+tool the project's package manager cannot provide, runs from PATH by its plain name. The user
+installs it by a method they choose; looped-in installs nothing globally. Before relying on it,
+resolve its path, check that `gitleaks version` (or `lefthook version`) reports exactly the pinned
+version, and check its help for the flags used. Record the path and version. Its provenance is the
+user's installer: if its SHA-256 equals a recorded executable digest in the
+[file identities](dependency-files.md), say it matches; otherwise say it is not checksum-verified.
+A missing tool or another version blocks dependent work: name the pinned version and point to its
+release page as one way to install it. Do not substitute another version or claim native Windows
+compatibility from an upstream Windows build alone. Apply
+[controlled updates](policy/sources.md#controlled-updates).
 
 Gitleaks's default-branch maintenance notice was inspected during planning. It does not authorize
 a successor or automatic upgrade. Recheck maintenance and compatibility at release/update time.
