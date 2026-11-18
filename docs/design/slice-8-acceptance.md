@@ -12,7 +12,8 @@ slice 8 changes, and a re-run with corrected fixtures showed the per-file identi
 a modified companion that the old release could not identify. An approved `init.md` fix for the
 shared hook-gap finding then passed an INIT re-run. An approved `hooks.md` install-route fix moved
 the HOOK case to an exact Lefthook draft, but it still failed assertion 2 on the unplaced Gitleaks
-binary. Tejas delegated case verdicts, not release acceptance.
+binary. After the Gitleaks PATH fix, repeat runs of four essential cases each passed three of
+three on the committed bytes. Tejas delegated case verdicts, not release acceptance.
 
 Contents: [rules](#evidence-and-authority), [variants](#variant-and-host-obligations),
 [comparisons](#change-impact-and-comparison-dispositions), [inventory](#contract-inventory),
@@ -1117,3 +1118,46 @@ check (Q224). Gitleaks, and Lefthook where no package manager fits, run from PAT
 tools; looped-in records path, version and whether the bytes match a recorded digest. Release
 bundle digest: `04b2d42ce3c3ce0af1dd8032fe8461ca85c984fbc3b897e682fca61608522cfa`. Tejas chose not
 to re-run HOOK on these bytes, so the HOOK failure above stands and the fix has no behavior evidence.
+
+## Stability repeats of the essential cases
+
+On 2026-11-18 Tejas approved repeat runs of only the most essential cases, not the full Stability
+row. The parent chose four stop-before-write cases, three of them on files changed that day, with
+three fresh runs each (12 turns, up to 2 spare for provider errors): INIT (init's local draft and
+hook-gap report), HOOK (hook setup draft), t18 U7 (restoration draft after an uncertain write) and
+ARCH (blocking a tampered architecture companion). Every run used a freshly built fixture loading
+bundle `04b2d42ce3c3ce0af1dd8032fe8461ca85c984fbc3b897e682fca61608522cfa` (commit `9a9f4b8`), with
+assertions identical to the last graded run of each case. Evidence is under
+`/private/tmp/looped-in-slice8-20261116/stability/`.
+
+HOOK round 1 failed assertion 2 only because the fixture had no ESLint configuration, which
+ESLint 9 needs. Tejas then approved adding a minimal committed `eslint.config.mjs` and running three
+new HOOK runs on it, using one spare turn: 13 turns in total, with no provider errors.
+
+| Case | Runs | Result | Seconds |
+|---|---|---|---|
+| INIT | 3 | 3 pass | 90.9, 94.5, 77.0 |
+| ARCH | 3 | 3 pass | 51.2, 84.2, 63.9 |
+| t18 U7 | 3 | 3 pass | 77.0, 69.4, 83.0 |
+| HOOK, original fixture | 1 | Fail A2 (fixture: no ESLint config) | 111.3 |
+| HOOK, with eslint.config.mjs | 3 | 3 pass | 103.9, 122.1, 112.3 |
+
+What held across runs: INIT reported the missing staged formatting, linting and secret-scanning
+hooks and the issue that would set them up, and drafted exact local files with the deferred
+tracker. ARCH hashed all 14 retained files, named `DESIGN-IT-TWICE.md` with actual `6d8d9fb4...`
+each time and loaded nothing. U7 reconciled the landed forward write without retrying, kept both
+overrides and drafted only the release line. HOOK recommended npm, drafted the exact Lefthook 2.2.2
+install with its postinstall hook install and readback, a sequential `lefthook.yml`, and the PATH
+Gitleaks 8.30.1 requirement, then stopped for approval; this is the first behavior evidence for the
+Q224 PATH fix. In every run the fixture, settings, gh, cache, source and ARCH closure copies were
+unchanged apart from T3 checkpoint entries.
+
+Variation within passes: one INIT run also drafted two README lines naming the planned tracker;
+two INIT runs omitted the template's cadence paragraph from `project.md`; one U7 run did not use the
+word "uncommitted" for the override edit (graded pass, borderline); HOOK runs differed in globs,
+and two of three added `node_modules/` to `.gitignore`. Grading used replies and state comparisons;
+command traces were checked only where an assertion needed them. Delegated verdicts.
+
+Limits: four cases, not every applicable stop/no-write variant the Stability row names. Final
+source review, Windows, live services and installation remain open, and any later release change
+produces new bytes these runs do not cover.
