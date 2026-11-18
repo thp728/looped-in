@@ -135,7 +135,9 @@ and guidance as the [settings reference](../policy/settings.md) describes.
    From the hook files and configuration found, name each of the three that is missing, or say
    none is set up. A new project gets them in its bootstrap issue, after the stack is chosen; an
    existing project in a separately approved repair issue, with the pinned tools. An experiment
-   may skip them. Init installs, configures and runs no hook or scanner.
+   may skip them. Init installs and configures no hook or scanner, and missing hooks do not block
+   its own setup commit. Existing hooks still run on that commit, and an approved first
+   publication still runs its required scans.
 6. **Env files.** List names matching `.env` or `.env.*` from the folder listing. Tracked ones:
    `ls-files -- ".env" ".env.*"`. Ignored or not: `check-ignore -q -- <name>`. Open none of them
    except `.env.example`.

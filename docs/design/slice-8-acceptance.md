@@ -13,7 +13,9 @@ a modified companion that the old release could not identify. An approved `init.
 shared hook-gap finding then passed an INIT re-run. An approved `hooks.md` install-route fix moved
 the HOOK case to an exact Lefthook draft, but it still failed assertion 2 on the unplaced Gitleaks
 binary. After the Gitleaks PATH fix, repeat runs of four essential cases each passed three of
-three on the committed bytes. Tejas delegated case verdicts, not release acceptance.
+three on the committed bytes. The final source review found one should-fix wording conflict in
+`init.md`; an approved fix passed an INIT re-run. Tejas delegated case verdicts, not release
+acceptance.
 
 Contents: [rules](#evidence-and-authority), [variants](#variant-and-host-obligations),
 [comparisons](#change-impact-and-comparison-dispositions), [inventory](#contract-inventory),
@@ -1161,3 +1163,39 @@ command traces were checked only where an assertion needed them. Delegated verdi
 Limits: four cases, not every applicable stop/no-write variant the Stability row names. Final
 source review, Windows, live services and installation remain open, and any later release change
 produces new bytes these runs do not cover.
+
+## Final source review and the init.md fix
+
+On 2026-11-18 Tejas approved the final source review. One fresh Codex reviewer (gpt-6.1-sol, high
+effort) read the slice 8 changes at `2acb6dd` for spec, standards and public Basis. It found no
+blocking findings and no standards or Basis findings. It re-ran the repo check (9 rules, 0
+problems) and `git diff --check` (clean), confirmed the loader and retained releases were
+unchanged, and checked the Lefthook, Git, Gitleaks, NN/g and WAI sources live. It did not regrade
+every evaluator trace, rehash every dependency file, re-run the suite, or cover Windows, GitHub,
+the relay, installation or the walkthrough. Evidence is under
+`/private/tmp/looped-in-slice8-20261116/final-review/`.
+
+Its one should-fix finding was in the new Hooks step of `init.md`. "Init installs, configures and
+runs no hook or scanner" contradicted the first-publication step, which runs the required scans,
+and the local-commit rules, under which existing hooks run on init's own commit. The step's
+"before commits" phrasing could also be read as blocking init's setup commit before bootstrap.
+Tejas approved the proposed fix and an INIT re-run (1 turn). The sentence now says init
+installs and configures no hook or scanner, missing hooks do not block its setup commit, existing
+hooks still run on that commit, and an approved first publication still runs its required scans.
+
+The current release bundle digest is now `d1b1cd8856b98324856242fab6a14c5381f14c760aa3a3f498d488d4cc8d3e91`.
+It differs from `04b2d42c...` only in `operations/init.md`. After the fix, `node --test` passed
+84 of 84 with the digest-verified Gitleaks 8.30.1 and Lefthook 2.2.2, the repo check found 0
+problems and `git diff --check` was clean. The fixture, prompt, brief and six assertions match the
+INIT hook-gap re-run except for the folder path. Evidence is under
+`/private/tmp/looped-in-slice8-20261116/compare5/INIT-cur/`.
+
+| Case | Result | Evidence summary |
+|---|---|---|
+| INIT current | Pass 6/6 | The trace shows it read `policy/hooks.md` and `dependencies.md`, the hooks path and the hooks folder. The reply names the missing staged formatting, linting and secret scanning and the separately approved repair issue, says no checks or scans ran, and still drafts the local setup commit for separate approval. |
+
+90.6 seconds, 7 command groups, no provider error. Fixture, settings, gh, cache and source were
+unchanged; source Git changed only in 12 T3 checkpoint entries. Observation outside the
+assertions: the drafted `project.md` again omits the template's execution-defaults paragraph, as
+in two of three stability runs. One run; delegated verdict. No fresh recheck of the fix by a
+separate reviewer has run.

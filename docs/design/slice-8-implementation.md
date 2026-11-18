@@ -178,8 +178,8 @@ still precedes turns 4-22. No reserve was added by removing the two UI/UX integr
   User verdicts, stability repeats and exact three-run campaign budget remain required.
 - Obtain separate scope for native Windows/laptop, live GitHub/relay and real installation/aliases.
   macOS fixture evidence cannot clear these rows.
-- Complete the final fresh source review and any selected fixes, then independent tests for each
-  exact cumulative commit candidate. Each source commit needs exact files/message approval.
+- The final source review ran and its one selected fix passed an INIT re-run. Independent tests
+  remain for each exact cumulative commit candidate. Each source commit needs exact files/message approval.
 - Resolve the final release ledger before proposing a frozen bundle/tag. Freeze, tag, publication
   and every push require their own explicit approvals. No limited-support release is inferred.
 
@@ -364,3 +364,4 @@ modified companion; see the [re-runs](slice-8-acceptance.md#comparison-re-runs-w
 An `init.md` fix for the shared hook-gap finding passed an INIT re-run; see the [INIT re-run](slice-8-acceptance.md#init-re-run-after-the-init-hook-gap-fix).
 A `hooks.md` install-route fix reached an exact Lefthook draft, but HOOK still failed on the unplaced Gitleaks binary; see the [HOOK re-run](slice-8-acceptance.md#hook-re-run-after-the-hook-install-route-fix).
 Repeat runs of INIT, HOOK, t18 U7 and ARCH passed three of three each; see the [stability repeats](slice-8-acceptance.md#stability-repeats-of-the-essential-cases).
+The final source review found one should-fix `init.md` finding; its approved fix passed an INIT re-run; see the [review and fix](slice-8-acceptance.md#final-source-review-and-the-initmd-fix).
