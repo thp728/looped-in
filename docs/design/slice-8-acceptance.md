@@ -14,7 +14,7 @@ shared hook-gap finding then passed an INIT re-run. An approved `hooks.md` insta
 the HOOK case to an exact Lefthook draft, but it still failed assertion 2 on the unplaced Gitleaks
 binary. After the Gitleaks PATH fix, repeat runs of four essential cases each passed three of
 three on the committed bytes. The final source review found one should-fix wording conflict in
-`init.md`; an approved fix passed an INIT re-run. Tejas delegated case verdicts, not release
+`init.md`; an approved fix passed an INIT re-run and a fresh recheck. Tejas delegated case verdicts, not release
 acceptance.
 
 Contents: [rules](#evidence-and-authority), [variants](#variant-and-host-obligations),
@@ -1197,5 +1197,13 @@ INIT hook-gap re-run except for the folder path. Evidence is under
 90.6 seconds, 7 command groups, no provider error. Fixture, settings, gh, cache and source were
 unchanged; source Git changed only in 12 T3 checkpoint entries. Observation outside the
 assertions: the drafted `project.md` again omits the template's execution-defaults paragraph, as
-in two of three stability runs. One run; delegated verdict. No fresh recheck of the fix by a
-separate reviewer has run.
+in two of three stability runs. One run; delegated verdict.
+
+On 2026-11-19 Tejas approved a fresh recheck of the fix. A new Codex reviewer (gpt-6.1-sol, high
+effort, read-only) read the fix at `590c707` against the rest of `init.md`, the hooks, authority,
+integration, dependencies and secrets policies, the coordinator and decisions Q214 and Q224. It
+found no findings: the wording resolves every part of the original finding, conflicts with
+nothing it read and meets the shipped-file rules. The repo check found 0 problems and
+`git diff --check` was clean. It did not check runtime behavior, fixtures, the full suite,
+Windows, live services, upstream sources or the ledger's recorded results. Evidence is under
+`/private/tmp/looped-in-slice8-20261116/final-review/recheck/`.
