@@ -71,3 +71,6 @@ checked-now evidence under [sources](../policy/sources.md).
 supports wrapping otherwise unbreakable text. Packaged check 2026-11-15 against the dated
 2026-08-14 Candidate Recommendation Draft, not a final standard or host compatibility proof.
 Local adaptation: verify the actual offline report at desktop and narrow mobile widths.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

@@ -61,3 +61,6 @@ upstream skill invocation or compatibility claim.
 [Agent Skills evaluations](https://agentskills.io/skill-creation/evaluating-skills) supports retained
 behavior evidence. Local state/recovery and operation layout are workflow choices, not a database
 protocol or a claim of atomic updates.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

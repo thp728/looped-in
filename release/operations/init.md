@@ -98,6 +98,9 @@ and [Git push](https://git-scm.com/docs/git-push), checked 2026-11-13; Git page 
 Full-history scanning, explicit destination and split approvals are local safeguards. This is
 packaged provenance; follow [sources](../policy/sources.md) on each invocation.
 
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).
+
 ## Where init runs
 
 - **Already set up** (the loader found a project root): follow [run again](#run-again).

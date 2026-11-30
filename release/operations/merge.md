@@ -56,3 +56,6 @@ Packaged checks: 2026-11-13; revisions not recorded. Follow
 [sources](../policy/sources.md) on every reply. One comment, closure after verification and this
 operation split are workflow adaptations, not host guarantees. See
 [shared Basis](../policy/integration.md#basis).
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

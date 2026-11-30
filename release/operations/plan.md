@@ -87,3 +87,6 @@ Packaged research, revisions not recorded:
 The production synthesis, scenario-data planning, readiness gate and one maintained comment are
 workflow choices. Shared tracker Basis covers exact-ID publication; profile-based critique is a
 budget adaptation. Citations do not establish integration or AI-quality proof.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

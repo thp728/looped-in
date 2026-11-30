@@ -187,3 +187,6 @@ Use [shared source records](../policy/sources.md#shared-basis): `gh issue view` 
 existing evidence; Terraform's inspect/preview model supports recommending a change before applying.
 Own choice: compact planning aggregation and read-only status. Tracker version checks are
 provenance, not atomic-write guarantees. Follow [freshness](../policy/sources.md) for live claims.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

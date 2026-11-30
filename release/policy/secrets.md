@@ -124,3 +124,6 @@ checks. Blocking replacement/grafted histories and requiring one destination are
 [Git log](https://git-scm.com/docs/git-log), checked 2026-11-14, revision not recorded,
 documents explicit root and separate merge-parent diffs. These options prevent repository
 defaults from weakening the prescribed history coverage.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](sources.md#release-check).

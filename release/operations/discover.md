@@ -2,6 +2,9 @@
 
 Turn an idea or existing friction into a brief and a recommended route. Build nothing.
 
+Contents: [invocation](#invocation) · [inputs](#inputs) · [reads](#reads) · [writes](#writes) ·
+[stops at](#stops-at) · [output](#output) · [method](#method) · [basis](#basis)
+
 ## Invocation
 
 - `/looped-in discover <idea>` or `/looped-in discover #<n>`
@@ -98,3 +101,6 @@ Packaged research checked 2026-11-07; source revisions not recorded:
   investigation. Drafting a spike neither runs it nor approves feature implementation.
 
 These method references are not installed or executable dependencies.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

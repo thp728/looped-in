@@ -2,6 +2,9 @@
 
 Draft the interaction design for approved scope. Stop for the user's choices and walkthrough.
 
+Contents: [invocation](#invocation) · [inputs](#inputs) · [reads](#reads) · [writes](#writes) ·
+[stops at](#stops-at) · [output](#output) · [method](#method) · [basis](#basis)
+
 ## Invocation
 
 - `/looped-in ux [#<feature>]`
@@ -96,3 +99,6 @@ Packaged checks, revisions not recorded:
 
 Standalone guidance without external UI/UX dependencies, profile-based critique and the artifact ownership split
 are deliberate workflow adaptations. Show relevant citations under the shared freshness policy.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

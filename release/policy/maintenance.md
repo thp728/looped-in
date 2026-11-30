@@ -68,3 +68,6 @@ blocks no unrelated authorized operation. Scope/approval/safety conflicts follow
 cadence algorithm. Checked 2026-11-14; immutable revision not recorded. Invocation-time reminders,
 completion markers and complete reads are local choices. Read operation Basis sections for the
 specific diagnosis, update and instruction-improvement methods; show them with provenance.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](sources.md#release-check).

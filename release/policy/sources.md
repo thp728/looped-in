@@ -31,6 +31,27 @@ methods between package maintenance passes. Inspect installed CLI help before re
 If verification is unavailable, disclose the uncertainty and pause only the dependent action.
 Never invent a successful check, revision, price or capability.
 
+## Release check
+
+On 2026-11-30, before this release, the package maintainer checked every public source cited in
+its Basis sections, in [dependencies](../dependencies.md) and in
+[dependency files](../dependency-files.md). Each still supports what it is cited for. Pinned tags,
+file hashes and published asset digests matched their records. This is the last verification date
+for every cited source; an earlier date beside a source records when it was first checked.
+Documentation pages expose no revision, so none was recorded for them. Sources cited on a GitHub
+branch were read at these commits:
+
+| Repository and branch | Commit read |
+|---|---|
+| `mattpocock/skills` main | `adadb05629fd2a12717e1db6b4aa698116b6c3c9` |
+| `github/spec-kit` main | `f2010547121b3351e4923fe467205079e4593a32` |
+| `humanlayer/skills` main | `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329` |
+| `github/gitignore` main | `5e329a286aeb62cf9f7ffa6cf8721c4c3caae5b4` |
+| `gitleaks/gitleaks` master | `5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c` |
+
+This is packaged evidence. Report it as checked 2026-11-30 by the package maintainer, never as
+checked during the current run.
+
 ## Controlled updates
 
 Before releasing a new package, and when incompatibilities emerge, revisit relevant sources.
@@ -41,10 +62,11 @@ pinned releases unchanged. A source update never silently changes an active proj
 ## Shared Basis
 
 - [Terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan) supports inspecting
-  current state and previewing changes. It does not make tracker writes transactional. Last checked
-  2026-11-08 by the package maintainer; revision not recorded.
+  current state and previewing changes. It does not make tracker writes transactional. First checked
+  2026-11-08 and last checked 2026-11-30 by the package maintainer; revision not recorded.
 - [gh issue view](https://cli.github.com/manual/gh_issue_view) supports reading recorded issue data.
-  Last checked 2026-11-08 by the package maintainer; revision not recorded.
+  First checked 2026-11-08 and last checked 2026-11-30 by the package maintainer; revision not
+  recorded.
 
 These are packaged checks for future invocations, not checks performed by the invoking agent.
 Operation-specific records supplement these sources.

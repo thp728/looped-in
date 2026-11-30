@@ -94,3 +94,6 @@ Packaged research, revisions not recorded:
   supports gradual decomposition, not effortless service extraction.
 
 Local commits before publication and profile-based critique are deliberate workflow choices.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

@@ -48,3 +48,6 @@ checked-now evidence under [sources](../policy/sources.md).
 ## Basis
 
 [Google SRE learning from failure](https://sre.google/sre-book/postmortem-culture/) supports corrective actions grounded in evidence. Deliberate adaptation: small instruction proposals at natural handbacks instead of mandatory incident retrospectives or automatic rule edits. Sources checked 2026-11-14 during package planning; immutable revision not recorded. These are packaged checks, not live checks by the invoking agent.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

@@ -134,3 +134,6 @@ Packaged research checked 2026-11-07; revisions not recorded:
 
 Own choices: stable criterion retirement and exact approval records. Lean review is a deliberate
 budget choice; self-check never claims independence. No upstream skill is pinned or invoked here.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

@@ -1249,3 +1249,40 @@ and installation coverage exists (consequential choice 1 and the paragraph after
 table), the per-scenario user-verdict requirement in Q223, and the untracked eight-walkthrough plan
 of 2026-11-19. It does not decide the stability row: before tagging, `docs/testing.md` asks for
 three runs of every stop and no-write case, and only the four essential cases have run three times.
+
+## Basis refresh, 2026-11-30
+
+GitHub issue #1. On 2026-11-30 one Codex delegate (gpt-6.1-sol, high effort, unauthenticated
+public reads only, no repository writes) checked every public source cited in `release/` at
+`91890d8`: 158 citations of 123 unique URLs. 154 hold, none changed or moved, 3 are `owner/repo`
+template placeholders and so not checkable, and 1 is unreachable. Pins all match: the Gitleaks
+v8.30.1 and Lefthook v2.2.2 tags resolve to the recorded commits, the 14 architecture closure
+files match their SHA-256 values at `5863806d`, and all 28 published asset digests match. Some Git
+documentation responses were a corporate proxy notice, so those pages were read through a public
+web reader that may serve a cached copy. Nothing at runtime, on Windows, or in extracted binaries
+was checked by the delegate. Evidence: `~/.cache/looped-in/basis-refresh-20261130/results.md`.
+
+The unreachable source is the looped-in link in `release/templates/project.md`, which returns 404
+because the repository is private. Tejas decided on 2026-11-30 to make the repository public for
+installation through `npx skills`, which resolves it; until then the finding stays open.
+
+Optional qualifications, no change made: Claude Code now documents an `AGENTS.md` fallback when no
+`CLAUDE.md` applies (the `init.md` claim about default precedence still holds); current upstream
+grilling asks every ready question in a round (`discover.md` relies only on recommended answers);
+the upstream Gitleaks staged hook adds `--verbose`, which looped-in omits by its own choice.
+
+Tejas chose to record the check in the shipped files. `policy/sources.md` gains a Release check
+section with the date, what matched and the commits read for sources cited on a GitHub branch;
+its two shared sources now say first checked 2026-11-08, last checked 2026-11-30. Each of the 25
+Basis sections ends with one sentence pointing to that section. `discover.md` and `ux.md` crossed
+100 lines and gained contents lines. No rule, step or stopping point changed, so earlier case
+evidence carries forward on that reason; this is a text-only change to citations and navigation.
+
+Checks on the changed tree: `node --test` passed 84 of 84 with `LOOPED_IN_TEST_TOOLS` set to the
+official Gitleaks 8.30.1 darwin arm64 executable (`ba52fb1b...`) and Lefthook 2.2.2 MacOS arm64
+executable (`049c6485...`), downloaded on 2026-11-30 by a Codex delegate and matching
+`release/dependency-files.md`; the repo check found 0 problems; `git diff --check` was clean.
+
+The method behind the earlier bundle digests lived in the deleted `/private/tmp` tranche tools
+and could not be reproduced. From here the release identity is the Git tree ID of `release/` at a
+named commit (`git rev-parse <commit>:release`), which anyone can recompute.

@@ -49,6 +49,9 @@ relevant citation with what it supports, recorded revision/date and deviations. 
 explains the selected release without executing the recommendation. Follow
 [freshness](../policy/sources.md); do not present packaged research as checked now.
 
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).
+
 ## Answering a question
 
 1. Find the operation the question is about in the coordinator's table, and read its file. Answer

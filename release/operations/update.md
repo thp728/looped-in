@@ -59,3 +59,6 @@ checked-now evidence under [sources](../policy/sources.md).
 ## Basis
 
 [Terraform dependency locks](https://developer.hashicorp.com/terraform/language/files/dependency-lock) support recorded selections and deliberate upgrades; [Terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan) supports preview before applying. Adaptation: instruction releases, retained dependencies and exact approved settings edits, without a Terraform integration or atomic-write guarantee. Sources checked 2026-11-14 during package planning; immutable revision not recorded. These are packaged checks, not live checks by the invoking agent.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

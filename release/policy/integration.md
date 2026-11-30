@@ -181,3 +181,6 @@ Packaged sources checked 2026-11-13; revisions not recorded:
 
 The operation split, file layout, closure order and user gates are deliberate workflow choices.
 Public documentation establishes provenance, not remote runtime or concurrency proof.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](sources.md#release-check).

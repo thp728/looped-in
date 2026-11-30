@@ -84,3 +84,6 @@ Packaged research, revisions not recorded:
 
 The coverage table, milestone and profile-based critique are workflow choices. Use shared
 source freshness rules and tracker Basis for API decisions.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

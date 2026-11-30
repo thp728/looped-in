@@ -62,3 +62,6 @@ Packaged research checked 2026-11-07; revisions not recorded:
   Own choice: `spike` grants no authority and changes no route.
 - [AWS retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
   supports reconciliation. Deviation: client lookup keys cannot make GitHub writes idempotent.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

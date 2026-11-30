@@ -223,3 +223,6 @@ Packaged research checked 2026-11-07, revisions not recorded unless noted:
   revision not recorded. A summary does not reconstruct every prior body.
 - [Rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
   supports respecting secondary limits. Deviation: stop the batch instead of waiting and retrying.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](sources.md#release-check).

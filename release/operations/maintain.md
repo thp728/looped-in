@@ -52,3 +52,6 @@ checked-now evidence under [sources](../policy/sources.md).
 ## Basis
 
 [Google SRE troubleshooting](https://sre.google/sre-book/effective-troubleshooting/) supports evidence-driven diagnosis. [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) illustrates locked restoration and its side effects. Local adaptation: focused local assessment, approved diagnostics and separate repair scope, not a production incident process. Sources checked 2026-11-14 during package planning; immutable revision not recorded. These are packaged checks, not live checks by the invoking agent.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).

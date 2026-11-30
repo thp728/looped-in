@@ -89,3 +89,6 @@ recorded, list no npm package. Workflow adaptations: preserve existing managers,
 user-installed tools from PATH with an exact version check, require preservation evidence before
 auto-staging, separate installation approval and no bypass.
 Documented options are not proof of restoration on the invoking host.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](sources.md#release-check).

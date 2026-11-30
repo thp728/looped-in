@@ -57,3 +57,6 @@ Packaged checks: 2026-11-13; Git/CLI page revisions not recorded. Follow
 [sources](../policy/sources.md) on every reply, including approval follow-ups. One comment,
 operation boundaries and file layout are local workflow choices; see
 [shared Basis](../policy/integration.md#basis). No live check or runtime proof follows from citation.
+
+Every source cited above was last checked on 2026-11-30; see the
+[release check](../policy/sources.md#release-check).
