@@ -15,7 +15,9 @@ the HOOK case to an exact Lefthook draft, but it still failed assertion 2 on the
 binary. After the Gitleaks PATH fix, repeat runs of four essential cases each passed three of
 three on the committed bytes. The final source review found one should-fix wording conflict in
 `init.md`; an approved fix passed an INIT re-run and a fresh recheck. Tejas delegated case verdicts, not release
-acceptance.
+acceptance. On 2026-11-29 he cut v0.1.0's support scope: native Windows untested, no live-service
+campaign, delegated verdicts plus one three-flow walkthrough. See the
+[limited-support decision](#v010-limited-support-decision-2026-11-30).
 
 Contents: [rules](#evidence-and-authority), [variants](#variant-and-host-obligations),
 [comparisons](#change-impact-and-comparison-dispositions), [inventory](#contract-inventory),
@@ -585,6 +587,8 @@ current Basis/provenance closure and the final fresh source review. Native Windo
 real installation/aliases and user scenario verdicts remain independent gates. New candidate
 installation/adoption needs exact scope and affected-behavior evidence. Freeze/tag/publication
 have no authority from this ledger. A limited-support release would need Tejas's explicit decision.
+He made it on 2026-11-29; the [limited-support decision](#v010-limited-support-decision-2026-11-30)
+lists the gates that remain.
 
 ## Pilot 1 user verdict, 2026-11-16
 
@@ -1207,3 +1211,41 @@ nothing it read and meets the shipped-file rules. The repo check found 0 problem
 `git diff --check` was clean. It did not check runtime behavior, fixtures, the full suite,
 Windows, live services, upstream sources or the ledger's recorded results. Evidence is under
 `/private/tmp/looped-in-slice8-20261116/final-review/recheck/`.
+
+## v0.1.0 limited-support decision, 2026-11-30
+
+On 2026-11-29 Tejas decided that v0.1.0 ships with a cut scope (Q225), recorded here on
+2026-11-30. This is the explicit support change that the plan's freeze row and the
+[release gates](#release-gates) ask for. It narrows what v0.1.0 claims. It passes no row: each row
+it moves keeps its not-run status, with this decision as the reason it no longer blocks v0.1.0.
+
+Native Windows, live services and installation (GitHub issue #2):
+
+- Native Windows is untested in v0.1.0, and the release notes say so. W rows stay not run.
+- No disposable-account GitHub and relay campaign runs. The first real project built through
+  looped-in, Tejas's proof piece 1, is the live test of GitHub and relay behavior, and each push
+  in it still needs his yes. R rows stay not run at release; that project's evidence is recorded
+  against them later, as it happens. The release notes say live GitHub and relay behavior is
+  unverified.
+- One real Mac install through dotfiles, followed by a fresh host load, stays a v0.1.0 gate.
+- The interrupted-install and alias-conflict rows are dropped from v0.1.0.
+
+User acceptance (GitHub issue #3):
+
+- The delegated case verdicts recorded in this ledger stand in for per-scenario user walkthroughs.
+  They stay labelled as delegated assessments; no U cell becomes a pass because of them.
+- One walkthrough of three flows, about 45 minutes, gives the release its user verdicts: setting
+  up a new project, a design step, and drafting a publish. Tejas's verdicts are recorded in his
+  own words.
+- The parent adjudicates this ledger and drafts the exact release contents and release notes for
+  one approval. Freeze, tag and each push keep their own explicit yes.
+
+Remaining v0.1.0 gates: the Basis refresh (issue #1), the Mac install and fresh host load, the
+three-flow walkthrough, ledger adjudication, one approval of the exact contents and notes, and a
+tested cumulative tree at the bytes to be frozen.
+
+This supersedes the plan's recommendation to keep the release blocked until Windows, live-service
+and installation coverage exists (consequential choice 1 and the paragraph after the gates
+table), the per-scenario user-verdict requirement in Q223, and the untracked eight-walkthrough plan
+of 2026-11-19. It does not decide the stability row: before tagging, `docs/testing.md` asks for
+three runs of every stop and no-write case, and only the four essential cases have run three times.
