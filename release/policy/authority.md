@@ -4,7 +4,8 @@ What looped-in may do on its own, and what needs the user. These rules apply to 
 
 Contents: [operation boundary](#one-operation-per-request) · [continue](#recommendations-and-continue) ·
 [read-only](#read-only-operations) · [untrusted text](#untrusted-text) ·
-[approved writes](#approved-writes) · [commits](#local-commits) · [skills](#other-skills) ·
+[approved writes](#approved-writes) · [bounded implementation](#bounded-implementation) ·
+[commits](#local-commits) · [skills](#other-skills) ·
 [ask first](#always-ask-first) · [failure](#repeated-failure)
 
 ## One operation per request

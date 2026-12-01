@@ -51,6 +51,8 @@ function walk(dir) {
 }
 
 const lines = (text) => text.split(/\r?\n/);
+// GitHub's heading anchor: lowercase, punctuation dropped, spaces become hyphens.
+const anchor = (heading) => heading.trim().toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/ /g, "-");
 const inside = (root, path) => path === root || path.startsWith(root + sep);
 
 function frontMatter(text) {
@@ -139,12 +141,21 @@ export function checkRepo(root) {
     }
   }
 
-  // 7. Long shipped files say what they hold near the top.
+  // 7. Long shipped files say what they hold near the top, and a contents list names every
+  // `##` section, in file order.
   for (const path of shipped.filter((p) => p.endsWith(".md"))) {
     const all = lines(readFileSync(path, "utf8"));
     const count = all.at(-1) === "" ? all.length - 1 : all.length;
-    if (count > CONTENTS_AFTER && !all.slice(0, 20).some((l) => l.startsWith("Contents:"))) {
+    const start = all.slice(0, 20).findIndex((l) => l.startsWith("Contents:"));
+    if (count > CONTENTS_AFTER && start === -1) {
       problems.push(`7 ${at(path)} has ${count} lines and no "Contents:" line in its first 20`);
+    }
+    if (start === -1) continue;
+    const end = all.findIndex((l, i) => i > start && l.trim() === "");
+    const listed = [...all.slice(start, end === -1 ? undefined : end).join(" ").matchAll(/\]\(#([^)\s]+)\)/g)].map((m) => m[1]);
+    const sections = all.filter((l) => l.startsWith("## ")).map((l) => anchor(l.slice(3)));
+    if (listed.join("|") !== sections.join("|")) {
+      problems.push(`7 ${at(path)} contents list must name every section in order: expected ${sections.join(", ")}; found ${listed.join(", ")}`);
     }
   }
 

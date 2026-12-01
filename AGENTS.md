@@ -42,7 +42,7 @@ sections, so keep them accurate.
 - Link other files with Markdown links, relative to the linking file. Tell the agent when to read a
   file ("Read X before Y"), rather than pointing it at a folder.
 - Put standing rules near the top. Keep `coordinator.md` under about 5,000 tokens, and give any file
-  over 100 lines a contents list.
+  over 100 lines a contents list that names every `##` section, in file order.
 - Commands must work in PowerShell and in macOS and Linux shells. Use `git` and `gh`, plus pinned
   Gitleaks and Lefthook and already configured project check commands within their authorized
   operations. Tool pins and interfaces live in `release/dependencies.md`; installation needs its

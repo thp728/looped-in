@@ -3,9 +3,9 @@
 Reports where the project stands, from evidence that already exists. Changes nothing.
 
 Contents: [invocation](#invocation) · [inputs](#inputs) · [reads](#reads) · [writes](#writes) ·
-[stops at](#stops-at) · [output](#output) · [in a project](#in-a-project) ·
+[stops at](#stops-at) · [output](#output) · [in a project](#in-a-project) · [planning](#planning) ·
 [uninitialized project](#uninitialized-project) · [outside a project](#outside-a-project) ·
-[next action](#next-action) · [planning](#planning) · [Basis](#basis)
+[maintenance reminder](#maintenance-reminder) · [next action](#next-action) · [Basis](#basis)
 
 ## Invocation
 

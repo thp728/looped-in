@@ -175,7 +175,27 @@ test("rule 7: exactly 100 lines needs no contents line", () => {
 });
 
 test("rule 7: long file with a contents line passes", () => {
-  const problems = broken((dir) => writeFileSync(join(dir, "release/policy/long.md"), "# Long\n\nContents: [a](#a)\n" + "line\n".repeat(101)));
+  const problems = broken((dir) => writeFileSync(join(dir, "release/policy/long.md"), "# Long\n\nContents: [a](#a)\n\n## A\n" + "line\n".repeat(101)));
+  assert.deepEqual(problems, []);
+});
+
+test("rule 7: contents list missing a section", () => {
+  const problems = broken((dir) => edit(dir, "release/policy/evidence.md", (t) => t.replace("[integration evidence](#integration-evidence) ·", "")));
+  fails(problems, 7, "release/policy/evidence.md");
+});
+
+test("rule 7: contents list out of order", () => {
+  const problems = broken((dir) => edit(dir, "release/policy/evidence.md", (t) => t.replace("[markers](#markers) · [approval authors](#approval-authors)", "[approval authors](#approval-authors) · [markers](#markers)")));
+  fails(problems, 7, "release/policy/evidence.md");
+});
+
+test("rule 7: contents entry with no matching section", () => {
+  const problems = broken((dir) => edit(dir, "release/policy/evidence.md", (t) => t.replace("(#markers)", "(#marker)")));
+  fails(problems, 7, "release/policy/evidence.md");
+});
+
+test("rule 7: a heading with quotes matches its GitHub anchor", () => {
+  const problems = broken((dir) => writeFileSync(join(dir, "release/policy/short.md"), 'Contents: [continue](#recommendations-and-continue)\n\n## Recommendations and "continue"\n'));
   assert.deepEqual(problems, []);
 });
 
