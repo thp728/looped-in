@@ -6,9 +6,11 @@ operations write them.
 Contents: [markers](#markers) · [approval authors](#approval-authors) ·
 [commit-bound evidence](#commit-bound-evidence) · [labels](#labels) ·
 [evidence states](#evidence-states) · [state files](#state-files) ·
-[stale approvals](#stale-approvals) · [disagreeing records](#disagreeing-records) ·
-[missing sources](#missing-sources) · [batch evidence](#batch-evidence) · [design approvals](#design-and-plan-approvals) ·
-[readiness](#readiness) · [execution authority](#active-execution-authority) · [architecture reviews](#architecture-review-completion)
+[stale approvals](#stale-approvals) · [design approvals](#design-and-plan-approvals) ·
+[execution authority](#active-execution-authority) · [readiness](#readiness) ·
+[batch evidence](#batch-evidence) · [integration evidence](#integration-evidence) ·
+[disagreeing records](#disagreeing-records) · [missing sources](#missing-sources) ·
+[architecture reviews](#architecture-review-completion)
 
 ## Markers
 
