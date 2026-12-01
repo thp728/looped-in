@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editable journey wireframe</title>
+<style>
+  body { max-width: 60rem; margin: 2rem auto; padding: 1rem; font: 1rem system-ui; color: #222; background: #fff; }
+  section { border: 1px solid #666; padding: 1rem; margin-block: 1rem; }
+  label { display: block; margin-block: .5rem; }
+  input, button { font: inherit; padding: .5rem; }
+  :focus-visible { outline: 3px solid #1649b0; outline-offset: 3px; }
+</style>
+<header><h1>Journey wireframe</h1><p>Design draft, not an application. Replace sample content with the agreed screen briefs.</p></header>
+<nav aria-label="Journey"><a href="#entry">Entry</a> · <a href="#result">Result and recovery</a></nav>
+<main>
+<section id="entry" aria-labelledby="entry-title">
+<h2 id="entry-title">Entry screen</h2>
+<p>Actor, scenario, entry context, information and completion signal go here. Mark assumptions.</p>
+<label for="sample">Example labelled input</label><input id="sample" aria-describedby="help">
+<p id="help">Describe what the action means and whether input persists.</p>
+<a href="#result">Preview result state</a>
+</section>
+<section id="result" aria-labelledby="result-title">
+<h2 id="result-title">Result and recovery</h2>
+<p>Describe feedback, available actions and recovery. Add only applicable loading, empty, error or interrupted states.</p>
+<a href="#entry">Return with input preserved in this sketch</a>
+</section>
+</main>
+</html>

@@ -1,0 +1,4 @@
+# Keep upstream default rules active. Project exceptions need explicit scoped approval.
+title = "looped-in default detection"
+[extend]
+useDefault = true
