@@ -1351,3 +1351,37 @@ The three fixes change examples and navigation only; no rule, step or stopping p
 earlier case evidence carries forward. Release identity at `4f4da78`: tree
 `ff9a0260c0ab6654b12c5be89115c1bc6c045699`. This entry replaces the three-flow walkthrough as the
 user-acceptance evidence for v0.1.0.
+
+## Release adjudication and approval, 2026-12-01
+
+Tejas approved the v0.1.0 contents and release notes on 2026-12-01 (Q226), with these outcomes:
+
+- Stability: the four essential cases' three-of-three runs are the stability evidence. The other
+  stability repeats and the remaining comparison variants stay not run, and the release notes say
+  other cases weren't repeated. In Tejas's words: "this is fine, nobody cares about stability, im
+  the only user".
+- Install gate: the Mac install through dotfiles and the fresh host load run right after the repo
+  goes public, because `npx skills add thp728/looped-in` reads the public GitHub repo. A failure
+  ships as v0.1.1; the published `releases/v0.1.0/` folder doesn't change.
+- License: MIT, added at the repo root.
+- Release notes: the annotated tag message, and a GitHub Release with the same text.
+
+| Gate | Status at approval |
+|---|---|
+| Basis refresh, issue #1 | Done 2026-11-30. One open finding, the project template's looped-in link returning 404 while the repo is private, resolves when the repo goes public. |
+| Three-flow walkthrough | Replaced by the file-by-file reading recorded above. |
+| Ledger adjudication | This entry. |
+| One approval of contents and notes | Approved 2026-12-01. |
+| Tested cumulative tree | `node --test` passed at the bytes to be frozen, tree `ff9a0260c0ab6654b12c5be89115c1bc6c045699`. Behavior cases last ran on bundles `04b2d42c` and `d1b1cd88`; every later change is citations, one example and navigation, so that evidence carries forward. |
+| Mac install and fresh host load | Runs after publication, as above. |
+| Stability row and remaining comparison variants | Not run, accepted for v0.1.0 as above. |
+| Native Windows (W) and live GitHub and relay (R) rows | Not run, out of v0.1.0 scope under the limited-support decision. |
+
+The raw evidence folders under `/private/tmp/looped-in-slice8-20261116/` no longer exist, so this
+ledger's text is the retained record of those runs. Before the repo goes public, a Gitleaks 8.30.1
+scan of main's full history with the shipped config found no leaks in 49 commits, and a search of
+main's history for home paths and work names found only the repo check's own patterns in
+`scripts/`. The scan runs again at the pushed head before the visibility change.
+
+The approval covers these contents only. The freeze, the tag, each push, the visibility change and
+the GitHub Release each keep their own explicit yes.
