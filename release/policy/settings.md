@@ -3,11 +3,12 @@
 Where looped-in's settings live, how they combine, and what to do when they're missing or disagree.
 
 Contents: [three layers](#three-layers) · [finding each layer](#finding-each-layer) ·
-[project settings fields](#project-settings-fields) · [review profiles](#review-profiles) · [execution defaults](#execution-defaults) ·
-[machine settings fields](#machine-settings-fields) ·
+[project settings fields](#project-settings-fields) · [execution defaults](#execution-defaults) ·
+[review profiles](#review-profiles) · [machine settings fields](#machine-settings-fields) ·
 [precedence and conflicts](#precedence-and-conflicts) · [missing settings](#missing-settings) ·
-[examples](#examples) · [changing releases](#changing-releases) ·
-[improving the instructions](#improving-the-instructions) · [maintenance settings](#maintenance-settings)
+[examples](#examples) · [integration defaults](#integration-defaults) ·
+[changing releases](#changing-releases) · [maintenance settings](#maintenance-settings) ·
+[improving the instructions](#improving-the-instructions)
 
 ## Three layers
 
@@ -157,10 +158,11 @@ No layer overrides the host's own permissions. A setting can't grant what the ho
 
 - **One-off instruction.** "For this status, skip the branch list." Applies to this reply only. No
   file changes.
-- **Project override.** The project's `Overrides` section says "Direct pushes to main are allowed
-  for documentation changes, replacing the default of a branch and PR for every change, because
-  this repo is docs-only. Written for v0.1.0." It applies to every task in this project until
-  someone removes it.
+- **Project override.** The project's `Overrides` section says "Direct-main candidates are docs
+  only, replacing the default list of docs, comments, config without runtime effect and restore
+  fixes, because this repo deploys its config files. Written for v0.1.0." It applies to every task
+  in this project until someone removes it. Each direct-main commit and push still needs its own
+  approval.
 - **Machine preference.** The machine settings file sets `default-release: v0.1.0`. It applies on
   this computer only, and only where no project setting decides.
 
