@@ -1286,3 +1286,68 @@ executable (`049c6485...`), downloaded on 2026-11-30 by a Codex delegate and mat
 The method behind the earlier bundle digests lived in the deleted `/private/tmp` tranche tools
 and could not be reproduced. From here the release identity is the Git tree ID of `release/` at a
 named commit (`git rev-parse <commit>:release`), which anyone can recompute.
+
+## User walkthrough and file-by-file reading, 2026-11-30 to 2026-12-01
+
+GitHub issue #3. The three-flow walkthrough ran in Codex (gpt-6.1-sol, high effort, workspace-write,
+on-request approvals) with isolated config, `gh` and cache folders under
+`~/.cache/looped-in/walkthrough-20261130/`.
+
+- **Flow A, setting up a new project** (`greenfield-git` fixture). Init drafted, Tejas approved,
+  and it committed `03ffccd` "Set up looped-in" (4 files) and wrote machine settings. The
+  before and after snapshots (114 files) differ only by the expected changes. Tejas's verdict:
+  "passed". Cost: context grew from 25k to 94k tokens of a 475k window over 18 model calls, 1.2M
+  input tokens in all (87% cached). The agent cut a combined read of `authority.md`,
+  `settings.md` and `sources.md` at about 11k tokens and came back for `settings.md` lines 150 to
+  250 only.
+- **Flow B, a design step** (`design-planned` fixture). Stopped at the draft, with no writes. The
+  draft had thorough states and recovery but no visual alternatives, and the long reply was mostly
+  provisional GitHub text that tracker access blocked. The agent read `evidence.md` through `rg`
+  and two `sed` line ranges, never in full. Cost: 79k tokens of context, 12 calls, 622k input
+  tokens.
+- **Flow C, drafting a publish.** Not run.
+
+Tejas then stopped the walkthrough: "these walkthroughs are taking too long, lets tackle this
+from a different angle. walk me through each file in the skill as an agent would read it - lets
+go 1 file at a time". The replacement evidence is a reading of every shipped file in the order an
+agent loads it: the loader, the coordinator, the always-read core and `init.md` one at a time, then
+the rest in five groups (discovery and scope, design, building, shipping, upkeep), with each
+policy read alongside the operations that use it. Tejas agreed or decided each finding as it came.
+
+On cost, Tejas wrote: "this skill has 50 odd files - im concerned that this might lead to context
+rot or filling up too much context and depleting session limits faster." Asked whether about 20k
+tokens of dense rules is too much for a model to follow precisely: "right this was my underlying
+concern". On the text: "not just this file, all files, remove verbosity without info loss
+wherever possible, and make it more readable in general".
+
+The reading measured the whole release at 266KB, about 66k tokens. The always-read core
+(coordinator, `authority`, `settings`, `sources`, `maintenance`) is 5,769 words. `status`, the
+default operation, links into five more policies, about 15,000 words with the core.
+
+Findings and where each went:
+
+| Disposition | Findings |
+|---|---|
+| Fixed before freeze | F10, F11: the `settings.md` override example implied direct-main push permission, and its contents line was incomplete (`d14032d`). F32: `evidence.md` contents list (`a6339f2`). F41: `authority.md` and `status.md` contents lists, and repo check rule 7 now checks every contents list against its `##` headings (`4f4da78`). |
+| Stub issue "Cut release text to what it needs to say" | F2, F4 to F6, F8, F13, F14, F16 to F19, F21 to F24, F26 to F30, F34, F35, F38 to F40, F42: restated rules, dense passages, Basis placement and dates, slash-joined shorthand, the unedited maintenance operations, and four deliberate reply-format changes (Basis once per operation, a gated review reminder, packaged records for stable sources, short summaries of blocked drafts). |
+| Stub issue "Make each operation's reads explicit and test them" | F1, F9, F12, F15, F25, F31, F37: truncated and skimmed reads, operation-specific sections in always-read files, reads without triggers, the size of `evidence.md` and `status`. Section links don't fix this, because hosts read files, not sections. |
+| Stub issue "Right-size the workflow's bookkeeping for a solo developer" | F20, F33, F36: tracker batch records, maintained comments (UX, plan, completion), state-file recovery copies, and the hook auto-staging proof. |
+| Stub issue "Decide whether architecture review should use its own method" | F43: the pinned external skill closure, against UX's own method; it blocks where same-named skills are installed globally. |
+| Noted, no change | F3 (superseded by F14). F7: skills a host applies globally sit outside the authority rules. |
+
+The stub issues are drafted in `~/.cache/looped-in/issue-drafts-20261201/` and not yet filed;
+filing waits for the laptop and a yes for each. Strengths noted in the reading include stable
+criterion IDs and approvals bound to a body version (spec), the readiness gate and a real stopping
+test for plans, bounded fix rounds and no self-review substitute (review), and the secret-scanning
+preflight, which is kept in full because a secret pushed to a public repository can't be withdrawn.
+
+Two inputs for the release notes came out of the reading, recorded in
+`~/.cache/looped-in/release-v0.1.0/notes-inputs.md`: publish and tracker writes stop at blocked
+drafts when pushes go through a forwarding tool the agent can't inspect or `gh` is signed in to an
+account outside the approvers; and architecture review blocks without a pinned copy of its
+external skills.
+
+The three fixes change examples and navigation only; no rule, step or stopping point changed, so
+earlier case evidence carries forward. Release identity at `4f4da78`: tree
+`ff9a0260c0ab6654b12c5be89115c1bc6c045699`. This entry replaces the three-flow walkthrough as the
+user-acceptance evidence for v0.1.0.
