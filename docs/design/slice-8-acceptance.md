@@ -1385,3 +1385,20 @@ main's history for home paths and work names found only the repo check's own pat
 
 The approval covers these contents only. The freeze, the tag, each push, the visibility change and
 the GitHub Release each keep their own explicit yes.
+
+## Publication and install, 2026-12-01
+
+v0.1.0 shipped on 2026-12-01, each step with its own yes from Tejas.
+
+| Step | Readback |
+|---|---|
+| Freeze | Commit `3489723`. `release/` and `skills/looped-in/releases/v0.1.0/` are both tree `ff9a0260c0ab6654b12c5be89115c1bc6c045699`; `node --test` passed 88 of 88. |
+| Tag | Annotated tag `v0.1.0`, object `6740f51`, on `3489723`, with the release notes as its message. |
+| Push | Through the relay mirror, whose pre-receive hook scanned and forwarded main and the tag. GitHub's main is `3489723` and its `v0.1.0` ref is `6740f51`. |
+| Public | Before the change, a full-history Gitleaks scan of main found no leaks in 51 commits, and GitHub held only `main` and `v0.1.0`. Visibility reads back `PUBLIC`. |
+| GitHub Release | https://github.com/thp728/looped-in/releases/tag/v0.1.0, not a draft, with the tag's notes. |
+| Mac install through dotfiles | `npx skills add thp728/looped-in -g -a codex -a cursor -a claude-code -s looped-in`. The lock records commit `3489723`, the installed folder matches `skills/looped-in/` byte for byte, and its `releases/v0.1.0/` is tree `ff9a0260...`. The lock went into dotfiles; the dotfiles repo keeps the lock, not skill folders. |
+| Fresh host load | A new Codex session ran `$looped-in qna what operations are there?` in an empty folder outside any project. It loaded `releases/v0.1.0/` as the newest installed release, listed the twenty operations and wrote nothing. Headless `codex exec` on this Mac can't answer command approvals under its managed policy, so the session ran as a T3 Codex delegate. |
+
+This passes the last v0.1.0 gate. Issues #1 and #3 are closed, and #2 stays open for native
+Windows and live GitHub and relay. The reading's follow-up work is filed as #4 to #7.
