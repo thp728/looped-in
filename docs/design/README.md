@@ -5,7 +5,8 @@ Designing a development workflow for a solo developer who owns product managemen
 - [Implementation handoff](implementation-handoff.md): start here in the new implementation thread; read the authoritative design before coding.
 - [Standalone teach toolkit](../teach-design.md): optional learning companion, independently invoked and packaged; not a required development stage.
 - [Working flow and decisions](flow.md): confirmed requirements, proposed lifecycle, and unresolved decisions. Updated through the grilling session.
-- [v0.2 direction: a skills repo and workflows](v0.2-skills-and-workflows.md): proposed 2026-12-02, not adopted. Skills move to a separate repo as edited copies of their sources; looped-in keeps workflows and a next-step guide. The first real project tests it.
+- [v0.2 direction: a skills repo and workflows](v0.2-skills-and-workflows.md): adopted 2026-12-12 and settled 2026-12-21 (Q227 to Q245). Skills move to `thp728/skills` as edited copies of their sources; looped-in keeps six workflows and a next-step guide.
+- [v0.2 issue drafts](v0.2-issue-drafts.md): the sixteen build issues and the tracker clean-up, not filed yet.
 - [Invocation boundaries and routing](execution-policy.md): accepted operation scope, status-only invocation, guided transitions, proportional routes, and evidence recovery.
 - [Step 1: initialization interview](step-01-initialize.md): agreed core policies and deferred promotion draft; accepted pre-stack guidance, repository contents, and repository creation/publication policy.
   - [Environment guidance as a project grows](step-01-initialize.md#when-project-growth-changes-the-development-environment).
